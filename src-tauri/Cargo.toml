@@ -1,0 +1,27 @@
+[package]
+name = "orbital-lab"
+version = "2.1.0"
+description = "Orbital Lab — interactive bilingual organometallic chemistry lab (desktop & mobile shell)"
+authors = ["Jiasheng Fu (FelixJiashengFu)"]
+repository = "https://github.com/FelixJiashengFu/orbital-lab-organometallic"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "orbital_lab_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+url = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

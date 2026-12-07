@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Orbital Lab only needs the core window APIs; external links are opened from Rust.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

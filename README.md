@@ -8,12 +8,13 @@
 **交互式有机金属化学教学实验室 — 看见化学键，读懂催化演变。**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-10231e?style=for-the-badge&logo=githubpages&logoColor=d8fa7c)](https://felixjiashengfu.github.io/orbital-lab-organometallic/)
-[![Release](https://img.shields.io/badge/Version-2.0.0-d8fa7c?style=for-the-badge&labelColor=10231e)](https://github.com/FelixJiashengFu/orbital-lab-organometallic)
+[![Release](https://img.shields.io/github/v/release/FelixJiashengFu/orbital-lab-organometallic?style=for-the-badge&color=d8fa7c&labelColor=10231e&label=Release)](https://github.com/FelixJiashengFu/orbital-lab-organometallic/releases/latest)
+[![Platforms](https://img.shields.io/badge/Web%20%C2%B7%20Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Android-173129?style=for-the-badge&logo=tauri&logoColor=d8fa7c)](#-download--下载安装)
 [![Next.js](https://img.shields.io/badge/Next.js-16-10231e?style=for-the-badge&logo=nextdotjs&logoColor=ffffff)](https://nextjs.org/)
 [![Three.js](https://img.shields.io/badge/Three.js%20%2B%20R3F-True%203D-173129?style=for-the-badge&logo=threedotjs&logoColor=d8fa7c)](https://docs.pmnd.rs/react-three-fiber/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-173129?style=for-the-badge&logo=typescript&logoColor=9fe0d0)](https://www.typescriptlang.org/)
 
-[🚀 Launch Live Lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/) · [🧪 Interactive Modules](#-interactive-modules--核心实验模块) · [📚 16-Complex Atlas](#-16-landmark-complexes--16-个里程碑配合物图谱) · [🛠️ v2.0 Changelog](#-whats-new-in-v20--史诗级大更新日志) · [⚡ Quick Start](#-quick-start--本地运行与部署)
+[🚀 Launch Live Lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/) · [⬇️ Download Apps](#-download--下载安装) · [🧪 Interactive Modules](#-interactive-modules--核心实验模块) · [📚 20-Complex Atlas](#-20-landmark-complexes--20-个里程碑配合物图谱) · [🆕 v2.1](#-whats-new-in-v21--v21-更新) · [⚡ Quick Start](#-quick-start--本地运行与部署)
 
 </div>
 
@@ -27,14 +28,31 @@
 
 ---
 
+## ⬇️ Download / 下载安装
+
+Orbital Lab runs **fully offline** on every platform — the whole lab is bundled into a tiny native shell ([Tauri 2](https://tauri.app/)).
+全平台**完全离线**运行——整个实验室打包进轻量级原生外壳（Tauri 2）。
+
+| Platform / 平台 | File / 安装包 | Notes / 说明 |
+| :--- | :--- | :--- |
+| 🌐 **Web / PWA** | [Open the live lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/) | Install from the browser (⊕ / “Add to Home Screen”) — works offline after the first visit. iPhone/iPad: Safari → Share → *Add to Home Screen*. |
+| 🪟 **Windows 10/11** | `Orbital.Lab_x.y.z_x64-setup.exe` / `.msi` | Unsigned: on SmartScreen click *More info → Run anyway*. |
+| 🍎 **macOS 11+** (Apple Silicon & Intel) | `Orbital.Lab_x.y.z_universal.dmg` | Unsigned: right-click the app → *Open* the first time (or `xattr -cr "/Applications/Orbital Lab.app"`). |
+| 🐧 **Linux** | `.AppImage` · `.deb` · `.rpm` | `chmod +x Orbital.Lab_*.AppImage && ./Orbital.Lab_*.AppImage` |
+| 🤖 **Android 7+** | `Orbital-Lab_x.y.z_android-universal.apk` | Allow “Install unknown apps” for your browser/file manager. |
+
+👉 **[Latest release / 最新版本](https://github.com/FelixJiashengFu/orbital-lab-organometallic/releases/latest)**
+
+---
+
 ## 📸 Visual Tour / 界面预览
 
-### 01 · True 3D Molecular Atlas (`16 Landmark Complexes`)
+### 01 · True 3D Molecular Atlas (`20 Landmark Complexes`)
 Real pentagonal $\eta^5$-Cp rings, hexagonal $\eta^6$-arenes, perpendicular $\eta^2$-alkenes, linear $\text{M–C}\equiv\text{O}$ triple bonds, phosphine cones, carbenes, and true bimetallic metal–metal bonds—paired with point groups, IR/NMR fingerprints, and live d-orbital splitting diagrams.
 
 <img src="./docs/screenshots/3d-atlas-ferrocene.png" alt="Orbital Lab v2 — 3D Molecular Atlas showing Ferrocene with true Cp rings and d-orbital splitting" width="100%" />
 
-### 02 · Reaction & Catalysis Studio (`6 Mechanisms + 4 Catalytic Cycles`)
+### 02 · Reaction & Catalysis Studio (`6 Mechanisms + 5 Catalytic Cycles`)
 Continuous animated molecular transformations synced to a live Gibbs free-energy profile ($\Delta G^\ddagger$) and dynamic oxidation-state / d-count / CN / VEC telemetry—plus an interactive circular **Catalytic Cycle Lab** (Wilkinson, Suzuki–Miyaura, Monsanto, Chauvin).
 
 | Elementary Mechanism Animation + $\Delta G^\ddagger$ Profile | Interactive Catalytic Cycle Explorer |
@@ -57,15 +75,15 @@ Pick any transition metal from the **d-block Periodic Table (Groups 3–12)**, s
 
 | # | Module / 模块 | Highlights / 核心功能 |
 | :-: | :--- | :--- |
-| **01** | **3D Molecular Atlas**<br/>3D 分子构型图谱 | • 16 classic complexes with category filter (`Metallocenes`, `Carbonyls`, `Catalysts`, `π & Carbenes`) & live search<br/>• True chemical 3D rendering: $\eta^5$-Cp / $\eta^6$-benzene rings with $\pi$-torus, perpendicular $\eta^2$-$\text{C}_2\text{H}_4$, linear $\text{C}\equiv\text{O}$, bridging $\mu_2$-CO, $\text{PPh}_3$ / $\text{PCy}_3$ Tolman cones, NHC, Fischer/Schrock carbenes, and dimeric $\text{M–M}$ bonds<br/>• Special live physics: **Berry pseudorotation** in $\text{Fe(CO)}_5$, **Bridged $C_{2v}$ $\rightleftharpoons$ Unbridged $D_{3d}$** isomer toggle in $\text{Co}_2(\text{CO})_8$, **Staggered $D_{5d}$ $\rightleftharpoons$ Eclipsed $D_{5h}$** toggle in Ferrocene<br/>• Controls: Auto-rotate, Labels on/off, $\pi$-Cloud / Steric Cone overlay, Ball-and-Stick $\rightleftharpoons$ CPK Space-Filling, Zoom $+$/$-$, Reset view |
-| **02** | **Reaction & Catalysis Studio**<br/>反应机理与催化循环 | • **6 Elementary Steps**: Ligand substitution, Oxidative addition, Reductive elimination, Migratory insertion, $\beta$-Hydride elimination, and Hapticity ring slippage ($\eta^5 \rightleftharpoons \eta^3$)<br/>• Smooth `requestAnimationFrame` playback + manual coordinate scrubber ($0\% \to 100\%$) + live $\Delta G^\ddagger$ curve + real-time $\text{OS}$ / $d$-count / $\text{CN}$ / $\text{VEC}$ telemetry<br/>• **4 Catalytic Cycles**: Wilkinson Hydrogenation, Suzuki–Miyaura Cross-Coupling, Monsanto Acetic Acid, and Chauvin Olefin Metathesis |
+| **01** | **3D Molecular Atlas**<br/>3D 分子构型图谱 | • 20 classic complexes with category filter (live counts) (`Metallocenes`, `Carbonyls`, `Catalysts`, `π & Carbenes`) & live search<br/>• True chemical 3D rendering: $\eta^5$-Cp / $\eta^6$-benzene rings with $\pi$-torus, perpendicular $\eta^2$-$\text{C}_2\text{H}_4$, linear $\text{C}\equiv\text{O}$, bridging $\mu_2$-CO, $\text{PPh}_3$ / $\text{PCy}_3$ Tolman cones, NHC, Fischer/Schrock carbenes, and dimeric $\text{M–M}$ bonds<br/>• Special live physics: **Berry pseudorotation** in $\text{Fe(CO)}_5$, **Bridged $C_{2v}$ $\rightleftharpoons$ Unbridged $D_{3d}$** isomer toggle in $\text{Co}_2(\text{CO})_8$, **Staggered $D_{5d}$ $\rightleftharpoons$ Eclipsed $D_{5h}$** toggle in Ferrocene<br/>• Controls: Auto-rotate, Labels on/off, $\pi$-Cloud / Steric Cone overlay, Ball-and-Stick $\rightleftharpoons$ CPK Space-Filling, Zoom $+$/$-$, Reset view |
+| **02** | **Reaction & Catalysis Studio**<br/>反应机理与催化循环 | • **6 Elementary Steps**: Ligand substitution, Oxidative addition, Reductive elimination, Migratory insertion, $\beta$-Hydride elimination, and Hapticity ring slippage ($\eta^5 \rightleftharpoons \eta^3$)<br/>• Smooth `requestAnimationFrame` playback + manual coordinate scrubber ($0\% \to 100\%$) + live $\Delta G^\ddagger$ curve + real-time $\text{OS}$ / $d$-count / $\text{CN}$ / $\text{VEC}$ telemetry<br/>• **5 Catalytic Cycles**: Wilkinson Hydrogenation, Suzuki–Miyaura Cross-Coupling, Mizoroki–Heck, Monsanto Acetic Acid, and Chauvin Olefin Metathesis |
 | **03** | **Orbitals & IR Spectroscopy**<br/>轨道相互作用与光谱 | • Corrected donor $\to$ acceptor orbital cards ($\pi(\text{C=C}) \to \text{M}(d_\sigma)$, $\text{M}(d_\pi) \to \pi^*(\text{C=C})$, $\text{M}(d_\pi) \to 2\pi^*(\text{CO})$, $\text{PR}_3(\sigma) \to \text{M}$)<br/>• **Live Backbonding & FTIR Simulator**: scrub metal electron richness across $\text{Free CO} \to [\text{Mn(CO)}_6]^+ \to \text{Cr(CO)}_6 \to [\text{V(CO)}_6]^- \to [\text{Ti(CO)}_6]^{2-}$ and watch orbital overlap, $\text{C–O}$ bond order, bond length, and FTIR transmittance peak respond live<br/>• **Tolman Map**: interactive TEP ($\text{cm}^{-1}$) vs. steric cone angle ($\theta^\circ$) scatter plot for $\text{PF}_3$, $\text{P(OPh)}_3$, $\text{PMe}_3$, $\text{PPh}_3$, $\text{PCy}_3$, $\text{P}(t\text{-Bu})_3$, and $\text{IMes (NHC)}$ |
-| **04** | **18e⁻ Counting Lab & Quiz**<br/>18 电子计数沙盒与测验 | • Interactive 30-element **d-Block Periodic Table** (3d, 4d, 5d; Groups 3–12)<br/>• Live side-by-side **Ionic vs. Neutral** step-by-step arithmetic convergence proof<br/>• One-click **"Verify in 18e⁻ Electron Counter"** handoff directly from any complex in Section 01<br/>• Built-in **Practice Challenge Quiz** with scoring, hints, and dual-method explanations + CBC (`L`, `X`, `LX`, `L₂X`, `L₃`, `X₂`, `X₂L`) reference table |
+| **04** | **18e⁻ Counting Lab & Quiz**<br/>18 电子计数沙盒与测验 | • Interactive 30-element **d-Block Periodic Table** (3d, 4d, 5d; Groups 3–12)<br/>• Live side-by-side **Ionic vs. Neutral** step-by-step arithmetic convergence proof<br/>• One-click **"Verify in 18e⁻ Electron Counter"** handoff directly from any complex in Section 01<br/>• Built-in **14-question Practice Challenge** (shuffle & restart) with scoring, hints, and dual-method explanations + CBC (`L`, `X`, `LX`, `L₂X`, `L₃`, `X₂`, `X₂L`) reference table |
 | **🌐** | **Full Bilingual Engine**<br/>全站无缝双语切换 | • Instant 3-way cycling (`EN / 中文` Dual Mode $\to$ `中文` $\to$ `EN`) across navigation, hero, 3D dossiers, mechanisms, catalytic cycles, simulators, sandbox, quiz, and footer |
 
 ---
 
-## 📚 16 Landmark Complexes / 16 个里程碑配合物图谱
+## 📚 20 Landmark Complexes / 20 个里程碑配合物图谱
 
 | # | Complex / 配合物 | Formula | Point Group | Geometry | OS & $d^n$ | VEC | Special Interactive Feature |
 | :-: | :--- | :--- | :---: | :--- | :---: | :---: | :--- |
@@ -85,6 +103,38 @@ Pick any transition metal from the **d-block Periodic Table (Groups 3–12)**, s
 | 14 | **Pd(PPh₃)₄** · 四(三苯基膦)钯 | $\text{Pd(PPh}_3)_4$ | $T_d$ | Tetrahedral | $\text{Pd(0)}\ d^{10}$ | **18e⁻** | Cross-coupling precatalyst ($\to 14\text{e}^-\ \text{PdL}_2$) |
 | 15 | **Fischer tungsten carbene** · 费歇尔钨卡宾 | $(\text{CO})_5\text{W=C(OMe)Me}$ | $C_{4v}$ | Octahedral | $\text{W(0)}\ d^6$ | **18e⁻** | Electrophilic ($\delta^+$) heteroatom carbene |
 | 16 | **Schrock Mo alkylidene** · 施罗克钼亚烷基 | $\text{Mo(=CH}t\text{Bu)(=NAr)(OR)}_2$ | $C_s$ | Pseudo-tetrahedral | $\text{Mo(+VI)}\ d^0$ | **14e⁻** | Nucleophilic ($\delta^-$) carbene + linear $\equiv\text{NAr}$ |
+| 17 | **(Benzene)Cr(CO)₃** · 苯三羰基铬 | $\text{Cr}(\eta^6\text{-C}_6\text{H}_6)(\text{CO})_3$ | $C_{3v}$ | Three-legged piano stool | $\text{Cr(0)}\ d^6$ | **18e⁻** | Cr(CO)₃ activates the arene for S<sub>N</sub>Ar 🆕 |
+| 18 | **Cymantrene** · 环戊二烯基三羰基锰 | $(\eta^5\text{-C}_5\text{H}_5)\text{Mn(CO)}_3$ | $C_s$ (local $C_{3v}$) | Three-legged piano stool | $\text{Mn(+I)}\ d^6$ | **18e⁻** | Isoelectronic with (C₆H₆)Cr(CO)₃ 🆕 |
+| 19 | **Zirconocene dichloride** · 二氯二茂锆 | $\text{Zr}(\eta^5\text{-C}_5\text{H}_5)_2\text{Cl}_2$ | $C_{2v}$ | Bent metallocene | $\text{Zr(+IV)}\ d^0$ | **16e⁻** | MAO → 14e [Cp₂ZrMe]⁺ (Kaminsky) 🆕 |
+| 20 | **Monsanto catalyst** · 孟山都催化剂 | $\textit{cis}\text{-}[\text{Rh(CO)}_2\text{I}_2]^-$ | $C_{2v}$ | Square planar | $\text{Rh(+I)}\ d^8$ | **16e⁻** | Links to the Monsanto cycle 🆕 |
+
+---
+
+## 🆕 What's New in v2.1 / v2.1 更新
+
+### 📦 Multi-platform apps / 多平台应用
+- **Desktop apps** for **Windows** (`.exe` / `.msi`), **macOS** (universal `.dmg`, Apple Silicon + Intel) and **Linux** (`.AppImage` / `.deb` / `.rpm`), plus an **Android APK** — all built by [`.github/workflows/release.yml`](.github/workflows/release.yml) with Tauri 2 and attached to GitHub Releases on every `v*` tag.
+- **Installable PWA** with an offline service worker for the GitHub Pages site (works on iOS via *Add to Home Screen*).
+- External links open in the system browser from inside the native apps.
+
+### 🧪 Science & content / 化学内容
+- **4 new complexes** (now 20): (C₆H₆)Cr(CO)₃, cymantrene CpMn(CO)₃, Cp₂ZrCl₂ and the Monsanto anion *cis*-[Rh(CO)₂I₂]⁻.
+- **New catalytic cycle**: Mizoroki–Heck (Pd(0)/Pd(II), syn-insertion → syn-β-H elimination → base).
+- **Oxidative addition animation redrawn with correct stereochemistry**: the two PPh₃ stay *trans*, H₂ adds *cis*, and each H ends up *trans* to Cl or CO (the old sketch implied *cis* phosphines).
+- Ruthenacyclobutane now labelled **Ru(+IV) d⁴ (formal)** instead of the ambiguous “Ru(+IV/II)”; Cp₂TiCl₂ frontier orbitals relabelled to match its 1a₁ LUMO description.
+- Quiz grows from 6 → **14 questions** (17e V(CO)₆ and ferrocenium, [Ti(CO)₆]²⁻, Kaminsky [Cp₂ZrMe]⁺ …) with **shuffle & restart**.
+
+### 🐞 Bug fixes / 缺陷修复
+- **Sandbox hid 4 ligands** (`LIGAND_LIBRARY.slice(0, 12)`): Schrock alkylidene/imido, linear NO and μ-CO were counted but invisible, so the Schrock and Co₂(CO)₈ presets could not be edited. All 16 ligands are shown now.
+- **17-electron complexes were labelled “electron-rich (>18e)”** — they now get their own *17e radical* state; impossible inputs (negative or >10 d-electrons) raise a clear warning.
+- Charge selector extended to −3…+3 (e.g. [Ti(CO)₆]²⁻); every atlas complex can be loaded from a dropdown.
+- Category filter could leave the 3D viewer showing a complex that was hidden from the list.
+- 3D camera auto-frames each molecule so labels like `=CHPh` and `CO (ax)` are no longer clipped.
+- Point groups render with proper subscripts (D<sub>5d</sub>, T<sub>d</sub>, C<sub>s</sub> …) instead of `T_d` / `C_s`.
+- Sticky navigation no longer covers section headings when jumping via the menu; language choice is remembered and `<html lang>` follows it.
+- Builds no longer need network access to Google Fonts (Geist is vendored under the SIL OFL) — fixes offline CI and native builds.
+- Animation loop no longer calls `setState` inside a state updater.
+- **66 new data-integrity tests** run the real TypeScript dataset through the counting engine (OS, dⁿ, VEC, d-diagram sums, cycle VEC deltas).
 
 ---
 
@@ -122,9 +172,9 @@ orbital-lab-organometallic/
 │   │   ├── i18n.ts                     # EN / 中文 / Dual-language localization helpers
 │   │   └── chemistry.ts                # Ionic & Neutral electron-counting engine + d-block table + CBC ligands
 │   ├── data/
-│   │   ├── complexes.ts                # 16 landmark complexes (3D specs, IR/NMR data, d-orbital splitting)
+│   │   ├── complexes.ts                # 20 landmark complexes (3D specs, IR/NMR data, d-orbital splitting)
 │   │   ├── reactions.ts                # 6 elementary organometallic reactions + ΔG‡ energy profiles
-│   │   ├── cycles.ts                   # 4 Nobel/industrial catalytic cycles
+│   │   ├── cycles.ts                   # 5 Nobel/industrial catalytic cycles
 │   │   └── orbitals.ts                 # Isoelectronic d⁶ carbonyl IR series + Tolman TEP/θ dataset
 │   └── components/
 │       ├── MoleculeViewer3D.tsx        # Three.js / R3F true organometallic 3D engine (zero external CDN deps)
@@ -136,10 +186,14 @@ orbital-lab-organometallic/
 │   ├── favicon.svg                     # Bespoke Orbital Lab atomic mark
 │   ├── og-v2.png                       # Social preview card (1200×630)
 │   └── .nojekyll                       # Clean GitHub Pages static asset serving
+├── src-tauri/                          # Tauri 2 native shell (Windows / macOS / Linux / Android)
+├── scripts/build-static.mjs            # Cross-platform static export for the native shells
 ├── tests/
 │   ├── chemistry.test.mjs              # Organometallic electron-counting & geometry invariant tests
+│   ├── data-integrity.test.mjs         # Runs the real TS dataset through the counting engine (66 checks)
 │   └── rendered-html.test.mjs          # Regression guards for metadata, 3D offline safety, and UI contrast
-├── .github/workflows/pages.yml         # Automated GitHub Pages CI/CD build & deploy
+├── .github/workflows/pages.yml         # Checks + GitHub Pages deploy
+├── .github/workflows/release.yml       # Multi-platform app builds → GitHub Releases
 ├── next.config.ts                      # Dual static-export (GITHUB_PAGES=true) & Next.js configuration
 └── vite.config.ts                      # Cloudflare / vinext local & worker build configuration
 ```
@@ -186,6 +240,23 @@ npm test
 # Run chemistry & regression unit tests only
 npm run test:unit
 ```
+
+### Desktop & Android apps / 桌面与安卓应用
+
+```bash
+# Static export used by the native shells (no basePath) → ./out
+npm run build:static
+
+# Desktop (needs Rust + platform prerequisites: https://tauri.app/start/prerequisites/)
+npm run desktop:dev      # live-reload window
+npm run desktop:build    # installers in src-tauri/target/release/bundle/
+
+# Android (needs Android SDK + NDK, JDK 17)
+npx tauri android init
+npm run android:build
+```
+
+Release: bump `version` in `package.json`, then `git tag vX.Y.Z && git push origin vX.Y.Z` — CI builds Windows, macOS, Linux and Android and publishes the release. To sign Android builds with a permanent key, add the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS`.
 
 ### Deployment / 部署说明
 - **GitHub Pages (Primary)**: Pushing to `main` automatically runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml), executing `npm run pages:build` (`GITHUB_PAGES=true next build`) with `basePath: "/orbital-lab-organometallic"` and deploying `out/` directly to `https://felixjiashengfu.github.io/orbital-lab-organometallic/`.

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  AlertTriangle,
   Award,
   BookOpen,
   Calculator,
@@ -8,6 +9,7 @@ import {
   Minus,
   Plus,
   RotateCcw,
+  Shuffle,
   Sparkles,
   XCircle,
 } from "lucide-react";
@@ -154,6 +156,126 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
       zh: "离子法：Ir(+I) d⁸ (8e) + 2 + 2 + 4 = 16e⁻，随时准备氧化加成至 18e！",
     },
   },
+  {
+    id: "q-vco6",
+    formula: "V(CO)₆ (neutral)",
+    name: { en: "Vanadium hexacarbonyl", zh: "六羰基钒" },
+    correctVec: 17,
+    choices: [16, 17, 18, 19],
+    hint: {
+      en: "V is Group 5, and six CO ligands each give 2e. Is this an even number?",
+      zh: "V 为第 5 族，六个 CO 各给 2e。结果是偶数吗？",
+    },
+    explanation: {
+      en: "V(0) d⁵ (5e) + 6×CO (12e) = 17e⁻. A rare stable 17e metalloradical: it is too crowded to dimerize, so it is readily reduced to 18e [V(CO)₆]⁻.",
+      zh: "V(0) d⁵ (5e) + 6×CO (12e) = 17e⁻。罕见的稳定 17e 金属自由基：空间拥挤无法二聚，易被还原为 18e 的 [V(CO)₆]⁻。",
+    },
+  },
+  {
+    id: "q-ferrocenium",
+    formula: "[Fe(η⁵-C₅H₅)₂]⁺",
+    name: { en: "Ferrocenium cation", zh: "二茂铁鎓阳离子" },
+    correctVec: 17,
+    choices: [16, 17, 18, 19],
+    hint: {
+      en: "Start from 18e ferrocene and remove one electron (the +1 charge).",
+      zh: "从 18e 的二茂铁出发，再去掉 1 个电子（+1 电荷）。",
+    },
+    explanation: {
+      en: "Ionic: Fe(+III) d⁵ (5e) + 2×Cp⁻ (12e) = 17e⁻. The reversible Fc⁺/Fc couple is the standard internal reference in non-aqueous electrochemistry.",
+      zh: "离子法：Fe(+III) d⁵ (5e) + 2×Cp⁻ (12e) = 17e⁻。可逆的 Fc⁺/Fc 电对是非水电化学的标准内参比。",
+    },
+  },
+  {
+    id: "q-crarene",
+    formula: "Cr(η⁶-C₆H₆)(CO)₃",
+    name: { en: "(Benzene)chromium tricarbonyl", zh: "苯三羰基铬" },
+    correctVec: 18,
+    choices: [16, 17, 18, 20],
+    hint: {
+      en: "η⁶-Benzene is a neutral L₃ donor (6e); each CO is L (2e).",
+      zh: "η⁶-苯为中性 L₃ 配体（6e），每个 CO 为 L（2e）。",
+    },
+    explanation: {
+      en: "Cr(0) d⁶ (6e) + η⁶-C₆H₆ (6e) + 3×CO (6e) = 18e⁻. The Cr(CO)₃ unit withdraws electron density so the ring can undergo nucleophilic aromatic substitution.",
+      zh: "Cr(0) d⁶ (6e) + η⁶-C₆H₆ (6e) + 3×CO (6e) = 18e⁻。Cr(CO)₃ 单元吸电子，使苯环可发生亲核芳香取代。",
+    },
+  },
+  {
+    id: "q-rhco2i2",
+    formula: "cis-[Rh(CO)₂I₂]⁻",
+    name: { en: "Monsanto catalyst anion", zh: "孟山都催化剂阴离子" },
+    correctVec: 16,
+    choices: [14, 16, 17, 18],
+    hint: {
+      en: "Rh is Group 9; two I⁻ are X-type and the complex carries a −1 charge.",
+      zh: "Rh 为第 9 族；两个 I⁻ 为 X 型配体，配离子带 −1 电荷。",
+    },
+    explanation: {
+      en: "Ionic: Rh(+I) d⁸ (8e) + 2×CO (4e) + 2×I⁻ (4e) = 16e⁻. Neutral: 9 + 1 (charge) + 4 + 2 = 16e⁻. Square-planar and nucleophilic toward CH₃I.",
+      zh: "离子法：Rh(+I) d⁸ (8e) + 2×CO (4e) + 2×I⁻ (4e) = 16e⁻；中性法：9 + 1 + 4 + 2 = 16e⁻。平面四方，对 CH₃I 具亲核性。",
+    },
+  },
+  {
+    id: "q-co2co8",
+    formula: "Co₂(CO)₆(μ-CO)₂ (per Co)",
+    name: { en: "Dicobalt octacarbonyl", zh: "八羰基二钴（单钴计）" },
+    correctVec: 18,
+    choices: [16, 17, 18, 19],
+    hint: {
+      en: "Each Co has 3 terminal COs, shares 2 bridging COs (1e to each Co), and one Co–Co bond.",
+      zh: "每个 Co 有 3 个端基 CO，共享 2 个桥联 CO（各向每个 Co 提供 1e），另有一条 Co–Co 键。",
+    },
+    explanation: {
+      en: "Co(0) d⁹ (9e) + 3×CO (6e) + 2×μ-CO (2e) + Co–Co (1e) = 18e⁻ per Co.",
+      zh: "Co(0) d⁹ (9e) + 3×CO (6e) + 2×μ-CO (2e) + Co–Co (1e) = 每钴 18e⁻。",
+    },
+  },
+  {
+    id: "q-tico6",
+    formula: "[Ti(CO)₆]²⁻",
+    name: { en: "Hexacarbonyltitanate(2−)", zh: "六羰基钛酸根(2−)" },
+    correctVec: 18,
+    choices: [14, 16, 18, 20],
+    hint: {
+      en: "Ti is Group 4, but the 2− charge adds two electrons.",
+      zh: "Ti 为第 4 族，但 2− 电荷额外带来 2 个电子。",
+    },
+    explanation: {
+      en: "Ti(−II) d⁶ (6e) + 6×CO (12e) = 18e⁻. Isoelectronic with Cr(CO)₆, but the very electron-rich Ti pushes ν(CO) down to ≈1748 cm⁻¹.",
+      zh: "Ti(−II) d⁶ (6e) + 6×CO (12e) = 18e⁻。与 Cr(CO)₆ 等电子，但极富电子的 Ti 使 ν(CO) 降至约 1748 cm⁻¹。",
+    },
+  },
+  {
+    id: "q-cpmnco3",
+    formula: "(η⁵-C₅H₅)Mn(CO)₃",
+    name: { en: "Cymantrene", zh: "环戊二烯基三羰基锰" },
+    correctVec: 18,
+    choices: [16, 17, 18, 19],
+    hint: {
+      en: "Mn is Group 7; Cp is L₂X (5e neutral, or Cp⁻ 6e ionic).",
+      zh: "Mn 为第 7 族；Cp 为 L₂X（中性法 5e，离子法 Cp⁻ 6e）。",
+    },
+    explanation: {
+      en: "Ionic: Mn(+I) d⁶ (6e) + Cp⁻ (6e) + 3×CO (6e) = 18e⁻. Neutral: 7 + 5 + 6 = 18e⁻. A classic three-legged piano stool.",
+      zh: "离子法：Mn(+I) d⁶ (6e) + Cp⁻ (6e) + 3×CO (6e) = 18e⁻；中性法：7 + 5 + 6 = 18e⁻。经典三腿钢琴凳结构。",
+    },
+  },
+  {
+    id: "q-cp2zrmeplus",
+    formula: "[Cp₂ZrMe]⁺",
+    name: { en: "Kaminsky polymerization cation", zh: "Kaminsky 聚合活性阳离子" },
+    correctVec: 14,
+    choices: [12, 14, 16, 18],
+    hint: {
+      en: "Zr is Group 4; Cp and Me are both anionic in the ionic method, and the complex is +1.",
+      zh: "Zr 为第 4 族；离子法中 Cp 与 Me 均为阴离子配体，配合物带 +1 电荷。",
+    },
+    explanation: {
+      en: "Ionic: Zr(+IV) d⁰ (0e) + 2×Cp⁻ (12e) + CH₃⁻ (2e) = 14e⁻. This highly electrophilic, unsaturated cation (made by MAO activation of Cp₂ZrCl₂) polymerizes alkenes.",
+      zh: "离子法：Zr(+IV) d⁰ (0e) + 2×Cp⁻ (12e) + CH₃⁻ (2e) = 14e⁻。由 MAO 活化 Cp₂ZrCl₂ 得到的强亲电、不饱和阳离子，可催化烯烃聚合。",
+    },
+  },
 ];
 
 export function ElectronCountingLab({
@@ -179,6 +301,9 @@ export function ElectronCountingLab({
 
   // Quiz state
   const [quizIdx, setQuizIdx] = useState(0);
+  const [quizOrder, setQuizOrder] = useState<number[]>(() =>
+    QUIZ_QUESTIONS.map((_, i) => i),
+  );
   const [pickedChoice, setPickedChoice] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [score, setScore] = useState(0);
@@ -252,6 +377,15 @@ export function ElectronCountingLab({
   }, [metal, ligandEntries, charge]);
 
   const statusText = useMemo(() => {
+    if (result.warnings.includes("negative-d") || result.warnings.includes("d-over-10")) {
+      return {
+        title: { en: "Not a chemically valid complex", zh: "并非化学上合理的配合物" },
+        desc: {
+          en: "The arithmetic still converges, but the metal's d-electron count is impossible — fix the ligand set or charge first.",
+          zh: "两种算法仍会收敛，但金属的 d 电子数不可能成立——请先修正配体组成或电荷。",
+        },
+      };
+    }
     if (result.status === "18e") {
       return {
         title: { en: "18-electron closed shell", zh: "18 电子稳定闭壳层" },
@@ -267,6 +401,15 @@ export function ElectronCountingLab({
         desc: {
           en: "Favored by d⁸ square-planar (Rh, Ir, Pd, Pt) and early d⁰ bent metallocenes (Ti, Zr).",
           zh: "常见于 d⁸ 平面四方（Rh、Ir、Pd、Pt）及前过渡 d⁰ 弯曲茂金属（Ti、Zr），易于活化底物。",
+        },
+      };
+    }
+    if (result.status === "17e") {
+      return {
+        title: { en: "17-electron radical (one short of 18)", zh: "17 电子自由基（比 18 少 1 个）" },
+        desc: {
+          en: "Odd-electron metalloradicals such as V(CO)₆ and ferrocenium [FeCp₂]⁺ are paramagnetic and eager to gain one electron, dimerize, or substitute fast (associatively).",
+          zh: "如 V(CO)₆、二茂铁鎓 [FeCp₂]⁺ 等奇电子金属自由基呈顺磁性，倾向于得到 1 个电子、二聚，或经缔合途径快速取代。",
         },
       };
     }
@@ -288,7 +431,30 @@ export function ElectronCountingLab({
     };
   }, [result]);
 
-  const currentQ = QUIZ_QUESTIONS[quizIdx];
+  const warnings = useMemo(() => {
+    const out: { en: string; zh: string }[] = [];
+    if (result.warnings.includes("negative-d")) {
+      out.push({
+        en: `Impossible: d${result.dCount} — ${result.metal.symbol} (group ${result.metal.group}) cannot reach oxidation state ${result.oxidationRoman}. Remove X-type ligands or raise the charge.`,
+        zh: `不可能的构型：d${result.dCount} —— ${result.metal.symbol}（第 ${result.metal.group} 族）无法达到 ${result.oxidationRoman} 氧化态，请减少 X 型配体或调整电荷。`,
+      });
+    }
+    if (result.warnings.includes("d-over-10")) {
+      out.push({
+        en: `d${result.dCount} exceeds the 10 electrons a d-shell can hold — the formal oxidation state is unrealistically negative.`,
+        zh: `d${result.dCount} 超过 d 轨道最多容纳的 10 个电子——形式氧化态负得不合理。`,
+      });
+    }
+    if (result.warnings.includes("no-ligands")) {
+      out.push({
+        en: "No ligands yet: add some to build a complex.",
+        zh: "尚未添加配体：请先组装配位环境。",
+      });
+    }
+    return out;
+  }, [result]);
+
+  const currentQ = quizOrder.length ? QUIZ_QUESTIONS[quizOrder[quizIdx]] : QUIZ_QUESTIONS[0];
 
   return (
     <section className="count" id="counting">
@@ -399,26 +565,33 @@ export function ElectronCountingLab({
             </div>
             <div className="sandbox-quick-presets">
               <span>{primaryText(lang, { en: "Load preset:", zh: "快速载入：" })}</span>
-              {COMPLEXES.slice(0, 6).map((c) => (
-                <button
-                  type="button"
-                  key={c.id}
-                  className="mini-preset"
-                  onClick={() => loadPreset(c)}
-                >
-                  {c.name.en.split(" ")[0]} ({c.metal})
-                </button>
-              ))}
-              <button
-                type="button"
-                className="mini-preset"
-                onClick={() => {
-                  const ti = COMPLEXES.find((c) => c.id === "cp2ticl2");
-                  if (ti) loadPreset(ti);
+              <select
+                className="preset-select"
+                aria-label="Load a complex from the atlas"
+                value=""
+                onChange={(e) => {
+                  const c = COMPLEXES.find((x) => x.id === e.target.value);
+                  if (c) loadPreset(c);
                 }}
               >
-                Cp₂TiCl₂ (16e)
-              </button>
+                <option value="" disabled>
+                  {primaryText(lang, { en: `Atlas (${COMPLEXES.length})…`, zh: `图谱（${COMPLEXES.length}）…` })}
+                </option>
+                {COMPLEXES.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {primaryText(lang, c.name)} · {c.formula} ({c.electrons}e)
+                  </option>
+                ))}
+              </select>
+              {["ferrocene", "vaska", "co2co8", "schrock-mo"].map((id) => {
+                const c = COMPLEXES.find((x) => x.id === id);
+                if (!c) return null;
+                return (
+                  <button type="button" key={id} className="mini-preset" onClick={() => loadPreset(c)}>
+                    {c.name.en.split(" ")[0]} ({c.metal})
+                  </button>
+                );
+              })}
               <button
                 type="button"
                 className="mini-preset reset-mini"
@@ -472,7 +645,7 @@ export function ElectronCountingLab({
                     {primaryText(lang, { en: "Complex Charge", zh: "配合物总电荷" })}
                   </span>
                   <div className="seg-group">
-                    {[-2, -1, 0, 1, 2].map((q) => (
+                    {[-3, -2, -1, 0, 1, 2, 3].map((q) => (
                       <button
                         type="button"
                         key={q}
@@ -519,7 +692,7 @@ export function ElectronCountingLab({
               </div>
 
               <div className="ligand-palette">
-                {LIGAND_LIBRARY.slice(0, 12).map((lig) => {
+                {LIGAND_LIBRARY.map((lig) => {
                   const count = ligands[lig.id];
                   return (
                     <div
@@ -558,25 +731,36 @@ export function ElectronCountingLab({
 
             {/* Right: Live Convergence Result Card */}
             <div className="sandbox-result">
-              <div className={`vec-hero vec-${result.status}`}>
+              <div className={`vec-hero vec-${result.warnings.includes("negative-d") || result.warnings.includes("d-over-10") ? "electron-poor" : result.status}`}>
                 <div className="vec-circle">
                   <b>{result.ionicTotal}</b>
                   <span>e⁻</span>
                 </div>
                 <div>
                   <span className="converge-badge">
-                    <CheckCircle2 size={13} />
+                    {result.converged ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
                     {result.converged
                       ? primaryText(lang, {
                           en: "Ionic & Neutral converged",
                           zh: "离子法与中性法完全收敛",
                         })
-                      : "Mismatch"}
+                      : primaryText(lang, { en: "Methods disagree", zh: "两种方法结果不一致" })}
                   </span>
                   <h4>{primaryText(lang, statusText.title)}</h4>
                   <p>{primaryText(lang, statusText.desc)}</p>
                 </div>
               </div>
+
+              {warnings.length > 0 && (
+                <ul className="count-warnings" role="status">
+                  {warnings.map((w) => (
+                    <li key={w.en}>
+                      <AlertTriangle size={13} />
+                      <span>{primaryText(lang, w)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <div className="result-kpis">
                 <div>
@@ -698,8 +882,28 @@ export function ElectronCountingLab({
             <span className="sandbox-kicker">
               <Award size={14} />
               {primaryText(lang, { en: "CHALLENGE QUESTION", zh: "电子计数挑战题" })}{" "}
-              0{quizIdx + 1} / 0{QUIZ_QUESTIONS.length}
+              {String(quizIdx + 1).padStart(2, "0")} / {String(QUIZ_QUESTIONS.length).padStart(2, "0")}
             </span>
+            <button
+              type="button"
+              className="mini-preset quiz-shuffle"
+              onClick={() => {
+                const order = QUIZ_QUESTIONS.map((_, i) => i);
+                for (let i = order.length - 1; i > 0; i--) {
+                  const j = Math.floor(Math.random() * (i + 1));
+                  [order[i], order[j]] = [order[j], order[i]];
+                }
+                setQuizOrder(order);
+                setQuizIdx(0);
+                setPickedChoice(null);
+                setShowHint(false);
+                setScore(0);
+                setAnsweredCount(0);
+              }}
+            >
+              <Shuffle size={12} />
+              {primaryText(lang, { en: "Shuffle & restart", zh: "打乱并重新开始" })}
+            </button>
             <div className="quiz-score">
               {primaryText(lang, { en: "Score:", zh: "得分：" })}{" "}
               <b>

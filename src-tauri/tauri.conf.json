@@ -1,0 +1,46 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Orbital Lab",
+  "mainBinaryName": "orbital-lab",
+  "version": "../package.json",
+  "identifier": "io.github.felixjiashengfu.orbitallab",
+  "build": {
+    "frontendDist": "../out",
+    "devUrl": "http://localhost:3000",
+    "beforeDevCommand": "npm run dev:next",
+    "beforeBuildCommand": "npm run build:static"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Education",
+    "publisher": "Jiasheng Fu",
+    "copyright": "© 2026 Jiasheng Fu",
+    "homepage": "https://felixjiashengfu.github.io/orbital-lab-organometallic/",
+    "shortDescription": "Interactive bilingual organometallic chemistry lab",
+    "longDescription": "Orbital Lab is a bilingual (English / 中文) interactive organometallic chemistry lab: 20 landmark complexes in true 3D, animated elementary mechanisms, catalytic cycles, a π-backbonding IR simulator, a Tolman ligand map and an 18-electron counting sandbox with practice quiz. Works fully offline.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "deb": { "section": "education" }
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" }
+    },
+    "android": {
+      "minSdkVersion": 24,
+      "debugApplicationIdSuffix": ".debug"
+    }
+  }
+}
