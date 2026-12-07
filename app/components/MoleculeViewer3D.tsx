@@ -19,6 +19,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import { PointGroup } from "../lib/pointGroup";
 import React, { Component, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -1087,17 +1088,17 @@ function CameraRig({
   complexId,
   zoomCommand,
   resetSignal,
-  isDinuclear,
+  frameDist,
 }: {
   complexId: string;
   zoomCommand: { seq: number; factor: number };
   resetSignal: number;
-  isDinuclear: boolean;
+  frameDist: number;
 }) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const { camera } = useThree();
 
-  const defaultDist = isDinuclear ? 9.5 : 8.2;
+  const defaultDist = frameDist;
 
   // Frame cleanly whenever complex changes or user hits Reset
   useEffect(() => {
@@ -1171,7 +1172,18 @@ export function MoleculeViewer3D({
   const [resetSignal, setResetSignal] = useState(0);
   const [zoomCommand, setZoomCommand] = useState({ seq: 0, factor: 1 });
 
-  const isDinuclear = complex.metals.length > 1;
+  // Auto-frame: fit the farthest ligand anchor (+ substituent reach) so labels such as
+  // "=CHPh" or "CO (ax)" are never clipped at the canvas edge.
+  const frameDist = useMemo(() => {
+    let r = 0;
+    for (const lig of complex.ligands3D) {
+      const m = complex.metals[lig.metalIndex ?? 0]?.pos ?? [0, 0, 0];
+      const d = Math.hypot(m[0] + lig.pos[0], m[1] + lig.pos[1], m[2] + lig.pos[2]);
+      r = Math.max(r, d);
+    }
+    const reach = r + 1.9; // C≡O / substituents + label pins extend ~1.9 beyond the anchor
+    return THREE.MathUtils.clamp(reach * 2.9, 8.6, 13.5);
+  }, [complex]);
 
   return (
     <div className="viewer">
@@ -1179,7 +1191,7 @@ export function MoleculeViewer3D({
         <div className="viewer-badge">
           <span className="live-dot" />
           <span className="live-tag">3D LIVE</span>
-          <span className="pg-tag">{complex.pointGroup}</span>
+          <PointGroup className="pg-tag" value={complex.pointGroup} />
           <span className="geom-tag">{primaryText(lang, complex.geometry)}</span>
         </div>
 
@@ -1376,7 +1388,7 @@ export function MoleculeViewer3D({
             complexId={complex.id}
             zoomCommand={zoomCommand}
             resetSignal={resetSignal}
-            isDinuclear={isDinuclear}
+            frameDist={frameDist}
           />
         </Canvas>
       </CanvasErrorBoundary>

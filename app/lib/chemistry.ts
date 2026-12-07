@@ -255,7 +255,9 @@ export type ElectronCountResult = {
   neutralChargeAdjustment: number;
   neutralTotal: number;
   converged: boolean;
-  status: "18e" | "16e" | "electron-poor" | "electron-rich";
+  status: "18e" | "17e" | "16e" | "electron-poor" | "electron-rich";
+  /** Chemically impossible / suspicious inputs worth flagging to learners */
+  warnings: ("negative-d" | "d-over-10" | "no-ligands" | "odd-electron")[];
 };
 
 export function formatRomanOxidation(os: number): string {
@@ -321,14 +323,24 @@ export function countElectrons(
     neutralLigandElectrons +
     metalMetalBonds;
 
+  // 17e radicals (V(CO)6, ferrocenium) are one electron SHORT of 18,
+  // so they must never be labelled "electron-rich (>18e)".
   const status: ElectronCountResult["status"] =
     ionicTotal === 18
       ? "18e"
-      : ionicTotal === 16
-        ? "16e"
-        : ionicTotal < 16
-          ? "electron-poor"
-          : "electron-rich";
+      : ionicTotal === 17
+        ? "17e"
+        : ionicTotal === 16
+          ? "16e"
+          : ionicTotal < 16
+            ? "electron-poor"
+            : "electron-rich";
+
+  const warnings: ElectronCountResult["warnings"] = [];
+  if (dCount < 0) warnings.push("negative-d");
+  if (dCount > 10) warnings.push("d-over-10");
+  if (ligands.every((l) => l.count <= 0)) warnings.push("no-ligands");
+  if (ionicTotal % 2 !== 0) warnings.push("odd-electron");
 
   return {
     metal,
@@ -344,5 +356,6 @@ export function countElectrons(
     neutralTotal,
     converged: ionicTotal === neutralTotal,
     status,
+    warnings,
   };
 }

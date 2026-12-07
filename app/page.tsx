@@ -11,11 +11,14 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ElectronCountingLab } from "./components/ElectronCountingLab";
 import { MoleculeViewer3D } from "./components/MoleculeViewer3D";
 import { OrbitalLabSection } from "./components/OrbitalLabSection";
 import { ReactionStudio } from "./components/ReactionStudio";
+import { PointGroup } from "./lib/pointGroup";
+import { CATALYTIC_CYCLES } from "./data/cycles";
+import { REACTIONS } from "./data/reactions";
 import {
   COMPLEXES,
   type ComplexCategory,
@@ -32,7 +35,7 @@ import {
 
 const CATEGORIES: { id: ComplexCategory; label: { en: string; zh: string } }[] =
   [
-    { id: "all", label: { en: "All (16)", zh: "全部 (16)" } },
+    { id: "all", label: { en: "All", zh: "全部" } },
     { id: "metallocene", label: { en: "Metallocenes", zh: "茂金属" } },
     { id: "carbonyl", label: { en: "Carbonyls", zh: "羰基簇合物" } },
     { id: "catalyst", label: { en: "Catalysts", zh: "催化核心" } },
@@ -79,6 +82,26 @@ export default function Home() {
   const [category, setCategory] = useState<ComplexCategory>("all");
   const [query, setQuery] = useState("");
   const [lang, setLang] = useState<Lang>("both");
+
+  // Remember the learner's language choice and keep <html lang> honest for screen readers.
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("orbital-lab-lang");
+      // Read after hydration so the static HTML (always "both") matches the first client render.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (saved === "en" || saved === "zh" || saved === "both") setLang(saved);
+    } catch {
+      /* storage unavailable (private mode / sandboxed webview) */
+    }
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+    try {
+      window.localStorage.setItem("orbital-lab-lang", lang);
+    } catch {
+      /* ignore */
+    }
+  }, [lang]);
   const [sandboxPreset, setSandboxPreset] = useState<{
     complex: ComplexDef | null;
     seq: number;
@@ -94,14 +117,20 @@ export default function Home() {
         c.name.zh.toLowerCase().includes(q) ||
         c.formula.toLowerCase().includes(q) ||
         c.metal.toLowerCase().includes(q) ||
-        c.geometry.en.toLowerCase().includes(q)
+        c.geometry.en.toLowerCase().includes(q) ||
+        c.geometry.zh.includes(q) ||
+        c.pointGroup.toLowerCase().includes(q) ||
+        `${c.electrons}e`.includes(q)
       );
     });
   }, [category, query]);
 
+  // If the active filter hides the selected complex, show the first visible one
+  // instead of leaving an invisible selection in the 3D viewer.
   const mol =
-    COMPLEXES.find((c) => c.id === selectedId) ??
+    filteredComplexes.find((c) => c.id === selectedId) ??
     filteredComplexes[0] ??
+    COMPLEXES.find((c) => c.id === selectedId) ??
     COMPLEXES[0];
   const molIndex = COMPLEXES.findIndex((c) => c.id === mol.id);
 
@@ -179,8 +208,8 @@ export default function Home() {
 
           <p className="hero-lead">
             {primaryText(lang, {
-              en: "Inspect 16 landmark organometallic complexes in true 3D geometry, animate elementary steps and catalytic cycles, simulate π-backbonding IR shifts, and verify 18-electron counts with dual-method precision.",
-              zh: "在真实 3D 构型中探索 16 个里程碑有机金属配合物，实时演播基元反应与催化循环，模拟 π 返馈红外光谱偏移，并用离子法与中性法双轨精通 18 电子计数。",
+              en: `Inspect ${COMPLEXES.length} landmark organometallic complexes in true 3D geometry, animate elementary steps and catalytic cycles, simulate π-backbonding IR shifts, and verify 18-electron counts with dual-method precision.`,
+              zh: `在真实 3D 构型中探索 ${COMPLEXES.length} 个里程碑有机金属配合物，实时演播基元反应与催化循环，模拟 π 返馈红外光谱偏移，并用离子法与中性法双轨精通 18 电子计数。`,
             })}
           </p>
 
@@ -210,14 +239,14 @@ export default function Home() {
 
           <div className="hero-stats">
             <span>
-              <b>16</b>
+              <b>{COMPLEXES.length}</b>
               {primaryText(lang, {
                 en: "true-3D complexes",
                 zh: "真实 3D 配合物",
               })}
             </span>
             <span>
-              <b>6 + 4</b>
+              <b>{REACTIONS.length} + {CATALYTIC_CYCLES.length}</b>
               {primaryText(lang, {
                 en: "mechanisms & catalytic cycles",
                 zh: "基元机理与催化循环",
@@ -274,7 +303,12 @@ export default function Home() {
                   className={category === cat.id ? "active" : ""}
                   onClick={() => setCategory(cat.id)}
                 >
-                  {primaryText(lang, cat.label)}
+                  {primaryText(lang, cat.label)}{" "}
+                  <span className="pill-count">
+                    {cat.id === "all"
+                      ? COMPLEXES.length
+                      : COMPLEXES.filter((c) => c.category === cat.id).length}
+                  </span>
                 </button>
               ))}
             </div>
@@ -334,7 +368,7 @@ export default function Home() {
                 {primaryText(lang, { en: "COMPLEX", zh: "配合物" })}{" "}
                 {String(molIndex + 1).padStart(2, "0")} / {COMPLEXES.length}
               </p>
-              <span className="pg-pill">{mol.pointGroup}</span>
+              <PointGroup className="pg-pill" value={mol.pointGroup} />
             </div>
 
             <h3>

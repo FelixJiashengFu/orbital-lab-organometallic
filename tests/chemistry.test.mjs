@@ -38,7 +38,7 @@ test("complexes dataset enforces textbook organometallic chemistry invariants", 
 
   // Ensure all 16 complexes are present
   const idMatches = [...src.matchAll(/^\s+id:\s*"([^"]+)",$/gm)];
-  assert.equal(idMatches.length, 16, "Should ship 16 landmark organometallic complexes");
+  assert.equal(idMatches.length, 20, "Should ship 20 landmark organometallic complexes");
 });
 
 test("electron counting math converges between ionic and neutral methods", async () => {

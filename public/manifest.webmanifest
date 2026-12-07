@@ -1,0 +1,19 @@
+{
+  "name": "Orbital Lab — Interactive Organometallic Chemistry",
+  "short_name": "Orbital Lab",
+  "description": "Bilingual (EN/中文) 3D organometallic chemistry lab: 20 complexes, mechanisms, catalytic cycles, IR backbonding simulator and 18-electron counting.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10231e",
+  "theme_color": "#10231e",
+  "lang": "zh-CN",
+  "categories": ["education", "science"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

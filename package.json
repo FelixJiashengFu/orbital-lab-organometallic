@@ -1,7 +1,7 @@
 {
   "name": "orbital-lab-organometallic",
-  "version": "2.0.0",
-  "description": "Interactive bilingual 3D organometallic chemistry lab featuring molecular geometry atlas, reaction mechanisms, catalytic cycles, Dewar–Chatt–Duncanson IR simulator, and 18-electron counting sandbox.",
+  "version": "2.1.0",
+  "description": "Interactive bilingual 3D organometallic chemistry lab — 20 landmark complexes, reaction mechanisms, 5 catalytic cycles, Dewar–Chatt–Duncanson IR simulator and 18-electron counting sandbox. Web (PWA), Windows, macOS, Linux and Android.",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -15,8 +15,13 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:unit": "node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern out",
-    "db:generate": "drizzle-kit generate"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern out --ignore-pattern src-tauri/target --ignore-pattern src-tauri/gen",
+    "db:generate": "drizzle-kit generate",
+    "build:static": "node scripts/build-static.mjs",
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
+    "android:build": "tauri android build --apk"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
@@ -31,6 +36,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
     "@tailwindcss/postcss": "4.2.1",
+    "@tauri-apps/cli": "^2.13.0",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",

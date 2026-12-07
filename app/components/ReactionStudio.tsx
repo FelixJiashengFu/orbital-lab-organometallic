@@ -194,58 +194,82 @@ function MechanismCanvas({
     }
 
     case "oxidative-addition": {
-      // trans-IrCl(CO)L2 + H2 -> cis-IrH2Cl(CO)L2
+      // trans-IrCl(CO)L2 + H2 -> IrH2Cl(CO)L2
+      // The square plane is drawn in perspective: the two PPh3 sit front/back and stay
+      // trans throughout. H2 approaches from above, parallel to the P–Ir–P axis; Cl and
+      // CO fold down so each new H ends up trans to Cl or CO (cis-dihydride).
       const mx = 230;
-      const my = 152;
+      const my = 158;
       const approach = smoothstep(0.0, 0.55, p);
       const cleave = smoothstep(0.35, 0.92, p);
       const fold = smoothstep(0.25, 0.95, p);
 
-      const hY = lerp(34, my - 64, approach);
-      const hSpread = lerp(18, 56, cleave);
-      const h1x = mx - hSpread;
-      const h2x = mx + hSpread;
+      // Cl (right) and CO (left) fold downward, away from incoming H2
+      const clX = lerp(mx + 92, mx + 72, fold);
+      const clY = lerp(my + 6, my + 70, fold);
+      const coX = lerp(mx - 92, mx - 94, fold);
+      const coY = lerp(my - 6, my + 36, fold);
+      // PPh3: front (lower-left, large) and back (upper-right, faded) — trans pair
+      const lfX = mx - 18;
+      const lfY = my + 58;
+      const lbX = mx + 30;
+      const lbY = my - 40;
 
-      // Folding trans PPh3 ligands slightly down as octahedral geometry forms
-      const lY = lerp(my, my + 34, fold);
-      const clX = lerp(mx - 84, mx - 76, fold);
-      const coX = lerp(mx + 84, mx + 76, fold);
+      // H2 centre comes down; the H atoms separate along the P–P direction
+      const hcX = mx;
+      const hcY = lerp(30, my - 74, approach);
+      const spread = lerp(14, 40, cleave);
+      const h1x = hcX - spread * 0.62; // toward the front PPh3 side (left) → trans to Cl
+      const h1y = hcY + spread * 0.32;
+      const h2x = hcX + spread * 0.62; // toward the back PPh3 side (right) → trans to CO
+      const h2y = hcY - spread * 0.32;
+      const planeOpacity = 0.55 * (1 - fold);
 
       scene = (
         <g>
-          {/* Existing ligands folding */}
-          {renderBond(mx, my, clX, lY)}
-          {renderBond(mx, my, coX, lY)}
-          {renderBond(mx, my, mx - 48, my + 66, { opacity: 0.72 })}
-          {renderBond(mx, my, mx + 48, my + 66, { opacity: 0.72 })}
+          {/* Square coordination plane (fades as the octahedron forms) */}
+          {planeOpacity > 0.03 && (
+            <polygon
+              points={`${mx + 92},${my + 6} ${lbX},${lbY} ${mx - 92},${my - 6} ${lfX},${lfY}`}
+              fill="rgba(140, 218, 199, 0.07)"
+              stroke="rgba(140, 218, 199, 0.5)"
+              strokeDasharray="3 5"
+              opacity={planeOpacity}
+            />
+          )}
+          {/* Back PPh3 is behind the metal */}
+          {renderBond(mx, my, lbX, lbY, { opacity: 0.55 })}
+          {renderAtom(lbX, lbY, 16, "#b9802a", "L", "#10231e", 11)}
 
-          {/* Breaking H-H bond */}
-          {renderBond(h1x, hY, h2x, hY, {
+          {renderBond(mx, my, clX, clY)}
+          {renderBond(mx, my, coX, coY)}
+          {renderBond(mx, my, lfX, lfY)}
+
+          {/* Breaking H–H bond */}
+          {renderBond(h1x, h1y, h2x, h2y, {
             color: "#9fe0d0",
             opacity: clamp01(1 - cleave * 1.15),
             dashed: cleave > 0.2,
             width: 3.4,
           })}
-          {/* Forming Ir-H bonds */}
-          {renderBond(mx, my, h1x, hY, {
+          {/* Forming Ir–H bonds */}
+          {renderBond(mx, my, h1x, h1y, {
             color: "#d8fa7c",
             opacity: smoothstep(0.2, 0.75, p),
             dashed: p < 0.72,
-            width: 3.2,
           })}
-          {renderBond(mx, my, h2x, hY, {
+          {renderBond(mx, my, h2x, h2y, {
             color: "#d8fa7c",
             opacity: smoothstep(0.2, 0.75, p),
             dashed: p < 0.72,
-            width: 3.2,
           })}
-          {/* 3-center TS halo */}
+          {/* 3-centre σ-complex halo */}
           {tsGlow > 0.25 && (
             <ellipse
               cx={mx}
-              cy={my - 36}
-              rx={50}
-              ry={34}
+              cy={my - 44}
+              rx={52}
+              ry={36}
               fill="rgba(216, 250, 124, 0.08)"
               stroke="#d8fa7c"
               strokeDasharray="4 4"
@@ -253,13 +277,25 @@ function MechanismCanvas({
             />
           )}
 
-          {renderAtom(clX, lY, 20, "#4ade80", "Cl", "#10231e", 11)}
-          {renderAtom(coX, lY, 20, "#e26d5c", "CO", "#10231e", 11)}
-          {renderAtom(mx - 48, my + 66, 20, "#f59e0b", "L", "#10231e", 12)}
-          {renderAtom(mx + 48, my + 66, 20, "#f59e0b", "L", "#10231e", 12)}
-          {renderAtom(h1x, hY, 17, "#d8fa7c", "H", "#10231e", 12)}
-          {renderAtom(h2x, hY, 17, "#d8fa7c", "H", "#10231e", 12)}
+          {renderAtom(clX, clY, 20, "#4ade80", "Cl", "#10231e", 11)}
+          {renderAtom(coX, coY, 20, "#e26d5c", "CO", "#10231e", 11)}
+          {renderAtom(h1x, h1y, 16, "#d8fa7c", "H", "#10231e", 12)}
+          {renderAtom(h2x, h2y, 16, "#d8fa7c", "H", "#10231e", 12)}
           {renderAtom(mx, my, 27, "#8cdac7", "Ir", "#10231e", 15)}
+          {renderAtom(lfX, lfY, 21, "#f59e0b", "L", "#10231e", 12)}
+          {p > 0.9 && (
+            <text
+              x={16}
+              y={24}
+              textAnchor="start"
+              fill="#9fe0d0"
+              fontSize="11"
+              fontFamily="var(--mono), monospace"
+              opacity={smoothstep(0.9, 1, p)}
+            >
+              H trans to Cl · H trans to CO · L trans to L
+            </text>
+          )}
         </g>
       );
       break;
@@ -650,6 +686,7 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
 
   const rafRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number>(0);
+  const progressRef = useRef<number>(0);
 
   const reaction = REACTIONS[rxnIndex];
   const stageIndex: 0 | 1 | 2 = progress < 0.28 ? 0 : progress < 0.74 ? 1 : 2;
@@ -662,18 +699,17 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
       return;
     }
     lastTimeRef.current = performance.now();
+    progressRef.current = progress;
 
     const tick = (now: number) => {
       const dt = Math.min((now - lastTimeRef.current) / 1000, 0.1);
       lastTimeRef.current = now;
-      setProgress((prev) => {
-        const next = prev + dt * 0.28; // ~3.5s full cycle
-        if (next >= 1) {
-          setPlaying(false);
-          return 1;
-        }
-        return next;
-      });
+      progressRef.current = Math.min(1, progressRef.current + dt * 0.28); // ~3.5 s full run
+      setProgress(progressRef.current);
+      if (progressRef.current >= 1) {
+        setPlaying(false);
+        return;
+      }
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);
@@ -681,6 +717,8 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
+    // progress is only read when playback starts; the loop owns it afterwards.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing]);
 
   // Auto-advance catalytic cycle
@@ -741,7 +779,7 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
             className={mode === "mechanisms" ? "active" : ""}
             onClick={() => setMode("mechanisms")}
           >
-            {primaryText(lang, { en: "6 Elementary Steps", zh: "6 大基元步骤" })}
+            {primaryText(lang, { en: `${REACTIONS.length} Elementary Steps`, zh: `${REACTIONS.length} 大基元步骤` })}
           </button>
           <button
             type="button"
@@ -750,7 +788,7 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
             className={mode === "cycles" ? "active" : ""}
             onClick={() => setMode("cycles")}
           >
-            {primaryText(lang, { en: "4 Catalytic Cycles", zh: "4 大经典催化循环" })}
+            {primaryText(lang, { en: `${CATALYTIC_CYCLES.length} Catalytic Cycles`, zh: `${CATALYTIC_CYCLES.length} 大经典催化循环` })}
           </button>
         </div>
       </div>

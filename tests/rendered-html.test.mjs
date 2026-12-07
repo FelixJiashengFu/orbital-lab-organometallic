@@ -47,3 +47,32 @@ test("ships the upgraded v2 Orbital Lab experience without regressions", async (
   // High-contrast Play button text color explicitly enforced
   assert.match(css, /\.play-btn[\s\S]*?color:\s*var\(--ink\)/);
 });
+
+test("v2.1 regression guards: offline build, full ligand palette, PWA, native shells", async () => {
+  const read = (p) => readFile(new URL(p, import.meta.url), "utf8");
+  const layout = await read("../app/layout.tsx");
+  const counting = await read("../app/components/ElectronCountingLab.tsx");
+  const studio = await read("../app/components/ReactionStudio.tsx");
+  const manifest = JSON.parse(await read("../public/manifest.webmanifest"));
+  const tauri = JSON.parse(await read("../src-tauri/tauri.conf.json"));
+  const pkg = JSON.parse(await read("../package.json"));
+
+  // Builds must not depend on Google Fonts (offline CI, desktop, Android)
+  assert.doesNotMatch(layout, /next\/font\/google/);
+  assert.match(layout, /next\/font\/local/);
+
+  // Every ligand (incl. Schrock alkylidene/imido, NO, μ-CO) must be editable in the sandbox
+  assert.doesNotMatch(counting, /LIGAND_LIBRARY\.slice\(/);
+
+  // No state updates from inside a setState updater in the animation loop
+  assert.doesNotMatch(studio, /setProgress\(\(prev\)[\s\S]{0,200}setPlaying\(/);
+
+  // PWA manifest uses relative URLs so it works under the GitHub Pages basePath
+  assert.equal(manifest.start_url, "./");
+  assert.ok(manifest.icons.some((i) => i.purpose === "maskable"));
+
+  // Native app version follows package.json
+  assert.equal(tauri.version, "../package.json");
+  assert.equal(tauri.build.frontendDist, "../out");
+  assert.match(pkg.scripts["build:static"], /build-static/);
+});

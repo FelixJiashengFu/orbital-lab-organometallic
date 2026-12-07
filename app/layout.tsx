@@ -1,9 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import { NativeLinkBridge, ServiceWorkerRegister } from "./components/ServiceWorkerRegister";
 
-const sans = Geist({ variable: "--sans", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--mono", subsets: ["latin"] });
+// Geist (SIL OFL 1.1) is vendored in app/fonts so builds work fully offline
+// (GitHub Pages, Tauri desktop, Android) with no Google Fonts fetch.
+const sans = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  variable: "--sans",
+  weight: "100 900",
+  display: "swap",
+});
+const mono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  variable: "--mono",
+  weight: "100 900",
+  display: "swap",
+});
 
 const isGithubPages = process.env.GITHUB_PAGES === "true";
 const basePath = isGithubPages ? "/orbital-lab-organometallic" : "";
@@ -20,10 +33,21 @@ export const metadata: Metadata = {
   ),
   title: "Orbital Lab — Interactive Organometallic Chemistry",
   description:
-    "Explore 16 landmark organometallic complexes in true 3D, animate elementary mechanisms and catalytic cycles, simulate Dewar–Chatt–Duncanson backbonding & IR spectroscopy, and master 18-electron counting in an interactive bilingual lab.",
+    "Explore 20 landmark organometallic complexes in true 3D, animate elementary mechanisms and catalytic cycles, simulate Dewar–Chatt–Duncanson backbonding & IR spectroscopy, and master 18-electron counting in an interactive bilingual lab.",
+  manifest: `${basePath}/manifest.webmanifest`,
+  applicationName: "Orbital Lab",
+  appleWebApp: {
+    capable: true,
+    title: "Orbital Lab",
+    statusBarStyle: "black-translucent",
+  },
   icons: {
-    icon: `${basePath}/favicon.svg`,
+    icon: [
+      { url: `${basePath}/favicon.svg`, type: "image/svg+xml" },
+      { url: `${basePath}/icon-192.png`, sizes: "192x192", type: "image/png" },
+    ],
     shortcut: `${basePath}/favicon.svg`,
+    apple: `${basePath}/apple-touch-icon.png`,
   },
   openGraph: {
     title: "Orbital Lab — Interactive Organometallic Chemistry",
@@ -50,7 +74,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="zh-CN">
-      <body className={`${sans.variable} ${mono.variable}`}>{children}</body>
+      <body className={`${sans.variable} ${mono.variable}`}>
+        {children}
+        <ServiceWorkerRegister />
+        <NativeLinkBridge />
+      </body>
     </html>
   );
 }
