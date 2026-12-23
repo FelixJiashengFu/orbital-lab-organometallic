@@ -1,10 +1,10 @@
-import { ArrowUpRight, BookOpen, ExternalLink } from "lucide-react";
+import { ArrowUpRight, BookOpen, ExternalLink, Network } from "lucide-react";
 import { COMPLEXES } from "../data/complexes";
 import { CATALYTIC_CYCLES } from "../data/cycles";
 import { REACTIONS } from "../data/reactions";
 import { SOURCES, type SourceId } from "../data/sources";
 import { EXPERIMENTS } from "../data/experiments";
-import { LESSONS } from "../data/lessons";
+import { pairedCase } from "../lib/ai/learning";
 import { primaryText, type BiText, type Lang } from "../lib/i18n";
 import { LabLink } from "./LabLink";
 
@@ -41,14 +41,15 @@ export function Destinations({ lang, targets }: { lang: Lang; targets: string[] 
 }
 
 export function RelatedLesson({ lang, target }: { lang: Lang; target: string }) {
-  const direct: Record<string,string> = {
-    "experiment/angular": "aom", "experiment/field": "spin", "experiment/kinetics": "selectivity",
-    "experiment/isotope": "mass", "cycle/hydroformylation": "aldehyde", "cycle/amination": "last-bond",
-    "reaction/alkene-insertion": "aldehyde", "reaction/oxidative-addition": "oa", "reaction/reductive-elimination": "re"
-  };
-  const entry = LESSONS.find(l => l.id === direct[target]) ?? LESSONS.find(l => l.destinations.includes(target));
-  if (!entry) return null;
-  return <LabLink className="related-lesson" to={"lesson/" + entry.id}>
-    <BookOpen size={15} aria-hidden /> {primaryText(lang, entry.title)} <ArrowUpRight size={14} aria-hidden />
-  </LabLink>;
+  const example=pairedCase(target);
+  if (!example) return null;
+  const entry=example.lesson;
+  return <div className="paired-links">
+    <LabLink className="related-lesson" to={"lesson/" + entry.id}>
+      <BookOpen size={15} aria-hidden /> {primaryText(lang, entry.title)} <ArrowUpRight size={14} aria-hidden />
+    </LabLink>
+    <LabLink className="case-link" to={"ai/"+entry.id}>
+      <Network size={14} aria-hidden/> AI · {primaryText(lang, example.title)} <ArrowUpRight size={14} aria-hidden/>
+    </LabLink>
+  </div>;
 }

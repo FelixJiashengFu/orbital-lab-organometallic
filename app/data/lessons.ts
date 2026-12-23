@@ -587,7 +587,7 @@ export const LESSONS: Lesson[] = [
       "二茂铁从 18e 变成 17e，出现一个未成对电子。二茂钴从 19e 出发，失去单占反键轨道中的电子，形成抗磁性的 18e 二茂钴鎓。"),
     b("Matched counts alone do not imply identical redox potentials. Ligand substitution, medium and reference electrode also matter.",
       "相同的电子总数不能推出相同电位。取代基、介质和参比电极也会影响比较。"),
-    ["complex/ferrocenium","complex/cobaltocene","complex/cobaltocenium"], ["metal","count"],
+    ["complex/ferrocene","complex/ferrocenium","complex/cobaltocene","complex/cobaltocenium"], ["metal","count"],
     b("Which cation is isoelectronic with neutral ferrocene?", "哪个阳离子与中性二茂铁等电子？"),
     [b("[FeCp₂]⁺"),b("[CoCp₂]⁺"),b("[NiCp₂]⁺")], 1,
     b("Co(III) is d⁶. Two η⁵-Cp⁻ donors add 12e, reaching the same 18e count as Fe(II) in ferrocene.",

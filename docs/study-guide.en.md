@@ -1,6 +1,6 @@
 # Orbital Lab · Organometallic chemistry workbook
 
-[中文版](./study-guide.zh.md) · [Interactive lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/#learn)
+[中文版](./study-guide.zh.md) · [Interactive lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/#learn) · [AI companion workbook](./ai-guide.en.md)
 
 Each worked problem ends with a question. Decide on an answer before opening the explanation. Links under each lesson open the relevant structures, experiments and mechanisms.
 
@@ -50,7 +50,7 @@ In K[PtCl₃(C₂H₄)]·H₂O the anion has charge −1. With three Cl⁻ and n
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/charge) · [Zeise’s salt](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/charge) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/charge) · [Zeise’s salt](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
 
 Further reading  [IUPAC · Oxidation state](https://goldbook.iupac.org/terms/view/O04365) · [LibreTexts · Electron counting](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -77,7 +77,7 @@ For Vaska’s complex the ionic sum is 8 + 2(Cl) + 2(CO) + 4(P) = 16. The neutra
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/methods) · [Vaska’s complex](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vaska) · [Vanadium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6) · [Hexacarbonylvanadate(−I)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6-minus) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/methods) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/methods) · [Vaska’s complex](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vaska) · [Vanadium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6) · [Hexacarbonylvanadate(−I)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6-minus) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
 
 Further reading  [LibreTexts · Electron counting](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule) · [IUPAC · Oxidation state](https://goldbook.iupac.org/terms/view/O04365)
 
@@ -104,7 +104,7 @@ One η⁵-Cp binds through five neighbouring carbons but donates 6e as Cp⁻. On
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/notation) · [Ferrocene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocene) · [Dicobalt octacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/co2co8) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/notation) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/notation) · [Ferrocene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocene) · [Dicobalt octacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/co2co8) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
 
 Further reading  [IUPAC · Hapticity](https://goldbook.iupac.org/terms/view/08174) · [IUPAC · Denticity](https://goldbook.iupac.org/terms/view/D01594) · [LibreTexts · Ligand nomenclature](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/13%3A_Organometallic_Chemistry/13.02%3A_Nomenclature_Ligands_and_Classification) · [LibreTexts · Isolobality and clusters](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/10%3A_Organometallic_Chemistry/10.03%3A_The_Isolobal_Analogy)
 
@@ -131,7 +131,7 @@ An η³-allyl is LX, giving 3e neutral or 4e ionic. η⁵-Cp is L₂X, giving 5e
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cbc) · [Bis(benzene)chromium](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cr-benzene) · [(Benzene)chromium tricarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cr-arene-co3) · [Cymantrene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cymantrene) · [Hapticity change](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/hapticity)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cbc) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/cbc) · [Bis(benzene)chromium](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cr-benzene) · [(Benzene)chromium tricarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cr-arene-co3) · [Cymantrene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cymantrene) · [Hapticity change](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/hapticity)
 
 Further reading  [LibreTexts · Electron counting](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule) · [LibreTexts · Metallocenes](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/24%3A_Organometallic_chemistry-_d-block_elements/24.13%3A_Complexes_Containing_%28eta5%29-cyclopentadienyl_Ligands/24.13A%3A_Ferrocene_and_other_Metallocenes) · [IUPAC · Hapticity](https://goldbook.iupac.org/terms/view/08174)
 
@@ -158,7 +158,7 @@ Compare [NiCl₄]²⁻ and [Ni(CN)₄]²⁻. Both are d⁸, 16e. One is tetrahed
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/limits) · [Tetrachloridonickelate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4) · [Tetracyanidonickelate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cn4) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/limits) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/limits) · [Tetrachloridonickelate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4) · [Tetracyanidonickelate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cn4) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 Further reading  [OpenStax · Spectroscopy and magnetism](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) · [LibreTexts · Electron counting](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -185,7 +185,7 @@ Switch Co₂(CO)₈ to the all-terminal isomer. Each Co now has four terminal CO
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/bridges) · [Dicobalt octacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/co2co8) · [Dimanganese decacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mn2co10)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/bridges) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/bridges) · [Dicobalt octacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/co2co8) · [Dimanganese decacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mn2co10)
 
 Further reading  [LibreTexts · Isolobality and clusters](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/10%3A_Organometallic_Chemistry/10.03%3A_The_Isolobal_Analogy) · [LibreTexts · Electron counting](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -216,7 +216,7 @@ In a σ-only octahedral MO picture the upper metal-rich eɡ set is antibonding. 
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/octahedral) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [Chromium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/octahedral) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/octahedral) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [Chromium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
 
 Further reading  [OpenStax · Spectroscopy and magnetism](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) · [LibreTexts · Ligand field theory](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals) · [LibreTexts · Coordination bonding](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/07%3A_Coordination_Chemistry_II_-_Bonding/7.01%3A_Theories_of_Electronic_Structure)
 
@@ -243,7 +243,7 @@ In high-spin Fe(II), six electrons make one pair and four singles. In the strong
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/spin) · [Hexaaquairon(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/fe-aqua) · [Hexacyanidoferrate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/spin) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/spin) · [Hexaaquairon(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/fe-aqua) · [Hexacyanidoferrate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 Further reading  [OpenStax · Spectroscopy and magnetism](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) · [LibreTexts · Crystal field stabilisation](https://chem.libretexts.org/Courses/Calvin_University/Chem_230%3A_Essential_Inorganic_Chemistry/05%3A_Coordination_Chemistry_Introduction/5.05%3A_Crystal_Field_Stabilization_Energy)
 
@@ -270,7 +270,7 @@ For d⁶, high spin gives −0.4Δₒ and low spin gives −2.4Δₒ. Low spin g
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cfse) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [Hexacyanidoferrate(III)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferricyanide)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cfse) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/cfse) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [Hexacyanidoferrate(III)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferricyanide)
 
 Further reading  [LibreTexts · Crystal field stabilisation](https://chem.libretexts.org/Courses/Calvin_University/Chem_230%3A_Essential_Inorganic_Chemistry/05%3A_Coordination_Chemistry_Introduction/5.05%3A_Crystal_Field_Stabilization_Energy) · [OpenStax · Spectroscopy and magnetism](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -297,7 +297,7 @@ For tetrahedral d⁸ fill e⁴t₂⁴. The three upper orbitals have populations
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/tetra) · [Tetrachloridonickelate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/tetra) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/tetra) · [Tetrachloridonickelate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 Further reading  [OpenStax · Spectroscopy and magnetism](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) · [LibreTexts · Crystal field stabilisation](https://chem.libretexts.org/Courses/Calvin_University/Chem_230%3A_Essential_Inorganic_Chemistry/05%3A_Coordination_Chemistry_Introduction/5.05%3A_Crystal_Field_Stabilization_Energy)
 
@@ -324,7 +324,7 @@ For u = 4 the estimate is √24 = 4.90 μB. For u = 2 it is √8 = 2.83 μB. The
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/magnetism) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [Nickelocene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/nickelocene)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/magnetism) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/magnetism) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [Nickelocene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/nickelocene)
 
 Further reading  [LibreTexts · Magnetic susceptibility](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/10%3A_Coordination_Chemistry_II_-_Bonding/10.01%3A_Evidence_for_Electronic_Structures/10.1.02%3A_Magnetic_Susceptibility) · [OpenStax · Spectroscopy and magnetism](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -351,7 +351,7 @@ Pulling the axial donors away stabilises dz² relative to dx²−y². Two electr
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/jt) · [Elongated aquacopper(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cu-aqua) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/jt) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/jt) · [Elongated aquacopper(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cu-aqua) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 Further reading  [LibreTexts · Jahn–Teller effect](https://chem.libretexts.org/Courses/Duke_University/Textbook%3A_Modern_Applications_of_Chemistry_%28Cox%29/11%3A_Coordination_Chemistry/11.16%3A_Jahn-Teller_Effect) · [OpenStax · Spectroscopy and magnetism](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -382,7 +382,7 @@ In Zeise’s anion rotate the C=C axis out of the PtCl₃ plane. Donation remove
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/dcd) · [Zeise’s salt](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/dcd) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/dcd) · [Zeise’s salt](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals)
 
 Further reading  [LibreTexts · Alkene bonding](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/09%3A_Complexes_of_bound_Ligands/9.01%3A_Metal_Alkene_Complexes) · [NIST · Ethylene vibrational modes](https://webbook.nist.gov/cgi/cbook.cgi?ID=C74851&Mask=800) · [LibreTexts · Ligand field theory](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals)
 
@@ -409,7 +409,7 @@ Compare isoelectronic [Mn(CO)₆]⁺, Cr(CO)₆ and [V(CO)₆]⁻. Representativ
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/carbonyl) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [Hexacarbonylvanadate(−I)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6-minus) · [Hexacarbonyltitanate(−II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/tico6)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/carbonyl) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/carbonyl) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [Hexacarbonylvanadate(−I)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6-minus) · [Hexacarbonyltitanate(−II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/tico6)
 
 Further reading  [LibreTexts · Ligand field theory](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals) · [Mustansiriyah University · Carbonyl series](https://uomustansiriyah.edu.iq/media/lectures/6/6_2021_10_02%2104_48_29_PM.pdf#page=25) · [LibreTexts · CO and phosphines](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines)
 
@@ -436,7 +436,7 @@ PMe₃ and PPh₃ have representative TEPs of 2064.1 and 2068.9 cm⁻¹. PMe₃ 
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/phosphine) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [Pd(PPh₃)₄](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/pd-pph3-4)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/phosphine) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/phosphine) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [Pd(PPh₃)₄](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/pd-pph3-4)
 
 Further reading  [LibreTexts · Ligand parameters](https://chem.libretexts.org/Courses/East_Tennessee_State_University/CHEM_3110%3A_Descriptive_Inorganic_Chemistry/11%3A_Organometallic_Chemistry/11.01%3A_Organometallic_Ligands) · [LibreTexts · CO and phosphines](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines)
 
@@ -463,7 +463,7 @@ In (CO)₅W=C(OMe)Me the carbene contributes 2e and W is d⁶. In Mo(=CHR)(=NAr)
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/carbene) · [Fischer tungsten carbene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/fischer-carbene) · [Schrock Mo alkylidene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/schrock-mo) · [Grubbs II catalyst](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/grubbs2)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/carbene) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/carbene) · [Fischer tungsten carbene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/fischer-carbene) · [Schrock Mo alkylidene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/schrock-mo) · [Grubbs II catalyst](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/grubbs2)
 
 Further reading  [LibreTexts · Carbenes](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/13%3A_Organometallic_Chemistry/13.06%3A_Metal-Carbon_Bonds/13.6.02%3A_Carbenes) · [LibreTexts · Electron counting](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -490,7 +490,7 @@ Count the Kubas complex W(CO)₃(PCy₃)₂(H₂) as W(0) d⁶ plus six L donors
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/dihydrogen) · [Oxidative addition](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/dihydrogen) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/dihydrogen) · [Oxidative addition](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
 
 Further reading  [LibreTexts · Dihydrogen](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/24%3A_Organometallic_chemistry-_d-block_elements/24.02%3A_Common_Types_of_Ligand_-_Bonding_and_Spectroscopy/24.2H%3A_Dihydrogen) · [LibreTexts · Isolobality and clusters](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/10%3A_Organometallic_Chemistry/10.03%3A_The_Isolobal_Analogy)
 
@@ -517,7 +517,7 @@ In [Fe(CN)₅(NO)]²⁻, five cyanides and one formal NO⁺ sum to −4. Fe is t
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nitrosyl) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting) · [Hexacyanidoferrate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nitrosyl) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/nitrosyl) · [Counting sandbox](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting) · [Hexacyanidoferrate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide)
 
 Further reading  [LibreTexts · Ligands related to CO](https://chem.libretexts.org/Courses/East_Tennessee_State_University/CHEM_4110%3A_Advanced_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.02%3A_Nomenclature_Ligands_and_Classification/10.2.01%3A_Survey_of_Organometallic_Ligands/10.2.1.02%3A_Ligands_similar_to_CO) · [IUPAC · Oxidation state](https://goldbook.iupac.org/terms/view/O04365)
 
@@ -548,7 +548,7 @@ Only the triply degenerate T₁ᵤ set transforms like x, y and z. Three active 
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/ir-active) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) · [Chromium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6) · [Nickel tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/nico4)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/ir-active) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/ir-active) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) · [Chromium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6) · [Nickel tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/nico4)
 
 Further reading  [LibreTexts · Carbonyl vibrations](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes) · [LibreTexts · CO and phosphines](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines)
 
@@ -575,7 +575,7 @@ Trans gives A₁g + B₁g + Eᵤ. Only Eᵤ absorbs, at one frequency. Cis gives
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cis-trans) · [cis-Mo tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-cis) · [trans-Mo tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-trans) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cis-trans) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/cis-trans) · [cis-Mo tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-cis) · [trans-Mo tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-trans) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
 
 Further reading  [UC Davis · Stretching modes](https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_124A%3A_Fundamentals_of_Inorganic_Chemistry/04%3A_Symmetry_and_Group_Theory/4.05%3A_Examples_and_Applications_of_Symmetry/4.5.05%3A_Stretching_Frequencies_and_Structure_Determination) · [LibreTexts · Carbonyl vibrations](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes)
 
@@ -602,7 +602,7 @@ In fac symmetry the A₁ stretch and doubly degenerate E pair give two allowed f
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/fac-mer) · [fac-Mo tricarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-fac) · [mer-Mo tricarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-mer) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/fac-mer) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/fac-mer) · [fac-Mo tricarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-fac) · [mer-Mo tricarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-mer) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
 
 Further reading  [UC Davis · Stretching modes](https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_124A%3A_Fundamentals_of_Inorganic_Chemistry/04%3A_Symmetry_and_Group_Theory/4.05%3A_Examples_and_Applications_of_Symmetry/4.5.05%3A_Stretching_Frequencies_and_Structure_Determination) · [LibreTexts · Isomerism](https://chem.libretexts.org/Courses/Colorado_College/CH275%3A_Foundations_of_Inorganic_Chemistry/07%3A_Coordination_Compounds/7.05%3A_Isomerism)
 
@@ -629,7 +629,7 @@ For ¹²C¹⁶O, μ ≈ 6.857 u using mass numbers. For ¹³C¹⁶O, μ ≈ 7.17
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/mass) · [Isotope shift](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope) · [Methylmanganese pentacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/memnco5)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/mass) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/mass) · [Isotope shift](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope) · [Methylmanganese pentacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/memnco5)
 
 Further reading  [LibreTexts · Isotope shifts](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Spectroscopy/Vibrational_Spectroscopy/Vibrational_Modes/Isotope_effects_in_Vibrational_Spectroscopy) · [LibreTexts · Carbonyl vibrations](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes)
 
@@ -656,7 +656,7 @@ Repeated fast exchanges average the five carbonyl environments on the ¹³C NMR 
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/berry) · [Iron pentacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/feco5) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/berry) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/berry) · [Iron pentacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/feco5) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
 
 Further reading  [LibreTexts · Coordination structures](https://chem.libretexts.org/Courses/Barry_University/CHE360%3A_Inorganic_Chemistry/04%3A_Coordination_Chemistry_I-_Structures_and_Isomers/4.05%3A_Coordination_Numbers_and_Structures) · [LibreTexts · CO and phosphines](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines) · [LibreTexts · Carbonyl vibrations](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes)
 
@@ -683,7 +683,7 @@ In [Ru(bpy)₃]²⁺ the bipyridine π\* manifold can accept density from a fill
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/transfer) · [Hexacyanidoferrate(III)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferricyanide) · [Titanocene dichloride](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cp2ticl2) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/transfer) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/transfer) · [Hexacyanidoferrate(III)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferricyanide) · [Titanocene dichloride](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cp2ticl2) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 Further reading  [LibreTexts · Charge transfer](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Spectroscopy/Electronic_Spectroscopy/Metal_to_Ligand_and_Ligand_to_Metal_Charge_Transfer_Bands) · [OpenStax · Spectroscopy and magnetism](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -714,7 +714,7 @@ In a dissociative sketch of Cr(CO)₆ substitution, CO loss gives a formal 16e f
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/substitution) · [Ligand substitution](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution) · [Chromium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/substitution) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/substitution) · [Ligand substitution](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution) · [Chromium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
 
 Further reading  [LibreTexts · Substitution](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/14.1.01%3A_Ligand_Dissociation_and_Substitution) · [LibreTexts · Organometallic reactions](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands)
 
@@ -741,7 +741,7 @@ In the Vaska model both phosphines remain opposite. H₂ approaches as a pair, H
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/oa) · [Oxidative addition](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition) · [Vaska’s complex](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vaska) · [Wilkinson Hydrogenation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/oa) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/oa) · [Oxidative addition](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition) · [Vaska’s complex](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vaska) · [Wilkinson Hydrogenation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson)
 
 Further reading  [LibreTexts · Organometallic reactions](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands) · [LibreTexts · Dihydrogen](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/24%3A_Organometallic_chemistry-_d-block_elements/24.02%3A_Common_Types_of_Ligand_-_Bonding_and_Spectroscopy/24.2H%3A_Dihydrogen)
 
@@ -768,7 +768,7 @@ The starting Pd(II) has d⁸ plus two L and two X donors, 16e. The product Pd(0)
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/re) · [Reductive elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination) · [Buchwald–Hartwig amination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/amination)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/re) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/re) · [Reductive elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination) · [Buchwald–Hartwig amination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/amination)
 
 Further reading  [LibreTexts · Organometallic reactions](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands) · [LibreTexts · Buchwald–Hartwig amination](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Buchwald-Hartwig_Amination)
 
@@ -795,7 +795,7 @@ For CH₃Mn(CO)₅, Me moves to a neighbouring CO carbon, leaving its original s
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/migration) · [Methylmanganese pentacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/memnco5) · [Migratory insertion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/migratory-insertion) · [Monsanto Acetic Acid](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/monsanto)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/migration) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/migration) · [Methylmanganese pentacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/memnco5) · [Migratory insertion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/migratory-insertion) · [Monsanto Acetic Acid](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/monsanto)
 
 Further reading  [LibreTexts · Insertion and elimination](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions) · [LibreTexts · Organometallic catalysts](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts)
 
@@ -822,7 +822,7 @@ Ethyl has three β-H candidates. In neopentyl, M–CH₂–CMe₃, the β carbon
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/beta) · [β-H geometry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta) · [β-Hydride elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [Mizoroki–Heck Reaction](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/heck)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/beta) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/beta) · [β-H geometry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta) · [β-Hydride elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [Mizoroki–Heck Reaction](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/heck)
 
 Further reading  [LibreTexts · Metal alkyls](https://chem.libretexts.org/Courses/East_Tennessee_State_University/CHEM_4110%3A_Advanced_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.02%3A_Nomenclature_Ligands_and_Classification/10.2.03%3A_Metal-Carbon_Bonds/10.2.3.01%3A_Metal_Alkyls) · [LibreTexts · Insertion and elimination](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions)
 
@@ -849,7 +849,7 @@ Zr(IV) is d⁰ on both sides. Alkyl and hydride are each X. A growing chain leav
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/exchange) · [σ-Bond metathesis](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/sigma-metathesis) · [Zirconocene chain growth](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/polymerization) · [Chauvin Olefin Metathesis](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/chauvin)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/exchange) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/exchange) · [σ-Bond metathesis](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/sigma-metathesis) · [Zirconocene chain growth](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/polymerization) · [Chauvin Olefin Metathesis](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/chauvin)
 
 Further reading  [LibreTexts · σ-Bond metathesis](https://chem.libretexts.org/Courses/Centre_College/CHE_332%3A_Inorganic_Chemistry/11%3A_Organometallic_Reactions_and_Catalysis/11.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/11.1.04%3A_Sigma_Bond_Metathasis) · [LibreTexts · Olefin polymerisation](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.04%3A_Heterogeneous_Catalysts/14.4.01%3A_Ziegler-Natta_Polymerizations)
 
@@ -880,7 +880,7 @@ Track the active fragment through H₂ addition, alkene binding, insertion and r
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/hydrogenation) · [Wilkinson Hydrogenation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson) · [Wilkinson’s catalyst](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/wilkinson) · [1,2-Alkene insertion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/alkene-insertion)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/hydrogenation) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/hydrogenation) · [Wilkinson Hydrogenation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson) · [Wilkinson’s catalyst](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/wilkinson) · [1,2-Alkene insertion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/alkene-insertion)
 
 Further reading  [LibreTexts · Organometallic catalysts](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts) · [LibreTexts · Substitution](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/14.1.01%3A_Ligand_Dissociation_and_Substitution)
 
@@ -907,7 +907,7 @@ Compare the hydroxo and diaryl Pd(II) intermediates. A hydroxo X ligand is excha
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/suzuki) · [Suzuki–Miyaura Coupling](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/suzuki) · [Transmetalation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/transmetalation) · [Reductive elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/suzuki) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/suzuki) · [Suzuki–Miyaura Coupling](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/suzuki) · [Transmetalation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/transmetalation) · [Reductive elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination)
 
 Further reading  [LibreTexts · Pd cross-coupling](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Synthesis_%28Shea%29/02%253A_Transition_Metal_Catalyzed_Carbon-Carbon_Bond_Forming_Reactions/2.02%253A_Pd-Catalyzed_Cross_Coupling_Reactions) · [Review · Suzuki–Miyaura mechanisms](https://pmc.ncbi.nlm.nih.gov/articles/PMC8518397/) · [Nobel Prize · Pd cross-coupling](https://www.nobelprize.org/prizes/chemistry/2010/advanced-information/)
 
@@ -934,7 +934,7 @@ For the drawn branch, label the new benzylic carbon Ar–CH₂. It lies β to Pd
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/heck) · [Mizoroki–Heck Reaction](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/heck) · [β-Hydride elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [β-H geometry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/heck) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/heck) · [Mizoroki–Heck Reaction](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/heck) · [β-Hydride elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [β-H geometry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta)
 
 Further reading  [LibreTexts · Heck reaction](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Heck_Reaction) · [Nobel Prize · Pd cross-coupling](https://www.nobelprize.org/prizes/chemistry/2010/advanced-information/)
 
@@ -961,7 +961,7 @@ The acyl ligand is CH₃–C(O)–Rh. Coordination of CO and reductive eliminati
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/monsanto) · [Monsanto Acetic Acid](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/monsanto) · [Monsanto catalyst anion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/rh-co2-i2) · [Migratory insertion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/migratory-insertion)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/monsanto) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/monsanto) · [Monsanto Acetic Acid](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/monsanto) · [Monsanto catalyst anion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/rh-co2-i2) · [Migratory insertion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/migratory-insertion)
 
 Further reading  [LibreTexts · Organometallic catalysts](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts) · [LibreTexts · Insertion and elimination](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions)
 
@@ -988,7 +988,7 @@ An active Ru methylidene can react with a terminal alkene to release ethylene an
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/chauvin) · [Chauvin Olefin Metathesis](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/chauvin) · [Grubbs II catalyst](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/grubbs2) · [Schrock Mo alkylidene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/schrock-mo)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/chauvin) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/chauvin) · [Chauvin Olefin Metathesis](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/chauvin) · [Grubbs II catalyst](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/grubbs2) · [Schrock Mo alkylidene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/schrock-mo)
 
 Further reading  [LibreTexts · Olefin metathesis](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Olefin_Metathesis) · [Nobel Prize · Olefin metathesis](https://www.nobelprize.org/uploads/2018/06/advanced-chemistryprize2005-2.pdf#page=3) · [LibreTexts · Carbenes](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/13%3A_Organometallic_Chemistry/13.06%3A_Metal-Carbon_Bonds/13.6.02%3A_Carbenes)
 
@@ -1015,7 +1015,7 @@ Follow two passes. The metal alternates between 14e and 16e, always Zr(IV). Each
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/growth) · [Zirconocene chain growth](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/polymerization) · [Zirconocene dichloride](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cp2zrcl2) · [σ-Bond metathesis](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/sigma-metathesis)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/growth) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/growth) · [Zirconocene chain growth](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/polymerization) · [Zirconocene dichloride](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cp2zrcl2) · [σ-Bond metathesis](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/sigma-metathesis)
 
 Further reading  [LibreTexts · Olefin polymerisation](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.04%3A_Heterogeneous_Catalysts/14.4.01%3A_Ziegler-Natta_Polymerizations) · [LibreTexts · Insertion and elimination](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions) · [LibreTexts · σ-Bond metathesis](https://chem.libretexts.org/Courses/Centre_College/CHE_332%3A_Inorganic_Chemistry/11%3A_Organometallic_Reactions_and_Catalysis/11.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/11.1.04%3A_Sigma_Bond_Metathasis)
 
@@ -1046,7 +1046,7 @@ Take a model with G values 0, +70 and −20 kJ mol⁻¹. Forward activation cost
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/barriers) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [Ligand substitution](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/barriers) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/barriers) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [Ligand substitution](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution)
 
 Further reading  [IUPAC · Transition state theory](https://goldbook.iupac.org/terms/view/T06470) · [LibreTexts · Eyring equation](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Kinetics/06%3A_Modeling_Reaction_Kinetics/6.04%3A_Transition_State_Theory/6.4.01%3A_Eyring_equation)
 
@@ -1073,7 +1073,7 @@ At 298.15 K, a hypothetical 70 kJ mol⁻¹ barrier gives k ≈ 3.39 s⁻¹. Addi
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/eyring) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [Oxidative addition](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/eyring) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/eyring) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [Oxidative addition](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition)
 
 Further reading  [LibreTexts · Eyring equation](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Kinetics/06%3A_Modeling_Reaction_Kinetics/6.04%3A_Transition_State_Theory/6.4.01%3A_Eyring_equation) · [IUPAC · Transition state theory](https://goldbook.iupac.org/terms/view/T06470)
 
@@ -1100,7 +1100,7 @@ With equal prefactors at 298 K, a 5.7 kJ mol⁻¹ advantage for A gives about te
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/selectivity) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [Cobalt hydroformylation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/selectivity) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/selectivity) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [Cobalt hydroformylation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation)
 
 Further reading  [IUPAC · Transition state theory](https://goldbook.iupac.org/terms/view/T06470) · [LibreTexts · Eyring equation](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Kinetics/06%3A_Modeling_Reaction_Kinetics/6.04%3A_Transition_State_Theory/6.4.01%3A_Eyring_equation) · [LibreTexts · Hydroformylation](https://chem.libretexts.org/Courses/Ripon_College/CHM_321%3A_Inorganic_Chemistry/07%3A_Organometallic_Reactions_and_Catalysis/7.03%3A_Organometallic_Catalysts/7.3.02%3A_Hydroformylation)
 
@@ -1127,7 +1127,7 @@ Kd = [M][L]/[ML]. Substitute [M]total = [M] + [ML]. At [L] = Kd, half the cataly
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/ligand-rate) · [Wilkinson Hydrogenation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson) · [Cobalt hydroformylation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation) · [Ligand substitution](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/ligand-rate) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/ligand-rate) · [Wilkinson Hydrogenation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson) · [Cobalt hydroformylation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation) · [Ligand substitution](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution)
 
 Further reading  [LibreTexts · Substitution](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/14.1.01%3A_Ligand_Dissociation_and_Substitution) · [LibreTexts · Organometallic catalysts](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts)
 
@@ -1154,7 +1154,7 @@ With otherwise matched first-order rates of 0.12 s⁻¹ and 0.03 s⁻¹, the obs
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/kie) · [β-H geometry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta) · [β-Hydride elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [Isotope shift](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/kie) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/kie) · [β-H geometry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta) · [β-Hydride elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [Isotope shift](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope)
 
 Further reading  [IUPAC · Primary isotope effect](https://goldbook.iupac.org/terms/view/P04831) · [LibreTexts · Kinetic isotope effects](https://chem.libretexts.org/Courses/Knox_College/Chem_322%3A_Physical_Chemisty_II/01%3A_Chemical_Kinetics/1.08%3A_Isotope_Effects_in_Chemical_Reactions)
 
@@ -1181,7 +1181,7 @@ A reaction produces 2.40 mmol of product from 0.020 mmol of catalyst in 30 min. 
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/turnover) · [Suzuki–Miyaura Coupling](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/suzuki) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/turnover) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/turnover) · [Suzuki–Miyaura Coupling](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/suzuki) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics)
 
 Further reading  [LibreTexts · Catalytic turnover](https://chem.libretexts.org/Ancillary_Materials/Worksheets/Worksheets%3A_Inorganic_Chemistry/Worksheets%3A_Structure_and_Reactivity_in_Organic_Biological_and_Inorganic_Chemistry/251_Workbook/19%3A_Kineticscatalyst) · [LibreTexts · Organometallic catalysts](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts)
 
@@ -1212,7 +1212,7 @@ Ferrocene changes from 18e to 17e, creating an unpaired electron. Cobaltocene st
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/redox-pairs) · [Ferrocenium](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocenium) · [Cobaltocene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cobaltocene) · [Cobaltocenium](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cobaltocenium)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/redox-pairs) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/redox-pairs) · [Ferrocene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocene) · [Ferrocenium](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocenium) · [Cobaltocene](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cobaltocene) · [Cobaltocenium](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cobaltocenium)
 
 Further reading  [LibreTexts · Metallocenes](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/24%3A_Organometallic_chemistry-_d-block_elements/24.13%3A_Complexes_Containing_%28eta5%29-cyclopentadienyl_Ligands/24.13A%3A_Ferrocene_and_other_Metallocenes) · [LibreTexts · Electron counting](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -1239,7 +1239,7 @@ With neutral CO, Fe(II) supplies six d electrons. The six donors bring the count
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nonclassical) · [Hexacarbonyliron(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/feco6) · [Hexacarbonylmanganese(I)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mnco6-plus) · [Isotope shift](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nonclassical) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/nonclassical) · [Hexacarbonyliron(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/feco6) · [Hexacarbonylmanganese(I)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mnco6-plus) · [Isotope shift](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope)
 
 Further reading  [LibreTexts · CO and phosphines](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines) · [LibreTexts · Ligand field theory](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals)
 
@@ -1266,7 +1266,7 @@ In Zeise’s anion compare the Pt–Cl distance opposite ethylene with the other
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/trans-effect) · [Zeise’s salt](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [Ligand substitution](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/trans-effect) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/trans-effect) · [Zeise’s salt](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [Ligand substitution](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution) · [Rate & selectivity](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics)
 
 Further reading  [LibreTexts · Trans effect and influence](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Organometallic_Chemistry_%28Evans%29/04%3A_Fundamentals_of_Organometallic_Chemistry/4.12%3A_The_trans_cis_Effects_and_Influences) · [LibreTexts · Alkene bonding](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/09%3A_Complexes_of_bound_Ligands/9.01%3A_Metal_Alkene_Complexes)
 
@@ -1293,7 +1293,7 @@ If Co binds the terminal carbon, the linear propyl intermediate migrates onto CO
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/aldehyde) · [Cobalt hydroformylation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation) · [Cobalt tetracarbonyl hydride](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/hcoco4) · [1,2-Alkene insertion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/alkene-insertion)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/aldehyde) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/aldehyde) · [Cobalt hydroformylation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation) · [Cobalt tetracarbonyl hydride](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/hcoco4) · [1,2-Alkene insertion](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/alkene-insertion)
 
 Further reading  [LibreTexts · Hydroformylation](https://chem.libretexts.org/Courses/Ripon_College/CHM_321%3A_Inorganic_Chemistry/07%3A_Organometallic_Reactions_and_Catalysis/7.03%3A_Organometallic_Catalysts/7.3.02%3A_Hydroformylation) · [LibreTexts · Insertion and elimination](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions)
 
@@ -1320,7 +1320,7 @@ In Pd amination, deprotonation gives an amido ligand that couples with aryl. In 
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/last-bond) · [Buchwald–Hartwig amination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/amination) · [Chalk–Harrod hydrosilylation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydrosilylation) · [Reductive elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/last-bond) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/last-bond) · [Buchwald–Hartwig amination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/amination) · [Chalk–Harrod hydrosilylation](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydrosilylation) · [Reductive elimination](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination)
 
 Further reading  [Buchwald group · C–N coupling](https://pmc.ncbi.nlm.nih.gov/articles/PMC6939672/) · [LibreTexts · Buchwald–Hartwig amination](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Buchwald-Hartwig_Amination) · [LibreTexts · Hydrosilylation](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Hydrosilylation)
 
@@ -1347,7 +1347,7 @@ Four allowed stretches match cis C₂ᵥ. The two site classes are the CO pair t
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/isomer-evidence) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) · [cis-Mo tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-cis) · [trans-Mo tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-trans)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/isomer-evidence) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/isomer-evidence) · [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) · [cis-Mo tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-cis) · [trans-Mo tetracarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-trans)
 
 Further reading  [UC Davis · Stretching modes](https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_124A%3A_Fundamentals_of_Inorganic_Chemistry/04%3A_Symmetry_and_Group_Theory/4.05%3A_Examples_and_Applications_of_Symmetry/4.5.05%3A_Stretching_Frequencies_and_Structure_Determination) · [LibreTexts · Carbonyl vibrations](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes) · [LibreTexts · CO and phosphines](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines)
 
@@ -1378,7 +1378,7 @@ Select dxy and flip the overall phase. All four lobes change colour together. Th
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/phase) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/phase) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/phase) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals)
 
 Further reading  [LibreTexts · Orbital interference](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/03%3A_Molecular_Orbitals/3.01%3A_Formation_of_Molecular_Orbitals_From_Atomic_Orbitals) · [LibreTexts · Real d orbitals](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Chemistry_%28Blinder%29/01%3A_Chapters/1.07%3A_Hydrogen_Atom)
 
@@ -1405,7 +1405,7 @@ For dxy, x = 0 or y = 0 gives the yz and xz planes. For dz² on a unit sphere, 3
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nodes) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nodes) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/nodes) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular)
 
 Further reading  [LibreTexts · Real d orbitals](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Chemistry_%28Blinder%29/01%3A_Chapters/1.07%3A_Hydrogen_Atom)
 
@@ -1432,7 +1432,7 @@ Adding all six ligand functions with equal inward phase gives A₁g and matches 
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/salc) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Chromium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/salc) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/salc) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Chromium hexacarbonyl](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
 
 Further reading  [LibreTexts · Octahedral σ combinations](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Principles_of_Inorganic_Chemistry_II_%28Nocera%29/01%3A_Chapters/1.12%3A_Octahedral_ML_Sigma_Complexes) · [LibreTexts · Coordination bonding](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/07%3A_Coordination_Chemistry_II_-_Bonding/7.01%3A_Theories_of_Electronic_Structure)
 
@@ -1459,7 +1459,7 @@ For dz² the two axial σ weights are each 1. Each equatorial ligand adds (−½
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/aom) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/aom) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/aom) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 Further reading  [LibreTexts · Angular overlap parameters](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/10%3A_Coordination_Chemistry_II_-_Bonding/10.04%3A_Angular_Overlap/10.4.05%3A_The_Magnitude_of_Parameters_e_e_and) · [LibreTexts · σ interactions in AOM](https://chem.libretexts.org/Courses/Barry_University/CHE360%3A_Inorganic_Chemistry/09%3A_Coordination_Chemistry_II-_Bonding/9.12%3A_Sigma_Bonding_in_the_Angular_Overlap_Model)
 
@@ -1486,7 +1486,7 @@ For dxy the squared σ amplitude is (√3 xy)² = 1/3 per ligand. Four ligands g
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/tetra-ratio) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Tetrachloridonickelate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/tetra-ratio) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/tetra-ratio) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Tetrachloridonickelate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4)
 
 Further reading  [LibreTexts · σ interactions in AOM](https://chem.libretexts.org/Courses/Barry_University/CHE360%3A_Inorganic_Chemistry/09%3A_Coordination_Chemistry_II-_Bonding/9.12%3A_Sigma_Bonding_in_the_Angular_Overlap_Model) · [OpenStax · Spectroscopy and magnetism](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -1513,7 +1513,7 @@ Hold eσ fixed and move eπ/eσ from +0.25 to −0.25. In the octahedral model �
 
 </details>
 
-[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/pi-sign) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [Hexacyanidoferrate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide)
+[Try it online](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/pi-sign) · [Paired AI case](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/pi-sign) · [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [Orbitals and IR](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [Hexacyanidoferrate(II)](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide)
 
 Further reading  [LibreTexts · Angular overlap parameters](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/10%3A_Coordination_Chemistry_II_-_Bonding/10.04%3A_Angular_Overlap/10.4.05%3A_The_Magnitude_of_Parameters_e_e_and) · [LibreTexts · Coordination bonding](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/07%3A_Coordination_Chemistry_II_-_Bonding/7.01%3A_Theories_of_Electronic_Structure) · [LibreTexts · Ligand field theory](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals)
 

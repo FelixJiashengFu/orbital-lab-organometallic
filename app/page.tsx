@@ -8,12 +8,15 @@ import {
   ChevronRight,
   ExternalLink,
   Languages,
+  Network,
   FlaskConical,
   Search,
   Sparkles,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { AtlasComparison, DOrbitalMiniChart } from "./components/AtlasComparison";
+import { AIStudio } from "./components/ai/AIStudio";
+import { AI_CASES } from "./data/ai/cases";
 import { FieldPreview } from "./components/FieldLab";
 import { ExperimentBench } from "./components/ExperimentBench";
 import { StudyGuide } from "./components/StudyGuide";
@@ -141,6 +144,7 @@ export default function Home() {
         </a>
         <div className="navlinks">
           <a className="study-nav" href="#learn"><BookOpen size={14} /> {primaryText(lang, { en:"Lessons", zh:"专题课程" })}</a>
+          <a className="ai-nav" href="#ai"><Network size={15}/>{lang==="zh"?"AI 专题":"AI Lab"}</a>
           <a href="#explore">
             {primaryText(lang, { en: "Complexes", zh: "分子图谱" })}
           </a>
@@ -215,6 +219,9 @@ export default function Home() {
               })}
               <ArrowRight size={17} />
             </a>
+            <a className="secondary hero-ai" href="#ai">
+              <Network size={16} aria-hidden/> {lang==="zh"?"AI 专题":"AI × Chemistry"}
+            </a>
             <a className="secondary" href="#explore">
               <Atom size={15} />
               {primaryText(lang, {
@@ -249,12 +256,13 @@ export default function Home() {
               })}
             </span>
             <span>
-              <b>{LESSONS.length+QUIZ_QUESTIONS.length}</b>
+              <b>{LESSONS.length+QUIZ_QUESTIONS.length+AI_CASES.length}</b>
               {primaryText(lang, {
                 en: "practice questions",
                 zh: "道练习与自测",
               })}
             </span>
+            <span><b>{AI_CASES.length}</b>{lang==="zh"?"个配套 AI 案例":"paired AI cases"}</span>
             <span>
               <b>EN / 中</b>
               {primaryText(lang, {
@@ -489,6 +497,7 @@ export default function Home() {
 
       <ExperimentBench lang={lang} />
       <StudyGuide lang={lang} />
+      <AIStudio lang={lang} />
 
       <footer>
         <a className="brand" href="#top">

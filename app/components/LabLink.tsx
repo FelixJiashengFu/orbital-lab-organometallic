@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, type ComponentProps } from "react";
 
-export type LabRoute = "lesson" | "complex" | "reaction" | "cycle" | "experiment";
+export type LabRoute = "lesson" | "complex" | "reaction" | "cycle" | "experiment" | "ai" | "ai-lab";
 const repeatEvent = "orbital:revisit";
 
 // Changing a selector also updates the shareable URL without jumping the page.
@@ -27,7 +27,8 @@ export function useLabRoute(routes: string, section: string, onRoute: (route: st
       frame = requestAnimationFrame(() => {
         const target = document.getElementById(section);
         if (!target) return;
-        const destination = route === "lesson" ? target.querySelector<HTMLElement>(".lesson-reader") ?? target : target;
+        const selector = route === "lesson" ? ".lesson-reader" : route === "ai" ? ".ai-case" : route === "ai-lab" ? ".ai-workshop" : null;
+        const destination = selector ? target.querySelector<HTMLElement>(selector) ?? target : target;
         destination.focus({ preventScroll: true });
         destination.scrollIntoView({ block: "start", behavior: "instant" });
         for (const el of target.querySelectorAll<HTMLElement>("[data-reveal=true]")) {

@@ -546,6 +546,7 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
             en: "Teaching model. Presets use representative CO bands. The slider, line shape, bond orders and distances are schematic. Compare the C–O trend, not absolute M–C distances across elements.",
             zh: "教学模型。预设峰位取代表值，滑块刻度、谱线形状、键级与键长均为示意。请比较 C–O 的趋势，避免从不同金属的 M–C 绝对距离推断键强。"
           })}</p>
+          <LabLink className="case-link" to="ai/carbonyl">AI · {lang==="zh"?"模型是否提前看到了能隙？":"Did the model see the answer?"} ↗</LabLink>
           <LabLink className="related-lesson" to="experiment/isotope">{lang==="zh"?"只改变同位素质量再看峰位":"Test a mass change at fixed bond strength"} <ArrowRight size={14} /></LabLink>
         </div>
 
@@ -715,6 +716,7 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
             <p>{primaryText(lang, selectedTolman.note)}</p>
             <p>{lang==="zh"?"膦配体按 Ni(CO)₃L 探针比较净给电子性。NHC 的等效角和电子参数仅作近似比较。" :
               "Phosphines use the Ni(CO)₃L probe for net donation. NHC equivalent angles and electronic parameters are approximate comparisons."}</p>
+            <LabLink className="case-link" to="ai/phosphine">AI · {lang==="zh"?"怎样标准化锥角与 TEP？":"Scale cone angles and TEP"} ↗</LabLink>
             <LabLink className="related-lesson" to="lesson/phosphine">{lang==="zh"?"区分电子与空间效应":"Separate steric and electronic effects"} <ArrowRight size={14} /></LabLink>
           </div>
         </div>

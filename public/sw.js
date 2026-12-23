@@ -1,9 +1,9 @@
 /* A versioned, project-scoped shell for the static Pages export. */
-const CACHE = "orbital-lab-v2.2.0-local-build";
+const CACHE = "orbital-lab-v2.3.0-local-build";
 const ASSETS = [];
 const SCOPE = self.registration.scope;
 const SHELL = ["", "manifest.webmanifest", "favicon.svg", "icon-192.png", "icon-512.png",
-  "icon-maskable-512.png", "apple-touch-icon.png", ...ASSETS].map(path => new URL(path, SCOPE).href);
+  "icon-maskable-512.png", "apple-touch-icon.png", "tmQM-LICENSE.txt", ...ASSETS].map(path => new URL(path, SCOPE).href);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE)
@@ -23,11 +23,12 @@ self.addEventListener("fetch", (event) => {
 
   if (req.mode === "navigate") {
     const path = new URL(req.url).pathname;
-    if (path !== new URL(SCOPE).pathname && path !== new URL("index.html",SCOPE).pathname) return;
-    // Keep the installed shell paired with its own chunks. A successful
-    // deployment installs a new, complete cache before dropping the old one.
-    event.respondWith(fetch(req).catch(async () => (await caches.open(CACHE)).match(SCOPE)));
-    return;
+    if (path === new URL(SCOPE).pathname || path === new URL("index.html",SCOPE).pathname) {
+      // Prefer a fresh document and fall back to the installed app offline.
+      event.respondWith(fetch(req).catch(async () => (await caches.open(CACHE)).match(SCOPE)));
+      return;
+    }
+    // A link to a cached text resource (e.g. the licence) is also a navigation.
   }
   if (!SHELL.includes(req.url)) return;
   event.respondWith(caches.open(CACHE).then(async cache => (await cache.match(req)) || fetch(req)));

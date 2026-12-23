@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/og-v22.png" alt="Orbital Lab — Interactive Organometallic Chemistry" width="100%" />
+<img src="./public/og-v23.png" alt="Orbital Lab — Interactive Organometallic Chemistry" width="100%" />
 
 # ⚛️ Orbital Lab — Interactive Organometallic Chemistry
 
@@ -14,19 +14,43 @@
 [![Three.js](https://img.shields.io/badge/Three.js%20%2B%20R3F-True%203D-173129?style=for-the-badge&logo=threedotjs&logoColor=d8fa7c)](https://docs.pmnd.rs/react-three-fiber/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-173129?style=for-the-badge&logo=typescript&logoColor=9fe0d0)](https://www.typescriptlang.org/)
 
-[🚀 Launch Live Lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/) · [⬇️ Download Apps](#-download--下载安装) · [🧪 Interactive Modules](#-interactive-modules--核心实验模块) · [📚 中文讲义](./docs/study-guide.zh.md) · [English workbook](./docs/study-guide.en.md) · [Web v2.2](./docs/release-notes/v2.2.0.md) · [⚡ Quick Start](#-quick-start--本地运行与部署)
+[🚀 Launch Live Lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/) · [⬇️ Download Apps](#-download--下载安装) · [🧪 Interactive Modules](#-interactive-modules--核心实验模块) · [📚 中文讲义](./docs/study-guide.zh.md) · [English workbook](./docs/study-guide.en.md) · [Web v2.3](./docs/release-notes/v2.3.0.md) · [⚡ Quick Start](#-quick-start--本地运行与部署)
 
 </div>
 
 ---
 
-## Web v2.2 · 从一个问题开始 / Start with a question
+## Web v2.3 · 化学 AI 专题 / AI for organometallic chemistry
+
+[**打开 AI 实验室 / AI Lab**](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai) · [中文 AI 讲义](./docs/ai-guide.zh.md) · [English AI workbook](./docs/ai-guide.en.md) · [数据与复现 / Methods](./docs/ai-methods.md)
+
+**能隙模型多训练 90 轮就更准吗？** 打开[神经网络实验](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/bond)，选“训练神经网络”和 HOMO–LUMO 能隙。保持 Fe、包含距离、保留 Fe 训练记录。分别训练到 30 和 120 轮，比较训练 RMSE 与 24 条留出样本的 RMSE，再导出 CSV 核对。切到[区间覆盖实验](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/cases)，查看排除整种金属后预测区间能否覆盖参考值。
+
+**Every chemistry lesson has a matching AI case.** The nine labs include 27 short concept explanations, reproducible comparisons and 54 new questions. The site now has 138 questions across chemistry, electron counting and AI. Bookmarks and mistakes are tracked separately for chemistry and AI. Training runs in the browser with no API key. After the offline cache installs, simulations and CSV export work offline.
+
+| 主题 / Topic | 配套 AI 实验 / Matched lab | 动手问题 / Question |
+| --- | --- | --- |
+| 形式计数 / Counting | [线性回归 / Regression](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/count) | How does the model learn the sign of charge? |
+| 配体场 / Spin | [决策树 / Decision tree](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/field) | 为什么弱场训练集会让模型全票误判？ |
+| 成键 / Bonding | [近邻与神经网络 / kNN & MLP](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/bond) | Does adding distances improve a prediction? |
+| 光谱 / Spectroscopy | [贝叶斯推断 / Bayesian inference](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/spectra) | 漏检一条 IR 峰，加入拉曼证据后会怎样？ |
+| 基元反应 / Mechanisms | [反应指纹 / Fingerprints](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/steps) | Which bond changes resolve a tie? |
+| 催化 / Catalysis | [贝叶斯优化 / GP-UCB](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/cycles) | 只剩八次评估，如何平衡探索与利用？ |
+| 动力学 / Kinetics | [物理引导回归 / Eyring fit](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/rates) | How well does the fit extrapolate to 380 K? |
+| 综合推断 / Transfer | [保形预测 / Conformal intervals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/cases) | 目标覆盖率 90%，单独看 Fe 能命中多少？ |
+| 轨道 / Symmetry | [对称性特征 / Angular features](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai-lab/symmetry) | Why can squared coordinates miss the sign of dxy? |
+
+![浏览器内训练神经网络，比较 Fe 配合物的能隙预测 / Comparing a local neural network with kNN on the Fe gap task](./docs/screenshots/ai-network-v23.png)
+
+**数据边界 / Data scope**　成键与区间实验使用 [tmQM 2024](https://github.com/uiocompcat/tmQM/tree/ece824419c9006fe66436daf233822b75533b82f) 的 1,440 条计算记录，涵盖 12 种金属。自然电荷与轨道能隙是计算标签。其他实验使用形式计数、理想光谱与机理或合成示例。The synthetic catalyst scores have no experimental yield units. See the [upstream MIT licence](./public/tmQM-LICENSE.txt) and [validation script](./scripts/verify-ai.py).
+
+## 化学课程 · 从一个问题开始 / Start with a chemistry question
 
 [**进入 54 节互动课**](https://felixjiashengfu.github.io/orbital-lab-organometallic/#learn) · [**中文自学讲义**](./docs/study-guide.zh.md) · [**English workbook**](./docs/study-guide.en.md)
 
 两个铁离子都是 d⁶、18e，为什么只有一个表现出顺磁性？先在首页切换水和氰配体，数一数单占轨道。再读[高低自旋例题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/spin)，把 [d 电子数调到 7](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)，检验自己的预测。
 
-**Orbital Lab** connects 40 idealised organometallic and coordination structures to 54 bilingual lessons. Each lesson includes a worked example, a common misconception, a question with reasoning and links to the relevant model and references. The two workbooks include all 54 concept checks and 30 counting problems with fold-out answers.
+**Orbital Lab** connects 40 idealised organometallic and coordination structures to 54 bilingual lessons. Each lesson includes a worked example, a common misconception, a question with reasoning and links to the relevant model and references. The two chemistry workbooks include all 54 concept checks and 30 counting problems with fold-out answers.
 
 | 学习目标 / Question | 先动手 / Try | 再推导 / Explain |
 | --- | --- | --- |
@@ -47,9 +71,9 @@
 
 ## ⬇️ Download / 下载安装
 
-**v2.2 is the web curriculum update.** Native packages use a separate release process and can contain an earlier curriculum. Check the version on the download page. Native builds use [Tauri 2](https://tauri.app/).
+**v2.3 updates the web curriculum.** Native packages use a separate release process and can contain an earlier curriculum. Check the version on the download page. Native builds use [Tauri 2](https://tauri.app/).
 
-**v2.2 是网页版课程更新。** 桌面与安卓安装包单独发布，可能包含较早的课程，请以下载页版本为准。
+**v2.3 是网页版课程更新。** 桌面与安卓安装包单独发布，可能包含较早的课程，请以下载页版本为准。
 
 | Platform / 平台 | File / 安装包 | Notes / 说明 |
 | :--- | :--- | :--- |
@@ -99,6 +123,7 @@ Pick any transition metal from the **d-block Periodic Table (Groups 3–12)**, s
 | 04 | [Counting / 电子计数](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting) | 30 metals, 28 donor entries, charges −4 to +4, M–M bonds, two counting methods and 30 hint-based problems. |
 | 05 | [Experiments / 模型实验](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiments) | Real d harmonics, angular overlap, field splitting and spin, CO mode symmetry, isotope shifts, β-H geometry and Eyring competition in six experiments. |
 | 06 | [Study guide / 专题课程](https://felixjiashengfu.github.io/orbital-lab-organometallic/#learn) | 54 worked lessons in nine topics, source links, 54 concept checks, bookmarks, retry and review. |
+| 07 | [AI Lab / 化学 AI 专题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai) | 9 interactive AI experiments, 27 concepts, 54 paired cases, local training, interval coverage and CSV export. |
 
 ![对照顺式和反式羰基配合物 / cis and trans comparisons](./docs/screenshots/compare-co-v22.png)
 
@@ -207,11 +232,13 @@ orbital-lab-organometallic/
 │   ├── globals.css                     # Editorial-scientific design system & responsive layouts
 │   ├── page.tsx                        # Bilingual navigation and 40-complex atlas
 │   ├── lib/
+│   │   ├── ai/                         # Local numerical models, train/test splits and case search
 │   │   ├── i18n.ts                     # EN / 中文 / Dual-language localization helpers
 │   │   └── chemistry.ts                # Ionic & Neutral electron-counting engine + d-block table + CBC ligands
 │   ├── data/
 │   │   ├── complexes.ts                # Core atlas and typed molecular structures
 │   │   ├── comparisonComplexes.ts      # 20 additional reference structures
+│   │   ├── ai/                         # Topics, cases, concepts, readings and tmQM teaching sample
 │   │   ├── lessons.ts                  # 54 bilingual lessons and concept checks
 │   │   ├── sources.ts                  # Linked course references
 │   │   ├── experiments.ts              # Symmetry and geometry examples
@@ -224,17 +251,21 @@ orbital-lab-organometallic/
 │       ├── MoleculeViewer3D.tsx        # Three.js / R3F true organometallic 3D engine (zero external CDN deps)
 │       ├── ReactionStudio.tsx          # Continuous animated mechanism SVGs + Catalytic Cycle Explorer
 │       ├── OrbitalLabSection.tsx       # Synergic bonding cards + Live FTIR simulator + Tolman Map
+│       ├── ai/                         # Nine browser experiments and AI casebook
 │       ├── StudyGuide.tsx             # Course index, practice and local storage
 │       ├── ExperimentBench.tsx        # Six interactive models
 │       └── ElectronCountingLab.tsx     # Interactive d-block 18e⁻ sandbox + Practice Challenge quiz
 ├── docs/screenshots/                   # Screenshots of the interactive modules
 ├── public/
 │   ├── favicon.svg                     # Bespoke Orbital Lab atomic mark
-│   ├── og-v22.png                      # Web preview (1440×746)
+│   ├── og-v23.png                      # Web preview (1440×746)
 │   └── .nojekyll                       # Clean GitHub Pages static asset serving
 ├── src-tauri/                          # Tauri 2 native shell (Windows / macOS / Linux / Android)
 ├── scripts/build-static.mjs            # Cross-platform static export for the native shells
+├── scripts/prepare-tmqm.py             # Reproducible extraction from tmQM 2024
+├── scripts/verify-ai.py                # Optional NumPy cross-check
 ├── tests/
+│   ├── ai-*.test.mjs                   # Case alignment, model behavior and numerical reference values
 │   ├── chemistry.test.mjs              # Organometallic electron-counting & geometry invariant tests
 │   ├── data-integrity.test.mjs         # Atlas and counting invariants
 │   ├── curriculum.test.mjs             # Workbook links, counting answers and cycles
@@ -286,7 +317,7 @@ npm run pages:build
 # Full vinext build + chemistry & regression test suite
 npm test
 
-# Rebuild the two workbooks after changing course data
+# Rebuild the four chemistry and AI workbooks after changing course data
 npm run docs:study
 
 # Run chemistry, model and regression tests and check workbook freshness

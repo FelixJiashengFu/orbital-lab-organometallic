@@ -1,6 +1,6 @@
 # Orbital Lab · 有机金属与配位化学学习讲义
 
-[English edition](./study-guide.en.md) · [进入互动实验室](https://felixjiashengfu.github.io/orbital-lab-organometallic/#learn)
+[English edition](./study-guide.en.md) · [进入互动实验室](https://felixjiashengfu.github.io/orbital-lab-organometallic/#learn) · [AI 专题讲义](./ai-guide.zh.md)
 
 先读推导，再独立回答每节末尾的问题，最后展开解析。每节均可直接打开相关三维结构、实验或机理动画。
 
@@ -50,7 +50,7 @@ K[PtCl₃(C₂H₄)]·H₂O 中，配阴离子带 −1 电荷。三个 Cl⁻ 与
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/charge) · [蔡斯盐](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/charge) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/charge) · [蔡斯盐](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
 
 延伸阅读  [氧化态](https://goldbook.iupac.org/terms/view/O04365) · [电子计数与 18e 规则](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -77,7 +77,7 @@ K[PtCl₃(C₂H₄)]·H₂O 中，配阴离子带 −1 电荷。三个 Cl⁻ 与
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/methods) · [瓦斯卡配合物](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vaska) · [六羰基钒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6) · [六羰基合钒(−I)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6-minus) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/methods) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/methods) · [瓦斯卡配合物](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vaska) · [六羰基钒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6) · [六羰基合钒(−I)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6-minus) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
 
 延伸阅读  [电子计数与 18e 规则](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule) · [氧化态](https://goldbook.iupac.org/terms/view/O04365)
 
@@ -104,7 +104,7 @@ K[PtCl₃(C₂H₄)]·H₂O 中，配阴离子带 −1 电荷。三个 Cl⁻ 与
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/notation) · [二茂铁](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocene) · [八羰基二钴](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/co2co8) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/notation) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/notation) · [二茂铁](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocene) · [八羰基二钴](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/co2co8) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
 
 延伸阅读  [哈普托数](https://goldbook.iupac.org/terms/view/08174) · [齿数](https://goldbook.iupac.org/terms/view/D01594) · [配体命名](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/13%3A_Organometallic_Chemistry/13.02%3A_Nomenclature_Ligands_and_Classification) · [等瓣类比与金属簇](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/10%3A_Organometallic_Chemistry/10.03%3A_The_Isolobal_Analogy)
 
@@ -131,7 +131,7 @@ K[PtCl₃(C₂H₄)]·H₂O 中，配阴离子带 −1 电荷。三个 Cl⁻ 与
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cbc) · [双苯铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cr-benzene) · [苯三羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cr-arene-co3) · [环戊二烯基三羰基锰](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cymantrene) · [哈普托数变化（环滑移）](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/hapticity)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cbc) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/cbc) · [双苯铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cr-benzene) · [苯三羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cr-arene-co3) · [环戊二烯基三羰基锰](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cymantrene) · [哈普托数变化（环滑移）](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/hapticity)
 
 延伸阅读  [电子计数与 18e 规则](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule) · [茂金属与分子轨道](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/24%3A_Organometallic_chemistry-_d-block_elements/24.13%3A_Complexes_Containing_%28eta5%29-cyclopentadienyl_Ligands/24.13A%3A_Ferrocene_and_other_Metallocenes) · [哈普托数](https://goldbook.iupac.org/terms/view/08174)
 
@@ -158,7 +158,7 @@ K[PtCl₃(C₂H₄)]·H₂O 中，配阴离子带 −1 电荷。三个 Cl⁻ 与
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/limits) · [四氯合镍(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4) · [四氰合镍(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cn4) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/limits) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/limits) · [四氯合镍(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4) · [四氰合镍(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cn4) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 延伸阅读  [配位化合物的光谱与磁性](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) · [电子计数与 18e 规则](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -185,7 +185,7 @@ K[PtCl₃(C₂H₄)]·H₂O 中，配阴离子带 −1 电荷。三个 Cl⁻ 与
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/bridges) · [八羰基二钴](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/co2co8) · [十羰基二锰](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mn2co10)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/bridges) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/bridges) · [八羰基二钴](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/co2co8) · [十羰基二锰](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mn2co10)
 
 延伸阅读  [等瓣类比与金属簇](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/10%3A_Organometallic_Chemistry/10.03%3A_The_Isolobal_Analogy) · [电子计数与 18e 规则](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -216,7 +216,7 @@ K[PtCl₃(C₂H₄)]·H₂O 中，配阴离子带 −1 电荷。三个 Cl⁻ 与
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/octahedral) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [六羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/octahedral) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/octahedral) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [六羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
 
 延伸阅读  [配位化合物的光谱与磁性](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) · [配体场理论与 ν(CO)](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals) · [配位化合物的分子轨道](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/07%3A_Coordination_Chemistry_II_-_Bonding/7.01%3A_Theories_of_Electronic_Structure)
 
@@ -243,7 +243,7 @@ K[PtCl₃(C₂H₄)]·H₂O 中，配阴离子带 −1 电荷。三个 Cl⁻ 与
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/spin) · [六水合铁(II)离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/fe-aqua) · [六氰合铁(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/spin) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/spin) · [六水合铁(II)离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/fe-aqua) · [六氰合铁(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 延伸阅读  [配位化合物的光谱与磁性](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) · [晶体场稳定化能](https://chem.libretexts.org/Courses/Calvin_University/Chem_230%3A_Essential_Inorganic_Chemistry/05%3A_Coordination_Chemistry_Introduction/5.05%3A_Crystal_Field_Stabilization_Energy)
 
@@ -270,7 +270,7 @@ d⁶ 高自旋得 −0.4Δₒ，低自旋得 −2.4Δₒ。低自旋节省 2Δ�
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cfse) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [六氰合铁(III)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferricyanide)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cfse) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/cfse) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [六氰合铁(III)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferricyanide)
 
 延伸阅读  [晶体场稳定化能](https://chem.libretexts.org/Courses/Calvin_University/Chem_230%3A_Essential_Inorganic_Chemistry/05%3A_Coordination_Chemistry_Introduction/5.05%3A_Crystal_Field_Stabilization_Energy) · [配位化合物的光谱与磁性](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -297,7 +297,7 @@ d⁶ 高自旋得 −0.4Δₒ，低自旋得 −2.4Δₒ。低自旋节省 2Δ�
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/tetra) · [四氯合镍(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/tetra) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/tetra) · [四氯合镍(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 延伸阅读  [配位化合物的光谱与磁性](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) · [晶体场稳定化能](https://chem.libretexts.org/Courses/Calvin_University/Chem_230%3A_Essential_Inorganic_Chemistry/05%3A_Coordination_Chemistry_Introduction/5.05%3A_Crystal_Field_Stabilization_Energy)
 
@@ -324,7 +324,7 @@ u = 4 时得 √24 = 4.90 μB，u = 2 时得 √8 = 2.83 μB。磁矩并非每�
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/magnetism) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [二茂镍](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/nickelocene)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/magnetism) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/magnetism) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) · [二茂镍](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/nickelocene)
 
 延伸阅读  [磁化率与纯自旋磁矩](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/10%3A_Coordination_Chemistry_II_-_Bonding/10.01%3A_Evidence_for_Electronic_Structures/10.1.02%3A_Magnetic_Susceptibility) · [配位化合物的光谱与磁性](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -351,7 +351,7 @@ u = 4 时得 √24 = 4.90 μB，u = 2 时得 √8 = 2.83 μB。磁矩并非每�
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/jt) · [轴向拉长的水合铜(II)离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cu-aqua) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/jt) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/jt) · [轴向拉长的水合铜(II)离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cu-aqua) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 延伸阅读  [Jahn–Teller 效应](https://chem.libretexts.org/Courses/Duke_University/Textbook%3A_Modern_Applications_of_Chemistry_%28Cox%29/11%3A_Coordination_Chemistry/11.16%3A_Jahn-Teller_Effect) · [配位化合物的光谱与磁性](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -382,7 +382,7 @@ u = 4 时得 √24 = 4.90 μB，u = 2 时得 √8 = 2.83 μB。磁矩并非每�
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/dcd) · [蔡斯盐](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/dcd) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/dcd) · [蔡斯盐](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals)
 
 延伸阅读  [烯烃配位与返馈](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/09%3A_Complexes_of_bound_Ligands/9.01%3A_Metal_Alkene_Complexes) · [NIST · 乙烯振动模式与拉曼谱](https://webbook.nist.gov/cgi/cbook.cgi?ID=C74851&Mask=800) · [配体场理论与 ν(CO)](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals)
 
@@ -409,7 +409,7 @@ u = 4 时得 √24 = 4.90 μB，u = 2 时得 √8 = 2.83 μB。磁矩并非每�
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/carbonyl) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [六羰基合钒(−I)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6-minus) · [六羰基合钛(−II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/tico6)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/carbonyl) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/carbonyl) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [六羰基合钒(−I)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vco6-minus) · [六羰基合钛(−II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/tico6)
 
 延伸阅读  [配体场理论与 ν(CO)](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals) · [等电子羰基系列（第 25 页）](https://uomustansiriyah.edu.iq/media/lectures/6/6_2021_10_02%2104_48_29_PM.pdf#page=25) · [羰基与膦配体](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines)
 
@@ -436,7 +436,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/phosphine) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [四(三苯基膦)钯](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/pd-pph3-4)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/phosphine) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/phosphine) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [四(三苯基膦)钯](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/pd-pph3-4)
 
 延伸阅读  [膦配体的电子与空间参数](https://chem.libretexts.org/Courses/East_Tennessee_State_University/CHEM_3110%3A_Descriptive_Inorganic_Chemistry/11%3A_Organometallic_Chemistry/11.01%3A_Organometallic_Ligands) · [羰基与膦配体](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines)
 
@@ -463,7 +463,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/carbene) · [费歇尔钨卡宾](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/fischer-carbene) · [施罗克钼亚烷基催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/schrock-mo) · [第二代格拉布斯催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/grubbs2)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/carbene) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/carbene) · [费歇尔钨卡宾](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/fischer-carbene) · [施罗克钼亚烷基催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/schrock-mo) · [第二代格拉布斯催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/grubbs2)
 
 延伸阅读  [卡宾与亚烷基](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/13%3A_Organometallic_Chemistry/13.06%3A_Metal-Carbon_Bonds/13.6.02%3A_Carbenes) · [电子计数与 18e 规则](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -490,7 +490,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/dihydrogen) · [氧化加成](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/dihydrogen) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/dihydrogen) · [氧化加成](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting)
 
 延伸阅读  [分子氢配合物](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/24%3A_Organometallic_chemistry-_d-block_elements/24.02%3A_Common_Types_of_Ligand_-_Bonding_and_Spectroscopy/24.2H%3A_Dihydrogen) · [等瓣类比与金属簇](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/10%3A_Organometallic_Chemistry/10.03%3A_The_Isolobal_Analogy)
 
@@ -517,7 +517,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nitrosyl) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting) · [六氰合铁(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nitrosyl) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/nitrosyl) · [电子计数沙盒](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting) · [六氰合铁(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide)
 
 延伸阅读  [羰基等电子配体与亚硝酰基](https://chem.libretexts.org/Courses/East_Tennessee_State_University/CHEM_4110%3A_Advanced_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.02%3A_Nomenclature_Ligands_and_Classification/10.2.01%3A_Survey_of_Organometallic_Ligands/10.2.1.02%3A_Ligands_similar_to_CO) · [氧化态](https://goldbook.iupac.org/terms/view/O04365)
 
@@ -548,7 +548,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/ir-active) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) · [六羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6) · [四羰基镍](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/nico4)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/ir-active) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/ir-active) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) · [六羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6) · [四羰基镍](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/nico4)
 
 延伸阅读  [羰基振动模式](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes) · [羰基与膦配体](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines)
 
@@ -575,7 +575,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cis-trans) · [顺式四羰基双膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-cis) · [反式四羰基双膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-trans) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/cis-trans) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/cis-trans) · [顺式四羰基双膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-cis) · [反式四羰基双膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-trans) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
 
 延伸阅读  [伸缩频率与结构鉴定](https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_124A%3A_Fundamentals_of_Inorganic_Chemistry/04%3A_Symmetry_and_Group_Theory/4.05%3A_Examples_and_Applications_of_Symmetry/4.5.05%3A_Stretching_Frequencies_and_Structure_Determination) · [羰基振动模式](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes)
 
@@ -602,7 +602,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/fac-mer) · [面式三羰基三膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-fac) · [经式三羰基三膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-mer) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/fac-mer) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/fac-mer) · [面式三羰基三膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-fac) · [经式三羰基三膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-mer) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
 
 延伸阅读  [伸缩频率与结构鉴定](https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_124A%3A_Fundamentals_of_Inorganic_Chemistry/04%3A_Symmetry_and_Group_Theory/4.05%3A_Examples_and_Applications_of_Symmetry/4.5.05%3A_Stretching_Frequencies_and_Structure_Determination) · [配位化合物的异构](https://chem.libretexts.org/Courses/Colorado_College/CH275%3A_Foundations_of_Inorganic_Chemistry/07%3A_Coordination_Compounds/7.05%3A_Isomerism)
 
@@ -629,7 +629,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/mass) · [同位素位移](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope) · [五羰基甲基锰](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/memnco5)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/mass) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/mass) · [同位素位移](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope) · [五羰基甲基锰](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/memnco5)
 
 延伸阅读  [振动光谱的同位素效应](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Spectroscopy/Vibrational_Spectroscopy/Vibrational_Modes/Isotope_effects_in_Vibrational_Spectroscopy) · [羰基振动模式](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes)
 
@@ -656,7 +656,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/berry) · [五羰基铁](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/feco5) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/berry) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/berry) · [五羰基铁](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/feco5) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry)
 
 延伸阅读  [配位几何与赝旋转](https://chem.libretexts.org/Courses/Barry_University/CHE360%3A_Inorganic_Chemistry/04%3A_Coordination_Chemistry_I-_Structures_and_Isomers/4.05%3A_Coordination_Numbers_and_Structures) · [羰基与膦配体](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines) · [羰基振动模式](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes)
 
@@ -683,7 +683,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/transfer) · [六氰合铁(III)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferricyanide) · [二氯二茂钛](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cp2ticl2) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/transfer) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/transfer) · [六氰合铁(III)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferricyanide) · [二氯二茂钛](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cp2ticl2) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 延伸阅读  [电荷转移光谱](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Spectroscopy/Electronic_Spectroscopy/Metal_to_Ligand_and_Ligand_to_Metal_Charge_Transfer_Bands) · [配位化合物的光谱与磁性](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -714,7 +714,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/substitution) · [配体取代](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution) · [六羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/substitution) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/substitution) · [配体取代](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution) · [六羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
 
 延伸阅读  [配体解离与取代](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/14.1.01%3A_Ligand_Dissociation_and_Substitution) · [有机金属反应](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands)
 
@@ -741,7 +741,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/oa) · [氧化加成](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition) · [瓦斯卡配合物](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vaska) · [威尔金森催化加氢](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/oa) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/oa) · [氧化加成](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition) · [瓦斯卡配合物](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/vaska) · [威尔金森催化加氢](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson)
 
 延伸阅读  [有机金属反应](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands) · [分子氢配合物](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/24%3A_Organometallic_chemistry-_d-block_elements/24.02%3A_Common_Types_of_Ligand_-_Bonding_and_Spectroscopy/24.2H%3A_Dihydrogen)
 
@@ -768,7 +768,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/re) · [还原消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination) · [布赫瓦尔德–哈特维希胺化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/amination)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/re) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/re) · [还原消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination) · [布赫瓦尔德–哈特维希胺化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/amination)
 
 延伸阅读  [有机金属反应](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands) · [布赫瓦尔德–哈特维希胺化](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Buchwald-Hartwig_Amination)
 
@@ -795,7 +795,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/migration) · [五羰基甲基锰](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/memnco5) · [迁移插入](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/migratory-insertion) · [孟山都乙酸碳基化工艺](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/monsanto)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/migration) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/migration) · [五羰基甲基锰](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/memnco5) · [迁移插入](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/migratory-insertion) · [孟山都乙酸碳基化工艺](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/monsanto)
 
 延伸阅读  [插入与消除](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions) · [有机金属催化](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts)
 
@@ -822,7 +822,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/beta) · [β-氢几何](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta) · [β-氢消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [沟呂木–赫克反应](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/heck)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/beta) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/beta) · [β-氢几何](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta) · [β-氢消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [沟呂木–赫克反应](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/heck)
 
 延伸阅读  [金属烷基与 β-H](https://chem.libretexts.org/Courses/East_Tennessee_State_University/CHEM_4110%3A_Advanced_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.02%3A_Nomenclature_Ligands_and_Classification/10.2.03%3A_Metal-Carbon_Bonds/10.2.3.01%3A_Metal_Alkyls) · [插入与消除](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions)
 
@@ -849,7 +849,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/exchange) · [σ 键复分解](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/sigma-metathesis) · [茂锆催化链增长](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/polymerization) · [肖万烯烃复分解循环](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/chauvin)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/exchange) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/exchange) · [σ 键复分解](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/sigma-metathesis) · [茂锆催化链增长](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/polymerization) · [肖万烯烃复分解循环](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/chauvin)
 
 延伸阅读  [σ 键复分解](https://chem.libretexts.org/Courses/Centre_College/CHE_332%3A_Inorganic_Chemistry/11%3A_Organometallic_Reactions_and_Catalysis/11.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/11.1.04%3A_Sigma_Bond_Metathasis) · [烯烃配位聚合](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.04%3A_Heterogeneous_Catalysts/14.4.01%3A_Ziegler-Natta_Polymerizations)
 
@@ -880,7 +880,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/hydrogenation) · [威尔金森催化加氢](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson) · [威尔金森催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/wilkinson) · [烯烃 1,2-插入](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/alkene-insertion)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/hydrogenation) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/hydrogenation) · [威尔金森催化加氢](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson) · [威尔金森催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/wilkinson) · [烯烃 1,2-插入](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/alkene-insertion)
 
 延伸阅读  [有机金属催化](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts) · [配体解离与取代](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/14.1.01%3A_Ligand_Dissociation_and_Substitution)
 
@@ -907,7 +907,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/suzuki) · [铃木–宫浦交叉偶联](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/suzuki) · [转金属化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/transmetalation) · [还原消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/suzuki) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/suzuki) · [铃木–宫浦交叉偶联](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/suzuki) · [转金属化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/transmetalation) · [还原消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination)
 
 延伸阅读  [钯催化交叉偶联](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Synthesis_%28Shea%29/02%253A_Transition_Metal_Catalyzed_Carbon-Carbon_Bond_Forming_Reactions/2.02%253A_Pd-Catalyzed_Cross_Coupling_Reactions) · [铃木–宫浦转金属化路径](https://pmc.ncbi.nlm.nih.gov/articles/PMC8518397/) · [钯催化交叉偶联](https://www.nobelprize.org/prizes/chemistry/2010/advanced-information/)
 
@@ -934,7 +934,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/heck) · [沟呂木–赫克反应](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/heck) · [β-氢消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [β-氢几何](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/heck) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/heck) · [沟呂木–赫克反应](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/heck) · [β-氢消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [β-氢几何](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta)
 
 延伸阅读  [赫克反应](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Heck_Reaction) · [钯催化交叉偶联](https://www.nobelprize.org/prizes/chemistry/2010/advanced-information/)
 
@@ -961,7 +961,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/monsanto) · [孟山都乙酸碳基化工艺](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/monsanto) · [孟山都催化剂阴离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/rh-co2-i2) · [迁移插入](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/migratory-insertion)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/monsanto) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/monsanto) · [孟山都乙酸碳基化工艺](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/monsanto) · [孟山都催化剂阴离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/rh-co2-i2) · [迁移插入](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/migratory-insertion)
 
 延伸阅读  [有机金属催化](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts) · [插入与消除](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions)
 
@@ -988,7 +988,7 @@ PMe₃ 与 PPh₃ 的代表性 TEP 分别为 2064.1 和 2068.9 cm⁻¹。PMe₃ 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/chauvin) · [肖万烯烃复分解循环](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/chauvin) · [第二代格拉布斯催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/grubbs2) · [施罗克钼亚烷基催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/schrock-mo)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/chauvin) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/chauvin) · [肖万烯烃复分解循环](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/chauvin) · [第二代格拉布斯催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/grubbs2) · [施罗克钼亚烷基催化剂](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/schrock-mo)
 
 延伸阅读  [烯烃复分解](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Olefin_Metathesis) · [烯烃复分解](https://www.nobelprize.org/uploads/2018/06/advanced-chemistryprize2005-2.pdf#page=3) · [卡宾与亚烷基](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/13%3A_Organometallic_Chemistry/13.06%3A_Metal-Carbon_Bonds/13.6.02%3A_Carbenes)
 
@@ -1015,7 +1015,7 @@ d⁰ 阳离子在烷基旁结合乙烯。插入把烷基和烯烃合成更长的
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/growth) · [茂锆催化链增长](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/polymerization) · [二氯二茂锆](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cp2zrcl2) · [σ 键复分解](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/sigma-metathesis)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/growth) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/growth) · [茂锆催化链增长](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/polymerization) · [二氯二茂锆](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cp2zrcl2) · [σ 键复分解](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/sigma-metathesis)
 
 延伸阅读  [烯烃配位聚合](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.04%3A_Heterogeneous_Catalysts/14.4.01%3A_Ziegler-Natta_Polymerizations) · [插入与消除](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions) · [σ 键复分解](https://chem.libretexts.org/Courses/Centre_College/CHE_332%3A_Inorganic_Chemistry/11%3A_Organometallic_Reactions_and_Catalysis/11.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/11.1.04%3A_Sigma_Bond_Metathasis)
 
@@ -1046,7 +1046,7 @@ d⁰ 阳离子在烷基旁结合乙烯。插入把烷基和烯烃合成更长的
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/barriers) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [配体取代](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/barriers) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/barriers) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [配体取代](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution)
 
 延伸阅读  [过渡态理论](https://goldbook.iupac.org/terms/view/T06470) · [艾林方程](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Kinetics/06%3A_Modeling_Reaction_Kinetics/6.04%3A_Transition_State_Theory/6.4.01%3A_Eyring_equation)
 
@@ -1073,7 +1073,7 @@ d⁰ 阳离子在烷基旁结合乙烯。插入把烷基和烯烃合成更长的
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/eyring) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [氧化加成](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/eyring) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/eyring) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [氧化加成](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/oxidative-addition)
 
 延伸阅读  [艾林方程](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Kinetics/06%3A_Modeling_Reaction_Kinetics/6.04%3A_Transition_State_Theory/6.4.01%3A_Eyring_equation) · [过渡态理论](https://goldbook.iupac.org/terms/view/T06470)
 
@@ -1100,7 +1100,7 @@ d⁰ 阳离子在烷基旁结合乙烯。插入把烷基和烯烃合成更长的
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/selectivity) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [钴催化氢甲酰化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/selectivity) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/selectivity) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) · [钴催化氢甲酰化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation)
 
 延伸阅读  [过渡态理论](https://goldbook.iupac.org/terms/view/T06470) · [艾林方程](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Kinetics/06%3A_Modeling_Reaction_Kinetics/6.04%3A_Transition_State_Theory/6.4.01%3A_Eyring_equation) · [氢甲酰化](https://chem.libretexts.org/Courses/Ripon_College/CHM_321%3A_Inorganic_Chemistry/07%3A_Organometallic_Reactions_and_Catalysis/7.03%3A_Organometallic_Catalysts/7.3.02%3A_Hydroformylation)
 
@@ -1127,7 +1127,7 @@ d⁰ 阳离子在烷基旁结合乙烯。插入把烷基和烯烃合成更长的
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/ligand-rate) · [威尔金森催化加氢](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson) · [钴催化氢甲酰化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation) · [配体取代](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/ligand-rate) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/ligand-rate) · [威尔金森催化加氢](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/wilkinson) · [钴催化氢甲酰化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation) · [配体取代](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution)
 
 延伸阅读  [配体解离与取代](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/14%3A_Organometallic_Reactions_and_Catalysis/14.01%3A_Reactions_Involving_Gain_or_Loss_of_Ligands/14.1.01%3A_Ligand_Dissociation_and_Substitution) · [有机金属催化](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts)
 
@@ -1154,7 +1154,7 @@ d⁰ 阳离子在烷基旁结合乙烯。插入把烷基和烯烃合成更长的
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/kie) · [β-氢几何](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta) · [β-氢消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [同位素位移](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/kie) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/kie) · [β-氢几何](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta) · [β-氢消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/beta-hydride) · [同位素位移](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope)
 
 延伸阅读  [一级同位素效应](https://goldbook.iupac.org/terms/view/P04831) · [动力学同位素效应](https://chem.libretexts.org/Courses/Knox_College/Chem_322%3A_Physical_Chemisty_II/01%3A_Chemical_Kinetics/1.08%3A_Isotope_Effects_in_Chemical_Reactions)
 
@@ -1181,7 +1181,7 @@ d⁰ 阳离子在烷基旁结合乙烯。插入把烷基和烯烃合成更长的
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/turnover) · [铃木–宫浦交叉偶联](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/suzuki) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/turnover) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/turnover) · [铃木–宫浦交叉偶联](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/suzuki) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics)
 
 延伸阅读  [催化周转与频率](https://chem.libretexts.org/Ancillary_Materials/Worksheets/Worksheets%3A_Inorganic_Chemistry/Worksheets%3A_Structure_and_Reactivity_in_Organic_Biological_and_Inorganic_Chemistry/251_Workbook/19%3A_Kineticscatalyst) · [有机金属催化](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/12%3A_Organometallic_Reactions_and_Catalysis/12.02%3A_Organometallic_Catalysts)
 
@@ -1212,7 +1212,7 @@ d⁰ 阳离子在烷基旁结合乙烯。插入把烷基和烯烃合成更长的
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/redox-pairs) · [二茂铁鎓](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocenium) · [二茂钴](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cobaltocene) · [二茂钴阳离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cobaltocenium)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/redox-pairs) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/redox-pairs) · [二茂铁](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocene) · [二茂铁鎓](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocenium) · [二茂钴](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cobaltocene) · [二茂钴阳离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/cobaltocenium)
 
 延伸阅读  [茂金属与分子轨道](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Map%3A_Inorganic_Chemistry_%28Housecroft%29/24%3A_Organometallic_chemistry-_d-block_elements/24.13%3A_Complexes_Containing_%28eta5%29-cyclopentadienyl_Ligands/24.13A%3A_Ferrocene_and_other_Metallocenes) · [电子计数与 18e 规则](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/10%3A_Organometallic_Chemistry/10.01%3A_Organometallic_Complexes/10.1.04%3A_Electron_Counting_and_the_18_Electron_Rule)
 
@@ -1239,7 +1239,7 @@ CO 为中性，Fe(II) 提供六个 d 电子。六个给体使总数达到 18e。
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nonclassical) · [六羰基铁(II)双阳离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/feco6) · [六羰基锰(I)阳离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mnco6-plus) · [同位素位移](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nonclassical) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/nonclassical) · [六羰基铁(II)双阳离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/feco6) · [六羰基锰(I)阳离子](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mnco6-plus) · [同位素位移](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope)
 
 延伸阅读  [羰基与膦配体](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines) · [配体场理论与 ν(CO)](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals)
 
@@ -1266,7 +1266,7 @@ CO 为中性，Fe(II) 提供六个 d 电子。六个给体使总数达到 18e。
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/trans-effect) · [蔡斯盐](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [配体取代](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/trans-effect) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/trans-effect) · [蔡斯盐](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/zeise) · [配体取代](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/substitution) · [速率与选择性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics)
 
 延伸阅读  [反位效应与反位影响](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Organometallic_Chemistry_%28Evans%29/04%3A_Fundamentals_of_Organometallic_Chemistry/4.12%3A_The_trans_cis_Effects_and_Influences) · [烯烃配位与返馈](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/09%3A_Complexes_of_bound_Ligands/9.01%3A_Metal_Alkene_Complexes)
 
@@ -1293,7 +1293,7 @@ CO 为中性，Fe(II) 提供六个 d 电子。六个给体使总数达到 18e。
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/aldehyde) · [钴催化氢甲酰化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation) · [四羰基氢化钴](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/hcoco4) · [烯烃 1,2-插入](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/alkene-insertion)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/aldehyde) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/aldehyde) · [钴催化氢甲酰化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydroformylation) · [四羰基氢化钴](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/hcoco4) · [烯烃 1,2-插入](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/alkene-insertion)
 
 延伸阅读  [氢甲酰化](https://chem.libretexts.org/Courses/Ripon_College/CHM_321%3A_Inorganic_Chemistry/07%3A_Organometallic_Reactions_and_Catalysis/7.03%3A_Organometallic_Catalysts/7.3.02%3A_Hydroformylation) · [插入与消除](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Introduction_to_Organometallic_Chemistry_%28Ghosh_and_Balakrishna%29/10%253A_Reaction_Mechanisms/10.02%253A_Insertion_and_Elimination_Reactions)
 
@@ -1320,7 +1320,7 @@ CO 为中性，Fe(II) 提供六个 d 电子。六个给体使总数达到 18e。
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/last-bond) · [布赫瓦尔德–哈特维希胺化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/amination) · [Chalk–Harrod 硅氢加成](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydrosilylation) · [还原消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/last-bond) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/last-bond) · [布赫瓦尔德–哈特维希胺化](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/amination) · [Chalk–Harrod 硅氢加成](https://felixjiashengfu.github.io/orbital-lab-organometallic/#cycle/hydrosilylation) · [还原消除](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reaction/reductive-elimination)
 
 延伸阅读  [C–N 偶联中的配体与机理](https://pmc.ncbi.nlm.nih.gov/articles/PMC6939672/) · [布赫瓦尔德–哈特维希胺化](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Buchwald-Hartwig_Amination) · [硅氢加成](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Catalyst_Examples/Hydrosilylation)
 
@@ -1347,7 +1347,7 @@ CO 为中性，Fe(II) 提供六个 d 电子。六个给体使总数达到 18e。
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/isomer-evidence) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) · [顺式四羰基双膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-cis) · [反式四羰基双膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-trans)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/isomer-evidence) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/isomer-evidence) · [羰基对称性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) · [顺式四羰基双膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-cis) · [反式四羰基双膦钼](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/mo-trans)
 
 延伸阅读  [伸缩频率与结构鉴定](https://chem.libretexts.org/Courses/University_of_California_Davis/Chem_124A%3A_Fundamentals_of_Inorganic_Chemistry/04%3A_Symmetry_and_Group_Theory/4.05%3A_Examples_and_Applications_of_Symmetry/4.5.05%3A_Stretching_Frequencies_and_Structure_Determination) · [羰基振动模式](https://chem.libretexts.org/Courses/Ursinus_College/CHEM322%3A_Inorganic_Chemistry/04%3A_Group_Theory/4.03%3A_Application_to_Vibrational_Spectroscopy/4.3.03%3A_Carbonyl_Vibrational_Modes) · [羰基与膦配体](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Advanced_Inorganic_Chemistry_%28Wikibook%29/01%3A_Chapters/1.20%3A_Dative_ligands_-_CO_and_phosphines)
 
@@ -1378,7 +1378,7 @@ CO 为中性，Fe(II) 提供六个 d 电子。六个给体使总数达到 18e。
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/phase) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/phase) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/phase) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals)
 
 延伸阅读  [轨道相位与成键](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/03%3A_Molecular_Orbitals/3.01%3A_Formation_of_Molecular_Orbitals_From_Atomic_Orbitals) · [实 d 轨道与节点](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Chemistry_%28Blinder%29/01%3A_Chapters/1.07%3A_Hydrogen_Atom)
 
@@ -1405,7 +1405,7 @@ dxy 令 x = 0 或 y = 0，得到 yz 与 xz 两个平面。单位球上 dz² 令 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nodes) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nodes) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/nodes) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular)
 
 延伸阅读  [实 d 轨道与节点](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Chemistry_%28Blinder%29/01%3A_Chapters/1.07%3A_Hydrogen_Atom)
 
@@ -1432,7 +1432,7 @@ dxy 令 x = 0 或 y = 0，得到 yz 与 xz 两个平面。单位球上 dz² 令 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/salc) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [六羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/salc) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/salc) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [六羰基铬](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/crco6)
 
 延伸阅读  [八面体 σ 对称性匹配](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Principles_of_Inorganic_Chemistry_II_%28Nocera%29/01%3A_Chapters/1.12%3A_Octahedral_ML_Sigma_Complexes) · [配位化合物的分子轨道](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/07%3A_Coordination_Chemistry_II_-_Bonding/7.01%3A_Theories_of_Electronic_Structure)
 
@@ -1459,7 +1459,7 @@ dxy 令 x = 0 或 y = 0，得到 yz 与 xz 两个平面。单位球上 dz² 令 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/aom) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/aom) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/aom) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [配体场](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)
 
 延伸阅读  [角重叠模型参数](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/10%3A_Coordination_Chemistry_II_-_Bonding/10.04%3A_Angular_Overlap/10.4.05%3A_The_Magnitude_of_Parameters_e_e_and) · [角重叠模型中的 σ 作用](https://chem.libretexts.org/Courses/Barry_University/CHE360%3A_Inorganic_Chemistry/09%3A_Coordination_Chemistry_II-_Bonding/9.12%3A_Sigma_Bonding_in_the_Angular_Overlap_Model)
 
@@ -1486,7 +1486,7 @@ dxy 令 x = 0 或 y = 0，得到 yz 与 xz 两个平面。单位球上 dz² 令 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/tetra-ratio) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [四氯合镍(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/tetra-ratio) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/tetra-ratio) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [四氯合镍(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ni-cl4)
 
 延伸阅读  [角重叠模型中的 σ 作用](https://chem.libretexts.org/Courses/Barry_University/CHE360%3A_Inorganic_Chemistry/09%3A_Coordination_Chemistry_II-_Bonding/9.12%3A_Sigma_Bonding_in_the_Angular_Overlap_Model) · [配位化合物的光谱与磁性](https://openstax.org/books/chemistry-atoms-first-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds)
 
@@ -1513,7 +1513,7 @@ dxy 令 x = 0 或 y = 0，得到 yz 与 xz 两个平面。单位球上 dz² 令 
 
 </details>
 
-[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/pi-sign) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [六氰合铁(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide)
+[在线答题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/pi-sign) · [配套 AI 案例](https://felixjiashengfu.github.io/orbital-lab-organometallic/#ai/pi-sign) · [三维 d 轨道](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) · [轨道与红外](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) · [六氰合铁(II)酸根](https://felixjiashengfu.github.io/orbital-lab-organometallic/#complex/ferrocyanide)
 
 延伸阅读  [角重叠模型参数](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Chemistry_%28LibreTexts%29/10%3A_Coordination_Chemistry_II_-_Bonding/10.04%3A_Angular_Overlap/10.4.05%3A_The_Magnitude_of_Parameters_e_e_and) · [配位化合物的分子轨道](https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Inorganic_Coordination_Chemistry_%28Landskron%29/07%3A_Coordination_Chemistry_II_-_Bonding/7.01%3A_Theories_of_Electronic_Structure) · [配体场理论与 ν(CO)](https://chem.libretexts.org/Workbench/Elena%27s_Book/Inorganic_Chemistry/2%3A_Ligand_Field_Theory/2.01%3A_Ligand_Field_Theory_Fundamentals)
 

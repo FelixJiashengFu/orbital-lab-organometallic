@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowRight, Bookmark, Check, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Bookmark, Network } from "lucide-react";
 import { useState } from "react";
 import { LESSONS, TOPICS, type Lesson } from "../data/lessons";
 import { primaryText, type Lang } from "../lib/i18n";
-import { answerOrder, type Entry } from "../lib/study";
+import type { Entry } from "../lib/study";
+import { StudyQuestion } from "./StudyQuestion";
+import { AI_BY_ID } from "../data/ai/cases";
 import { LabLink } from "./LabLink";
 import { Destinations, Duo, References } from "./StudyLinks";
 
@@ -21,9 +23,6 @@ export function LessonReader({ lesson, lang, record, onChange, recall, next }: R
   const [retrying, setRetrying] = useState(false);
   const [reveal, setReveal] = useState(false);
   const picked = retrying ? undefined : record.choice;
-  const correct = picked === lesson.answer;
-  const attempts = record.attempts ?? 0;
-  const order = answerOrder(lesson.id, Math.max(0, attempts - (picked === undefined ? 0 : 1)));
   const zh = lang === "zh";
   const showText = !recall || reveal || picked !== undefined;
   const topic = TOPICS.find(t => t.id === lesson.topic)!;
@@ -52,36 +51,13 @@ export function LessonReader({ lesson, lang, record, onChange, recall, next }: R
       </button>
     </header>
     <h3 id="open-lesson"><Duo text={lesson.title} lang={lang} /></h3>
+    <LabLink to={"ai/" + lesson.id} className="paired-ai-link">
+      <Network size={16} aria-hidden /><b>{zh ? "配套 AI 专题" : "AI case"}</b>
+      <span>{primaryText(lang, AI_BY_ID.get(lesson.id)!.title)}</span><ArrowRight size={15} aria-hidden />
+    </LabLink>
     {!recall && reading}
-    <div className="lesson-check" role="group" aria-labelledby="lesson-question">
-      <span className="eyebrow">{zh ? "随堂自测" : "Check your reasoning"}</span>
-      <h4 id="lesson-question"><Duo text={lesson.prompt} lang={lang} /></h4>
-      <div className="check-options">
-        {order.map((choice, idx) => {
-          const right = picked !== undefined && choice === lesson.answer;
-          const wrong = picked === choice && !right;
-          return <button type="button" key={choice} disabled={picked !== undefined}
-            className={right ? "right" : wrong ? "wrong" : ""}
-            onClick={() => {
-              onChange({ choice, attempts: attempts + 1 });
-              setRetrying(false);
-            }}>
-            <span>{right ? <Check size={16} /> : wrong ? <X size={16} /> : "ABC"[idx]}</span>
-            <span><Duo text={lesson.choices[choice]} lang={lang} /></span>
-          </button>;
-        })}
-      </div>
-      <div role="status" aria-live="polite">
-        {picked !== undefined && <div className="check-response">
-          <strong>{correct ? (zh ? "答对了" : "Correct") : (zh ? "已加入错题，正确答案为 " : "Added to review. Answer ")}
-            {!correct && "ABC"[order.indexOf(lesson.answer)]}</strong>
-          <p><Duo text={lesson.explanation} lang={lang} /></p>
-          <button type="button" onClick={() => { setRetrying(true); setReveal(false); }}>
-            <RotateCcw size={13} /> {zh ? "再试一次" : "Try again"}
-          </button>
-        </div>}
-      </div>
-    </div>
+    <StudyQuestion lesson={lesson} lang={lang} record={record} questionId="lesson-question"
+      onChange={onChange} retrying={retrying} onRetry={value => { setRetrying(value); setReveal(false); }} />
     {recall && (showText ? reading :
       <button className="show-reading" type="button" onClick={() => setReveal(true)}>{zh ? "查看讲解" : "Read the lesson"}</button>)}
     {next && next.id !== lesson.id && <LabLink className="lesson-next" to={"lesson/" + next.id}>

@@ -1,10 +1,11 @@
 "use client";
 
 import { Bookmark, Check, CircleAlert, Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LESSONS, TOPICS, type TopicId } from "../data/lessons";
 import { pickText, primaryText, type Lang } from "../lib/i18n";
-import { matches, progressFor, readProgress, type Progress } from "../lib/study";
+import { useStudyProgress } from "./useStudyProgress";
+import { matches, progressFor } from "../lib/study";
 import { LabLink, rememberSelection, useLabRoute } from "./LabLink";
 import { LessonReader } from "./LessonReader";
 
@@ -17,20 +18,7 @@ export function StudyGuide({ lang }: { lang: Lang }) {
   const [filter, setFilter] = useState<Filter>("count");
   const [active, setActive] = useState(LESSONS[0]);
   const [recall, setRecall] = useState(false);
-  const [progress, setProgress] = useState<Progress>({});
-  const [storage, setStorage] = useState<"loading" | "ready" | "memory">("loading");
-  useEffect(() => {
-    const load = () => {
-      try {
-        setProgress(readProgress(localStorage.getItem(STORE_KEY)));
-        setStorage("ready");
-      } catch { setStorage("memory"); }
-    };
-    load();
-    const update = (e: StorageEvent) => { if (e.key === STORE_KEY) load(); };
-    window.addEventListener("storage", update);
-    return () => window.removeEventListener("storage", update);
-  }, []);
+  const { progress, storage, update } = useStudyProgress(STORE_KEY);
 
   const count = (f: "review" | "solved" | "new") => LESSONS.filter(l => progressFor(l, progress) === f).length;
   const solved = count("solved");
@@ -142,12 +130,7 @@ export function StudyGuide({ lang }: { lang: Lang }) {
         </div>
       </div>
       <LessonReader key={active.id} lang={lang} lesson={active} record={progress[active.id] ?? {}}
-        next={next} recall={recall} onChange={patch => {
-          const updated = { ...progress, [active.id]: { ...progress[active.id], ...patch } };
-          setProgress(updated);
-          try { localStorage.setItem(STORE_KEY, JSON.stringify(updated)); }
-          catch { setStorage("memory"); }
-        }} />
+        next={next} recall={recall} onChange={patch => update(active.id,patch)} />
     </div>
   </section>;
 }

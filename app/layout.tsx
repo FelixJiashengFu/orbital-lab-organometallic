@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./learning.css";
+import "./ai.css";
 import { NativeLinkBridge, ServiceWorkerRegister } from "./components/ServiceWorkerRegister";
 
 // Geist (SIL OFL 1.1) is vendored in app/fonts so builds work fully offline
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   ),
   title: "Orbital Lab — Interactive Organometallic Chemistry",
   description:
-    "Explore 40 complexes in 3D, 54 bilingual lessons, six model experiments and 84 practice questions on organometallic bonding, spectroscopy, electron counting and catalysis.",
+    "Study 40 organometallic complexes in 3D through 54 bilingual lessons, six chemistry experiments, nine AI labs and 138 practice questions. Train models locally with tmQM.",
   manifest: `${basePath}/manifest.webmanifest`,
   applicationName: "Orbital Lab",
   appleWebApp: {
@@ -53,18 +54,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Orbital Lab — Interactive Organometallic Chemistry",
     description:
-      "54 bilingual lessons link 40 structures to orbital symmetry, magnetic moments, spectra and catalysis. Explore six interactive models and 84 practice questions.",
+      "Explore 40 complexes, 54 chemistry lessons and 138 questions. Train a neural network on tmQM in your browser, then test its predictions on a new metal.",
     url: "https://felixjiashengfu.github.io/orbital-lab-organometallic/",
     siteName: "Orbital Lab",
-    images: [{ url: "og-v22.png", width: 1440, height: 746 }],
+    images: [{ url: "og-v23.png", width: 1440, height: 746 }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Orbital Lab — Interactive Organometallic Chemistry",
     description:
-      "Interactive bilingual 3D organometallic chemistry studio: complexes, mechanisms, catalytic cycles, orbitals & 18-electron counting.",
-    images: ["og-v22.png"],
+      "Explore organometallic chemistry in 3D and try nine AI labs. Train and test models in your browser.",
+    images: ["og-v23.png"],
   },
 };
 

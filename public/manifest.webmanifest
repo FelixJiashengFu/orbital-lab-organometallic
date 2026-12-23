@@ -1,7 +1,7 @@
 {
   "name": "Orbital Lab — Interactive Organometallic Chemistry",
   "short_name": "Orbital Lab",
-  "description": "Bilingual (EN/中文) 3D organometallic chemistry lab: 40 complexes, 54 lessons, 84 questions and interactive models for bonding, spectra and catalysis.",
+  "description": "Bilingual (EN/中文) organometallic chemistry lab with 40 3D complexes, 54 lessons, 9 interactive AI labs and 138 questions.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

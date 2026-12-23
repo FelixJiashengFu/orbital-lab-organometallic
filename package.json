@@ -1,7 +1,7 @@
 {
   "name": "orbital-lab-organometallic",
-  "version": "2.2.0",
-  "description": "Interactive bilingual 3D organometallic chemistry lab — 40 complexes, 54 lessons, 9 mechanisms, 9 catalytic cycles, 6 experiments and 84 practice questions. Web (PWA), Windows, macOS, Linux and Android.",
+  "version": "2.3.0",
+  "description": "Interactive bilingual 3D organometallic chemistry lab — 40 complexes, 54 lessons, 9 mechanisms, 9 catalytic cycles, 6 chemistry experiments, 9 AI labs and 138 practice questions. Web (PWA), Windows, macOS, Linux and Android.",
   "private": true,
   "engines": {
     "node": ">=22.13.0"

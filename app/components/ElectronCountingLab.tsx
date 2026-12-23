@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { LabLink } from "./LabLink";
 import { Duo } from "./StudyLinks";
 import { QUIZ_QUESTIONS } from "../data/countingQuiz";
 import { COMPLEXES, type ComplexDef } from "../data/complexes";
@@ -294,6 +295,12 @@ export function ElectronCountingLab({
           <div className="formula">VEC = d count + Σ donated e⁻ + (M–M)</div>
         </article>
       </div>
+
+      <LabLink className="paired-ai-link" to="ai-lab/count">
+        <b>{lang==="zh"?"AI 实验":"AI Lab"}</b>
+        <span>{lang==="zh"?"用图谱数据拟合电子计数规则":"Fit the counting rule from atlas examples"}</span>
+        <span aria-hidden>↗</span>
+      </LabLink>
 
       {/* Interactive Sandbox OR Practice Quiz */}
       {tab === "sandbox" ? (
