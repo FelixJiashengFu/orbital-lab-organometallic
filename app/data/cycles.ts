@@ -1,3 +1,4 @@
+import { ADDITIONAL_CYCLES } from "./additionalCycles.ts";
 import type { BiText } from "../lib/i18n";
 
 export type CycleNode = {
@@ -64,10 +65,10 @@ export const CATALYTIC_CYCLES: CatalyticCycleDef[] = [
         vec: "18e⁻",
         stepToNext: { en: "1,2-Migratory insertion", zh: "1,2-迁移插入" },
         stepDelta: "OS 0 · VEC −2",
-        inOut: { en: "Rate-determining step", zh: "决速步骤 (RDS)" },
+        inOut: { en: "One Rh–H bond reacts", zh: "其中一条 Rh–H 键参与迁移" },
         explanation: {
           en: "Syn 1,2-insertion of the coordinated alkene into one Rh–H bond generates a 16e Rh(III) alkyl-hydride.",
-          zh: "配位烯烃顺式插入一条 Rh–H 键，生成 16e Rh(III) 烷基-氢负中间体（通常为决速步）。",
+          zh: "配位烯烃顺式插入一条 Rh–H 键，生成 16e Rh(III) 烷基-氢负中间体。",
         },
       },
       {
@@ -219,8 +220,8 @@ export const CATALYTIC_CYCLES: CatalyticCycleDef[] = [
     badge: { en: "[2+2] Cycloaddition · 2005 Nobel", zh: "[2+2] 环加成 · 2005 诺奖" },
     overallReaction: "2 RCH=CH₂  —[Ru=CHR′]→  RCH=CHR + CH₂=CH₂",
     summary: {
-      en: "The famous 'partner-swapping dance' of alkenes: alternating [2+2] cycloadditions and cycloreversions through metallacyclobutane intermediates with zero change in formal oxidation state.",
-      zh: "著名的烯烃“交换舞伴”反应：通过金属杂环丁烷中间体交替进行 [2+2] 环加成与逆环加成，全过程金属形式氧化态不变。",
+      en: "In the neutral-carbene convention used here, ring closure formally takes Ru(II) to Ru(IV) and opening returns Ru(II). The net reaction is redox-neutral. R′ = R for self-metathesis.",
+      zh: "这里按中性卡宾约定计数，成环时形式上由 Ru(II) 升到 Ru(IV)，开环时回到 Ru(II)。总反应无净氧化还原。自身复分解取 R′ = R。",
     },
     nodes: [
       {
@@ -242,7 +243,7 @@ export const CATALYTIC_CYCLES: CatalyticCycleDef[] = [
         os: "Ru(+II) d⁶",
         vec: "16e⁻",
         stepToNext: { en: "[2+2] Cycloaddition", zh: "[2+2] 环加成成环" },
-        stepDelta: "OS 0 · Ring closes",
+        stepDelta: "OS +2 · VEC −2",
         inOut: { en: "Forms 4-membered ring", zh: "构建金属杂四元环" },
         explanation: {
           en: "Alkene and alkylidene undergo concerted [2+2] cycloaddition to form the key metallacyclobutane ring.",
@@ -255,7 +256,7 @@ export const CATALYTIC_CYCLES: CatalyticCycleDef[] = [
         os: "Ru(+IV) d⁴ (formal)",
         vec: "14e⁻",
         stepToNext: { en: "Productive [2+2] cleavage", zh: "正交 [2+2] 逆环裂解" },
-        stepDelta: "Swaps =CR partners",
+        stepDelta: "OS −2 · VEC 0",
         inOut: { en: "Releases: RCH=CHR′", zh: "释放：新烯烃产物" },
         explanation: {
           en: "Cleaving the opposite pair of bonds releases the cross-metathesis alkene and forms methylidene Ru=CH₂.",
@@ -268,7 +269,7 @@ export const CATALYTIC_CYCLES: CatalyticCycleDef[] = [
         os: "Ru(+II) d⁶",
         vec: "14e⁻",
         stepToNext: { en: "2nd alkene → −C₂H₄", zh: "结合第二分子烯烃 (−乙烯)" },
-        stepDelta: "Driven by C₂H₄ gas",
+        stepDelta: "OS 0 · VEC 0",
         inOut: { en: "Releases: CH₂=CH₂ ↑", zh: "逸出：乙烯气体驱动" },
         explanation: {
           en: "Reacting with a second alkene liberates gaseous ethylene (driving equilibrium forward) and regenerates Ru=CHR!",
@@ -306,11 +307,11 @@ export const CATALYTIC_CYCLES: CatalyticCycleDef[] = [
         os: "Pd(+II) d⁸",
         vec: "16e⁻",
         stepToNext: { en: "Alkene binding + syn 1,2-insertion", zh: "烯烃配位 + 顺式 1,2-插入" },
-        stepDelta: "OS 0 · C–C bond formed",
+        stepDelta: "OS 0 · VEC 0",
         inOut: { en: "Enters: CH₂=CHR", zh: "进入：烯烃" },
         explanation: {
-          en: "After the alkene binds (one L dissociates), Ar migrates to the less-hindered alkene carbon in a syn fashion — this sets the regiochemistry.",
-          zh: "烯烃配位（一个 L 解离）后，芳基以顺式方式迁移到位阻较小的烯烃碳上——由此决定区域选择性。",
+          en: "After the alkene binds (one L dissociates and later rebinds), Ar migrates to the less-hindered alkene carbon in a syn fashion — this sets the regiochemistry.",
+          zh: "烯烃配位（一个 L 解离）后，芳基在所示路径中同面迁移到位阻较小的碳上。L 回配后得到图示烷基钯物种。",
         },
       },
       {
@@ -319,11 +320,11 @@ export const CATALYTIC_CYCLES: CatalyticCycleDef[] = [
         os: "Pd(+II) d⁸",
         vec: "16e⁻",
         stepToNext: { en: "syn β-Hydride elimination", zh: "顺式 β-氢消除" },
-        stepDelta: "OS 0 · releases alkene",
+        stepDelta: "OS 0 · VEC 0",
         inOut: { en: "Releases: Ar–CH=CHR", zh: "释放：Ar–CH=CHR" },
         explanation: {
-          en: "C–C bond rotation brings a β-H syn-coplanar with Pd; β-H elimination releases the (E)-substituted alkene product.",
-          zh: "C–C 键旋转使 β-H 与 Pd 处于顺式共平面，β-氢消除释放 (E) 构型取代烯烃产物。",
+          en: "C–C bond rotation brings a β-H syn-coplanar with Pd. Opening a site, eliminating β-H and releasing the alkene can give the E product shown. L rebinds.",
+          zh: "C–C 键旋转使 β-H 与 Pd 处于顺式共平面，腾出位点后发生 β-氢消除，随后烯烃离去，L 回配。图示为常见的 E 产物。",
         },
       },
       {
@@ -341,4 +342,5 @@ export const CATALYTIC_CYCLES: CatalyticCycleDef[] = [
       },
     ],
   },
+  ...ADDITIONAL_CYCLES,
 ];

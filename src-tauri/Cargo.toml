@@ -1,6 +1,6 @@
 [package]
 name = "orbital-lab"
-version = "2.1.0"
+version = "2.2.0"
 description = "Orbital Lab — interactive bilingual organometallic chemistry lab (desktop & mobile shell)"
 authors = ["Jiasheng Fu (FelixJiashengFu)"]
 repository = "https://github.com/FelixJiashengFu/orbital-lab-organometallic"

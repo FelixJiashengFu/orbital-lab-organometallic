@@ -8,10 +8,10 @@ import { countElectrons, LIGAND_LIBRARY } from "../app/lib/chemistry.ts";
 
 const SUP = { "⁰": 0, "¹": 1, "²": 2, "³": 3, "⁴": 4, "⁵": 5, "⁶": 6, "⁷": 7, "⁸": 8, "⁹": 9 };
 const parseD = (s) => Number([...s.replace(/^d/, "")].map((ch) => SUP[ch] ?? ch).join(""));
-const ROMAN = { "0": 0, "+I": 1, "+II": 2, "+III": 3, "+IV": 4, "+V": 5, "+VI": 6, "+VII": 7 };
+const ROMAN = { "−I": -1, "−II": -2, "0": 0, "+I": 1, "+II": 2, "+III": 3, "+IV": 4, "+V": 5, "+VI": 6, "+VII": 7 };
 
-test("ships 20 complexes with unique ids", () => {
-  assert.equal(COMPLEXES.length, 20);
+test("ships 40 complexes with unique ids", () => {
+  assert.equal(COMPLEXES.length, 40);
   assert.equal(new Set(COMPLEXES.map((c) => c.id)).size, COMPLEXES.length);
 });
 
@@ -30,7 +30,7 @@ for (const c of COMPLEXES) {
   test(`${c.id}: d-orbital diagram is self-consistent`, () => {
     const frontierOnly = c.dLevels.length === 3 && c.dCount === "d⁰" && /wedge/i.test(c.dSplittingTitle.en);
     const orbitals = c.dLevels.reduce((s, l) => s + l.orbitals, 0);
-    const electrons = c.dLevels.reduce((s, l) => s + l.orbitals * l.electrons, 0);
+    const electrons = c.dLevels.reduce((s, l) => s + (l.occupancy?.reduce((x, v) => x + v, 0) ?? (l.orbitals * l.electrons)), 0);
     if (c.perMetal) {
       // M–M σ bonding MO holds one electron from each metal
       assert.equal(electrons, parseD(c.dCount) + 1);
@@ -84,10 +84,10 @@ test("every ligand converges between methods for every charge", () => {
 test("catalytic cycles: VEC changes match the stated step deltas", () => {
   assert.ok(CATALYTIC_CYCLES.length >= 5);
   for (const cyc of CATALYTIC_CYCLES) {
-    assert.equal(cyc.nodes.length, 4, `${cyc.id} uses the 4-node cycle layout`);
+    assert.ok([4, 6].includes(cyc.nodes.length), `${cyc.id} uses a supported cycle layout`);
     cyc.nodes.forEach((n, i) => {
-      const m = n.stepDelta.match(/VEC ([+−-]\d)/);
-      if (!m) return;
+      const m = n.stepDelta.match(/VEC ([+−-]?\d+)/);
+      assert.ok(m, `${n.id}: missing step delta`);
       const next = cyc.nodes[(i + 1) % cyc.nodes.length];
       const delta = Number(m[1].replace("−", "-"));
       assert.equal(parseInt(next.vec) - parseInt(n.vec), delta, `${cyc.id}: ${n.id} → ${next.id}`);

@@ -24,7 +24,7 @@
     "copyright": "© 2026 Jiasheng Fu",
     "homepage": "https://felixjiashengfu.github.io/orbital-lab-organometallic/",
     "shortDescription": "Interactive bilingual organometallic chemistry lab",
-    "longDescription": "Orbital Lab is a bilingual (English / 中文) interactive organometallic chemistry lab: 20 landmark complexes in true 3D, animated elementary mechanisms, catalytic cycles, a π-backbonding IR simulator, a Tolman ligand map and an 18-electron counting sandbox with practice quiz. Works fully offline.",
+    "longDescription": "Orbital Lab is a bilingual (English / 中文) interactive organometallic chemistry lab: 40 complexes, 54 bilingual lessons, 9 mechanisms, 9 catalytic cycles, 6 interactive models and 84 practice questions. Works fully offline.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

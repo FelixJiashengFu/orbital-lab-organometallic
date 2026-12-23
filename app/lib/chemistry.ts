@@ -61,7 +61,9 @@ export type LigandId =
   | "alkylidene_X2"
   | "imido_X2L"
   | "NO_lin"
-  | "mu_CO";
+  | "mu_CO"
+  | "CN" | "H2O" | "NH3" | "en" | "bpy" | "diene"
+  | "H2" | "NO_bent" | "acyl" | "Cp_slip" | "amido" | "silyl";
 
 export type LigandDef = {
   id: LigandId;
@@ -203,7 +205,7 @@ export const LIGAND_LIBRARY: LigandDef[] = [
     ionicElectrons: 4,
     ionicCharge: -2,
     neutralElectrons: 2,
-    note: { en: "Triplet nucleophilic carbene", zh: "三线态亲核性亚烷基" },
+    note: { en: "X₂ limit, often nucleophilic at carbon", zh: "X₂ 极限描述，碳端常呈亲核性" },
   },
   {
     id: "imido_X2L",
@@ -219,7 +221,7 @@ export const LIGAND_LIBRARY: LigandDef[] = [
     id: "NO_lin",
     formula: "NO (lin)",
     name: { en: "Linear Nitrosyl (NO⁺)", zh: "线性亚硝酰基 (NO⁺)" },
-    cbc: "L (NO⁺)",
+    cbc: "LX (NO⁺ ionic)",
     ionicElectrons: 2,
     ionicCharge: 1,
     neutralElectrons: 3,
@@ -234,6 +236,66 @@ export const LIGAND_LIBRARY: LigandDef[] = [
     ionicCharge: 0,
     neutralElectrons: 1,
     note: { en: "Contributes 1e to each bridged metal", zh: "向每个桥联金属各提供 1e" },
+  },
+  {
+    id: "CN", formula: "CN⁻", cbc: "X", ionicElectrons: 2, ionicCharge: -1, neutralElectrons: 1,
+    name: { en: "Cyanido (C-bound)", zh: "氰基（碳端配位）" },
+    note: { en: "Strong field, isoelectronic with CO but anionic", zh: "强场，与 CO 等电子，但带负电" },
+  },
+  {
+    id: "H2O", formula: "H₂O", cbc: "L", ionicElectrons: 2, ionicCharge: 0, neutralElectrons: 2,
+    name: { en: "Aqua", zh: "水配体" },
+    note: { en: "O lone pair, weaker field than CN⁻", zh: "氧孤对电子给体，配体场弱于 CN⁻" },
+  },
+  {
+    id: "NH3", formula: "NH₃", cbc: "L", ionicElectrons: 2, ionicCharge: 0, neutralElectrons: 2,
+    name: { en: "Ammine", zh: "氨配体" },
+    note: { en: "Neutral N donor, distinct from amido", zh: "中性氮给体，区别于负一价氨基" },
+  },
+  {
+    id: "en", formula: "κ²-en", cbc: "L₂", ionicElectrons: 4, ionicCharge: 0, neutralElectrons: 4,
+    name: { en: "Ethylenediamine", zh: "乙二胺" },
+    note: { en: "Two N donors in one five-membered chelate", zh: "双氮配位，形成五元螯合环" },
+  },
+  {
+    id: "bpy", formula: "κ²-bpy", cbc: "L₂", ionicElectrons: 4, ionicCharge: 0, neutralElectrons: 4,
+    name: { en: "2,2′-Bipyridine", zh: "2,2′-联吡啶" },
+    note: { en: "Neutral diimine with low-lying π* orbitals", zh: "具有低能 π* 轨道的中性二亚胺" },
+  },
+  {
+    id: "diene", formula: "η⁴-C₄H₆", cbc: "L₂", ionicElectrons: 4, ionicCharge: 0, neutralElectrons: 4,
+    name: { en: "Butadiene", zh: "丁二烯" },
+    note: { en: "Two coordinated C=C units donate 4e in total", zh: "两组 C=C 共同配位，共给出 4e" },
+  },
+  {
+    id: "H2", formula: "η²-H₂", cbc: "L", ionicElectrons: 2, ionicCharge: 0, neutralElectrons: 2,
+    name: { en: "Dihydrogen", zh: "分子氢" },
+    note: { en: "Intact σ bond, compare with two hydrides", zh: "保留 H–H 键，可与两个氢负配体对比" },
+  },
+  {
+    id: "NO_bent", formula: "NO (bent)", cbc: "X", ionicElectrons: 2, ionicCharge: -1, neutralElectrons: 1,
+    name: { en: "Bent nitrosyl (NO⁻ limit)", zh: "弯曲亚硝酰基（NO⁻ 极限）" },
+    note: { en: "Formal X limit. NO can be redox non-innocent", zh: "形式 X 型，氧化还原也可能发生在 NO 上" },
+  },
+  {
+    id: "acyl", formula: "C(O)R⁻", cbc: "X", ionicElectrons: 2, ionicCharge: -1, neutralElectrons: 1,
+    name: { en: "Acyl (κ¹-C)", zh: "酰基（κ¹-C）" },
+    note: { en: "R + coordinated CO → acyl, freeing a site", zh: "烃基与配位 CO 合为酰基，腾出一个位点" },
+  },
+  {
+    id: "Cp_slip", formula: "η³-C₅H₅", cbc: "LX", ionicElectrons: 4, ionicCharge: -1, neutralElectrons: 3,
+    name: { en: "Slipped Cp", zh: "滑移后的 Cp" },
+    note: { en: "Retains −1 charge but donates 2e less than η⁵-Cp", zh: "形式电荷仍为 −1，较 η⁵-Cp 少给 2e" },
+  },
+  {
+    id: "amido", formula: "NR₂⁻", cbc: "X", ionicElectrons: 2, ionicCharge: -1, neutralElectrons: 1,
+    name: { en: "Amido (σ limit)", zh: "氨基（σ 模型）" },
+    note: { en: "X donor in a Pd–amido coupling intermediate", zh: "钯催化胺化中间体中的 X 型给体" },
+  },
+  {
+    id: "silyl", formula: "SiR₃⁻", cbc: "X", ionicElectrons: 2, ionicCharge: -1, neutralElectrons: 1,
+    name: { en: "Silyl", zh: "硅基" },
+    note: { en: "M–Si bond after oxidative addition of Si–H", zh: "Si–H 氧化加成后形成 M–Si 键" },
   },
 ];
 

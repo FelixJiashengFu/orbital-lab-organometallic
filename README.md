@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/og-v2.png" alt="Orbital Lab — Interactive Organometallic Chemistry" width="100%" />
+<img src="./public/og-v22.png" alt="Orbital Lab — Interactive Organometallic Chemistry" width="100%" />
 
 # ⚛️ Orbital Lab — Interactive Organometallic Chemistry
 
@@ -14,28 +14,46 @@
 [![Three.js](https://img.shields.io/badge/Three.js%20%2B%20R3F-True%203D-173129?style=for-the-badge&logo=threedotjs&logoColor=d8fa7c)](https://docs.pmnd.rs/react-three-fiber/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-173129?style=for-the-badge&logo=typescript&logoColor=9fe0d0)](https://www.typescriptlang.org/)
 
-[🚀 Launch Live Lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/) · [⬇️ Download Apps](#-download--下载安装) · [🧪 Interactive Modules](#-interactive-modules--核心实验模块) · [📚 20-Complex Atlas](#-20-landmark-complexes--20-个里程碑配合物图谱) · [🆕 v2.1](#-whats-new-in-v21--v21-更新) · [⚡ Quick Start](#-quick-start--本地运行与部署)
+[🚀 Launch Live Lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/) · [⬇️ Download Apps](#-download--下载安装) · [🧪 Interactive Modules](#-interactive-modules--核心实验模块) · [📚 中文讲义](./docs/study-guide.zh.md) · [English workbook](./docs/study-guide.en.md) · [Web v2.2](./docs/release-notes/v2.2.0.md) · [⚡ Quick Start](#-quick-start--本地运行与部署)
 
 </div>
 
 ---
 
-## ✨ Overview / 项目简介
+## Web v2.2 · 从一个问题开始 / Start with a question
 
-**Orbital Lab** is an open-source, bilingual (**English / 中文 / Dual-Language**) interactive web laboratory for learning and teaching **organometallic and coordination chemistry**. Built with Next.js 16, React 19, and React Three Fiber, it turns abstract d-orbital bonding, stereoelectronic rules, spectroscopic trends, and 18-electron bookkeeping into tactile, real-time 3D and SVG experiments—with **zero external HDRI/font CDN dependencies** so it runs fast and reliably anywhere on GitHub Pages.
+[**进入 54 节互动课**](https://felixjiashengfu.github.io/orbital-lab-organometallic/#learn) · [**中文自学讲义**](./docs/study-guide.zh.md) · [**English workbook**](./docs/study-guide.en.md)
 
-**Orbital Lab** 是一款开源、全站支持 **EN / 中文 / 中英双语** 一键切换的交互式有机金属化学实验室。它将教科书里抽象的 3D 空间构型、金属–配体反馈成键、红外光谱偏移、基元反应机理、工业催化循环与 18 电子计数规则，转化为可直接拖拽、滑块模拟与双轨验算的可视化交互实验。
+两个铁离子都是 d⁶、18e，为什么只有一个表现出顺磁性？先在首页切换水和氰配体，数一数单占轨道。再读[高低自旋例题](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/spin)，把 [d 电子数调到 7](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field)，检验自己的预测。
+
+**Orbital Lab** connects 40 idealised organometallic and coordination structures to 54 bilingual lessons. Each lesson includes a worked example, a common misconception, a question with reasoning and links to the relevant model and references. The two workbooks include all 54 concept checks and 30 counting problems with fold-out answers.
+
+| 学习目标 / Question | 先动手 / Try | 再推导 / Explain |
+| --- | --- | --- |
+| d 轨道的颜色代表什么？ / What does the sign mean? | [3D d orbitals](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/angular) | [节点与相位 / Phase](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/phase) |
+| 四面体分裂为何较小？ / Why is the splitting smaller? | [Ligand field](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/field) | [推导 4/9 / Angular weights](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/tetra-ratio) |
+| 四个 CO 有几条红外峰？ / How many CO bands? | [CO symmetry](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) | [双谱推断 / Two spectra](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/isomer-evidence) |
+| 红移一定表示键变弱吗？ / Does a red shift imply a weaker bond? | [Isotope shift](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/isotope) | [约化质量 / Reduced mass](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/mass) |
+| 新戊基能否消除 β-H？ / Can neopentyl eliminate? | [Newman projection](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/beta) | [几何条件 / Alignment](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/beta) |
+| 5.7 kJ/mol 能带来多少选择性？ / How much selectivity? | [Rate competition](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/kinetics) | [竞争路径 / Product ratio](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/selectivity) |
+
+![三维 d 轨道与角重叠模型 / Angular overlap model](./docs/screenshots/angular-v22.png)
+
+**Study tools.** Use English, Chinese or dual mode. Search using a formula such as `Fe(CN)6`, a plain-keyboard term such as `beta-H`, or a Chinese topic. Save lessons, try a question before reading and revisit missed questions. Progress stays in the current browser. Once the service worker finishes installing, the web lab can reopen offline. External readings still need a connection.
+
+**学习工具。** 支持中文、英文和双语。输入普通键盘化学式、英文缩写或中文关键词即可跨专题检索。开启“先答题再看讲解”后可独立作答，错题答对后自动移出复习列表。进度和收藏保存在当前浏览器，清除网站数据会删除记录。首次联网加载并完成离线缓存后可断网学习，外部文献仍需联网。
 
 ---
 
 ## ⬇️ Download / 下载安装
 
-Orbital Lab runs **fully offline** on every platform — the whole lab is bundled into a tiny native shell ([Tauri 2](https://tauri.app/)).
-全平台**完全离线**运行——整个实验室打包进轻量级原生外壳（Tauri 2）。
+**v2.2 is the web curriculum update.** Native packages use a separate release process and can contain an earlier curriculum. Check the version on the download page. Native builds use [Tauri 2](https://tauri.app/).
+
+**v2.2 是网页版课程更新。** 桌面与安卓安装包单独发布，可能包含较早的课程，请以下载页版本为准。
 
 | Platform / 平台 | File / 安装包 | Notes / 说明 |
 | :--- | :--- | :--- |
-| 🌐 **Web / PWA** | [Open the live lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/) | Install from the browser (⊕ / “Add to Home Screen”) — works offline after the first visit. iPhone/iPad: Safari → Share → *Add to Home Screen*. |
+| 🌐 **Web / PWA** | [Open the live lab](https://felixjiashengfu.github.io/orbital-lab-organometallic/) | Offline access is available after the first successful cache installation. iPhone/iPad: Safari → Share → *Add to Home Screen*. |
 | 🪟 **Windows 10/11** | `Orbital.Lab_x.y.z_x64-setup.exe` / `.msi` | Unsigned: on SmartScreen click *More info → Run anyway*. |
 | 🍎 **macOS 11+** (Apple Silicon & Intel) | `Orbital.Lab_x.y.z_universal.dmg` | Unsigned: right-click the app → *Open* the first time (or `xattr -cr "/Applications/Orbital Lab.app"`). |
 | 🐧 **Linux** | `.AppImage` · `.deb` · `.rpm` | `chmod +x Orbital.Lab_*.AppImage && ./Orbital.Lab_*.AppImage` |
@@ -47,13 +65,13 @@ Orbital Lab runs **fully offline** on every platform — the whole lab is bundle
 
 ## 📸 Visual Tour / 界面预览
 
-### 01 · True 3D Molecular Atlas (`20 Landmark Complexes`)
+### 01 · 3D Molecular Atlas · 40 complexes / 40 个配合物
 Real pentagonal $\eta^5$-Cp rings, hexagonal $\eta^6$-arenes, perpendicular $\eta^2$-alkenes, linear $\text{M–C}\equiv\text{O}$ triple bonds, phosphine cones, carbenes, and true bimetallic metal–metal bonds—paired with point groups, IR/NMR fingerprints, and live d-orbital splitting diagrams.
 
 <img src="./docs/screenshots/3d-atlas-ferrocene.png" alt="Orbital Lab v2 — 3D Molecular Atlas showing Ferrocene with true Cp rings and d-orbital splitting" width="100%" />
 
-### 02 · Reaction & Catalysis Studio (`6 Mechanisms + 5 Catalytic Cycles`)
-Continuous animated molecular transformations synced to a live Gibbs free-energy profile ($\Delta G^\ddagger$) and dynamic oxidation-state / d-count / CN / VEC telemetry—plus an interactive circular **Catalytic Cycle Lab** (Wilkinson, Suzuki–Miyaura, Monsanto, Chauvin).
+### 02 · Reaction & Catalysis Studio · 9 mechanisms and 9 cycles / 9 种机理与 9 条循环
+Continuous animated molecular transformations synced to a live Gibbs free-energy profile ($\Delta G^\ddagger$) and dynamic oxidation-state / d-count / CN / VEC telemetry—plus an interactive circular **Catalytic Cycle Lab** with 38 intermediate snapshots across nine pathways.
 
 | Elementary Mechanism Animation + $\Delta G^\ddagger$ Profile | Interactive Catalytic Cycle Explorer |
 | :---: | :---: |
@@ -75,15 +93,22 @@ Pick any transition metal from the **d-block Periodic Table (Groups 3–12)**, s
 
 | # | Module / 模块 | Highlights / 核心功能 |
 | :-: | :--- | :--- |
-| **01** | **3D Molecular Atlas**<br/>3D 分子构型图谱 | • 20 classic complexes with category filter (live counts) (`Metallocenes`, `Carbonyls`, `Catalysts`, `π & Carbenes`) & live search<br/>• True chemical 3D rendering: $\eta^5$-Cp / $\eta^6$-benzene rings with $\pi$-torus, perpendicular $\eta^2$-$\text{C}_2\text{H}_4$, linear $\text{C}\equiv\text{O}$, bridging $\mu_2$-CO, $\text{PPh}_3$ / $\text{PCy}_3$ Tolman cones, NHC, Fischer/Schrock carbenes, and dimeric $\text{M–M}$ bonds<br/>• Special live physics: **Berry pseudorotation** in $\text{Fe(CO)}_5$, **Bridged $C_{2v}$ $\rightleftharpoons$ Unbridged $D_{3d}$** isomer toggle in $\text{Co}_2(\text{CO})_8$, **Staggered $D_{5d}$ $\rightleftharpoons$ Eclipsed $D_{5h}$** toggle in Ferrocene<br/>• Controls: Auto-rotate, Labels on/off, $\pi$-Cloud / Steric Cone overlay, Ball-and-Stick $\rightleftharpoons$ CPK Space-Filling, Zoom $+$/$-$, Reset view |
-| **02** | **Reaction & Catalysis Studio**<br/>反应机理与催化循环 | • **6 Elementary Steps**: Ligand substitution, Oxidative addition, Reductive elimination, Migratory insertion, $\beta$-Hydride elimination, and Hapticity ring slippage ($\eta^5 \rightleftharpoons \eta^3$)<br/>• Smooth `requestAnimationFrame` playback + manual coordinate scrubber ($0\% \to 100\%$) + live $\Delta G^\ddagger$ curve + real-time $\text{OS}$ / $d$-count / $\text{CN}$ / $\text{VEC}$ telemetry<br/>• **5 Catalytic Cycles**: Wilkinson Hydrogenation, Suzuki–Miyaura Cross-Coupling, Mizoroki–Heck, Monsanto Acetic Acid, and Chauvin Olefin Metathesis |
-| **03** | **Orbitals & IR Spectroscopy**<br/>轨道相互作用与光谱 | • Corrected donor $\to$ acceptor orbital cards ($\pi(\text{C=C}) \to \text{M}(d_\sigma)$, $\text{M}(d_\pi) \to \pi^*(\text{C=C})$, $\text{M}(d_\pi) \to 2\pi^*(\text{CO})$, $\text{PR}_3(\sigma) \to \text{M}$)<br/>• **Live Backbonding & FTIR Simulator**: scrub metal electron richness across $\text{Free CO} \to [\text{Mn(CO)}_6]^+ \to \text{Cr(CO)}_6 \to [\text{V(CO)}_6]^- \to [\text{Ti(CO)}_6]^{2-}$ and watch orbital overlap, $\text{C–O}$ bond order, bond length, and FTIR transmittance peak respond live<br/>• **Tolman Map**: interactive TEP ($\text{cm}^{-1}$) vs. steric cone angle ($\theta^\circ$) scatter plot for $\text{PF}_3$, $\text{P(OPh)}_3$, $\text{PMe}_3$, $\text{PPh}_3$, $\text{PCy}_3$, $\text{P}(t\text{-Bu})_3$, and $\text{IMes (NHC)}$ |
-| **04** | **18e⁻ Counting Lab & Quiz**<br/>18 电子计数沙盒与测验 | • Interactive 30-element **d-Block Periodic Table** (3d, 4d, 5d; Groups 3–12)<br/>• Live side-by-side **Ionic vs. Neutral** step-by-step arithmetic convergence proof<br/>• One-click **"Verify in 18e⁻ Electron Counter"** handoff directly from any complex in Section 01<br/>• Built-in **14-question Practice Challenge** (shuffle & restart) with scoring, hints, and dual-method explanations + CBC (`L`, `X`, `LX`, `L₂X`, `L₃`, `X₂`, `X₂L`) reference table |
-| **🌐** | **Full Bilingual Engine**<br/>全站无缝双语切换 | • Instant 3-way cycling (`EN / 中文` Dual Mode $\to$ `中文` $\to$ `EN`) across navigation, hero, 3D dossiers, mechanisms, catalytic cycles, simulators, sandbox, quiz, and footer |
+| 01 | [3D atlas / 三维图谱](https://felixjiashengfu.github.io/orbital-lab-organometallic/#explore) | 40 complexes, 20 guided pairs, custom comparison, searchable formulas, point groups, d occupations and counting presets. Switch Cp conformations or CO bridges. |
+| 02 | [Reaction studio / 反应机理与循环](https://felixjiashengfu.github.io/orbital-lab-organometallic/#reactions) | 9 transformations including σ-bond metathesis, transmetalation and 1,2-insertion. Follow 9 catalytic cycles with oxidation state, d count and local VEC for each intermediate. |
+| 03 | [Orbitals & IR / 轨道与光谱](https://felixjiashengfu.github.io/orbital-lab-organometallic/#orbitals) | Donor and acceptor orbitals, carbonyl frequency trends and a Tolman parameter map. Presets are representative values. Interpolations and geometry changes are illustrations. |
+| 04 | [Counting / 电子计数](https://felixjiashengfu.github.io/orbital-lab-organometallic/#counting) | 30 metals, 28 donor entries, charges −4 to +4, M–M bonds, two counting methods and 30 hint-based problems. |
+| 05 | [Experiments / 模型实验](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiments) | Real d harmonics, angular overlap, field splitting and spin, CO mode symmetry, isotope shifts, β-H geometry and Eyring competition in six experiments. |
+| 06 | [Study guide / 专题课程](https://felixjiashengfu.github.io/orbital-lab-organometallic/#learn) | 54 worked lessons in nine topics, source links, 54 concept checks, bookmarks, retry and review. |
+
+![对照顺式和反式羰基配合物 / cis and trans comparisons](./docs/screenshots/compare-co-v22.png)
+
+![钴催化氢甲酰化的六个中间体 / Cobalt hydroformylation](./docs/screenshots/hydroformylation-v22.png)
 
 ---
 
-## 📚 20 Landmark Complexes / 20 个里程碑配合物图谱
+## 📚 3D atlas / 40 个配合物图谱
+
+### 01–20 · Core structures / 基础结构
 
 | # | Complex / 配合物 | Formula | Point Group | Geometry | OS & $d^n$ | VEC | Special Interactive Feature |
 | :-: | :--- | :--- | :---: | :--- | :---: | :---: | :--- |
@@ -109,6 +134,19 @@ Pick any transition metal from the **d-block Periodic Table (Groups 3–12)**, s
 | 20 | **Monsanto catalyst** · 孟山都催化剂 | $\textit{cis}\text{-}[\text{Rh(CO)}_2\text{I}_2]^-$ | $C_{2v}$ | Square planar | $\text{Rh(+I)}\ d^8$ | **16e⁻** | Links to the Monsanto cycle 🆕 |
 
 ---
+
+### 21–40 · Comparison structures / 对照结构
+
+| # | Selection / 选择 | What to compare / 对照问题 |
+| --- | --- | --- |
+| 21–25 | [Mn(CO)₆]⁺, V(CO)₆, [V(CO)₆]⁻, [Ti(CO)₆]²⁻, [Fe(CO)₆]²⁺ | [What changes at fixed d⁶? / 等电子不等于同峰位](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/nonclassical) |
+| 26–28 | [FeCp₂]⁺, CoCp₂, NiCp₂ | [17e, 19e and 20e / 茂金属氧化与磁性](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/redox-pairs) |
+| 29–30 | HCo(CO)₄, CH₃Mn(CO)₅ | [Hydride vs methyl migration / 从氢迁移到甲基迁移](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/migration) |
+| 31–34 | cis/trans-Mo(CO)₄(PMe₃)₂, fac/mer-Mo(CO)₃(PMe₃)₃ | [Symmetry, IR and NMR / 位点等价与振动简并](https://felixjiashengfu.github.io/orbital-lab-organometallic/#experiment/symmetry) |
+| 35–37 | [Fe(H₂O)₆]²⁺, [Fe(CN)₆]⁴⁻, [Fe(CN)₆]³⁻ | [Field strength and redox / 场强和氧化态](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/spin) |
+| 38–40 | [NiCl₄]²⁻, [Ni(CN)₄]²⁻, [Cu(H₂O)₆]²⁺ | [d⁸ geometries and d⁹ distortion / 构型与畸变](https://felixjiashengfu.github.io/orbital-lab-organometallic/#lesson/jt) |
+
+See [web v2.2 notes](./docs/release-notes/v2.2.0.md) for model assumptions, offline behaviour and the source index.
 
 ## 🆕 What's New in v2.1 / v2.1 更新
 
@@ -167,30 +205,41 @@ orbital-lab-organometallic/
 ├── app/
 │   ├── layout.tsx                      # BasePath-safe favicon, OpenGraph/Twitter metadata, Geist fonts
 │   ├── globals.css                     # Editorial-scientific design system & responsive layouts
-│   ├── page.tsx                        # Main bilingual Orbital Lab experience & 16-complex Atlas
+│   ├── page.tsx                        # Bilingual navigation and 40-complex atlas
 │   ├── lib/
 │   │   ├── i18n.ts                     # EN / 中文 / Dual-language localization helpers
 │   │   └── chemistry.ts                # Ionic & Neutral electron-counting engine + d-block table + CBC ligands
 │   ├── data/
-│   │   ├── complexes.ts                # 20 landmark complexes (3D specs, IR/NMR data, d-orbital splitting)
-│   │   ├── reactions.ts                # 6 elementary organometallic reactions + ΔG‡ energy profiles
-│   │   ├── cycles.ts                   # 5 Nobel/industrial catalytic cycles
+│   │   ├── complexes.ts                # Core atlas and typed molecular structures
+│   │   ├── comparisonComplexes.ts      # 20 additional reference structures
+│   │   ├── lessons.ts                  # 54 bilingual lessons and concept checks
+│   │   ├── sources.ts                  # Linked course references
+│   │   ├── experiments.ts              # Symmetry and geometry examples
+│   │   ├── pairs.ts                    # 20 guided comparisons
+│   │   ├── countingQuiz.ts             # 30 electron-counting questions
+│   │   ├── reactions.ts                # 9 mechanisms and illustrative free-energy profiles
+│   │   ├── cycles.ts                   # 9 catalytic cycles including additionalCycles.ts
 │   │   └── orbitals.ts                 # Isoelectronic d⁶ carbonyl IR series + Tolman TEP/θ dataset
 │   └── components/
 │       ├── MoleculeViewer3D.tsx        # Three.js / R3F true organometallic 3D engine (zero external CDN deps)
 │       ├── ReactionStudio.tsx          # Continuous animated mechanism SVGs + Catalytic Cycle Explorer
 │       ├── OrbitalLabSection.tsx       # Synergic bonding cards + Live FTIR simulator + Tolman Map
+│       ├── StudyGuide.tsx             # Course index, practice and local storage
+│       ├── ExperimentBench.tsx        # Six interactive models
 │       └── ElectronCountingLab.tsx     # Interactive d-block 18e⁻ sandbox + Practice Challenge quiz
-├── docs/screenshots/                   # Verified v2.0 screenshots used in documentation
+├── docs/screenshots/                   # Screenshots of the interactive modules
 ├── public/
 │   ├── favicon.svg                     # Bespoke Orbital Lab atomic mark
-│   ├── og-v2.png                       # Social preview card (1200×630)
+│   ├── og-v22.png                      # Web preview (1440×746)
 │   └── .nojekyll                       # Clean GitHub Pages static asset serving
 ├── src-tauri/                          # Tauri 2 native shell (Windows / macOS / Linux / Android)
 ├── scripts/build-static.mjs            # Cross-platform static export for the native shells
 ├── tests/
 │   ├── chemistry.test.mjs              # Organometallic electron-counting & geometry invariant tests
-│   ├── data-integrity.test.mjs         # Runs the real TS dataset through the counting engine (66 checks)
+│   ├── data-integrity.test.mjs         # Atlas and counting invariants
+│   ├── curriculum.test.mjs             # Workbook links, counting answers and cycles
+│   ├── models.test.mjs                 # Field, angular overlap, spectra and rate models
+│   ├── conformations.test.mjs          # Ring alignment, Berry exchange and Co₂(CO)₈
 │   └── rendered-html.test.mjs          # Regression guards for metadata, 3D offline safety, and UI contrast
 ├── .github/workflows/pages.yml         # Checks + GitHub Pages deploy
 ├── .github/workflows/release.yml       # Multi-platform app builds → GitHub Releases
@@ -237,7 +286,10 @@ npm run pages:build
 # Full vinext build + chemistry & regression test suite
 npm test
 
-# Run chemistry & regression unit tests only
+# Rebuild the two workbooks after changing course data
+npm run docs:study
+
+# Run chemistry, model and regression tests and check workbook freshness
 npm run test:unit
 ```
 

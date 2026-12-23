@@ -1,5 +1,7 @@
 "use client";
 
+import { Duo } from "./StudyLinks";
+import { LabLink } from "./LabLink";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { CARBONYL_SERIES, TOLMAN_LIGANDS } from "../data/orbitals";
@@ -11,7 +13,7 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
   const [backbonding, setBackbonding] = useState(48);
   const [selectedTolmanId, setSelectedTolmanId] = useState("pph3");
 
-  // Piecewise interpolate exact experimental metrics through CARBONYL_SERIES
+  // Interpolate illustrative values between representative CO stretches.
   const t = backbonding / 100;
   let lo = CARBONYL_SERIES[0];
   let hi = CARBONYL_SERIES[CARBONYL_SERIES.length - 1];
@@ -29,7 +31,7 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
   const nuCO = Math.round(lo.nuCO + (hi.nuCO - lo.nuCO) * f);
   const bondOrder = (lo.bondOrderCO + (hi.bondOrderCO - lo.bondOrderCO) * f).toFixed(2);
   const coLength = (lo.coLengthAngstrom + (hi.coLengthAngstrom - lo.coLengthAngstrom) * f).toFixed(3);
-  const mcLength = backbonding < 4 ? "—" : `${(2.05 - t * 0.17).toFixed(2)} Å`;
+  const mcLength = backbonding < CARBONYL_SERIES[1].backbondingLevel ? "—" : `${(lo.mcLengthAngstrom + (hi.mcLengthAngstrom - lo.mcLengthAngstrom) * f).toFixed(2)} Å`;
 
   // Nearest textbook complex match
   const nearestPreset = CARBONYL_SERIES.reduce((best, cur) =>
@@ -74,8 +76,8 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
       accent: "sigma",
       title: { en: "Alkene σ-donation", zh: "烯烃 π→σ 给电子" },
       body: {
-        en: "The filled ligand π(C=C) orbital donates electron density head-on into an empty metal dσ acceptor orbital.",
-        zh: "充满电子的烯烃 π(C=C) 轨道向金属空的 dσ 轨道提供电子密度。",
+        en: "The filled ligand π(C=C) orbital donates electron density head-on into an empty metal orbital with matching σ symmetry.",
+        zh: "充满电子的烯烃 π(C=C) 轨道向金属对称性匹配的 σ 型空轨道提供电子密度。",
       },
     },
     {
@@ -94,8 +96,8 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
       accent: "pi",
       title: { en: "Carbonyl backbonding", zh: "羰基 π 返馈成键" },
       body: {
-        en: "Metal dπ → CO 2π* backbonding strengthens M–C, weakens C≡O, and produces an unmistakable IR red-shift in ν(CO).",
-        zh: "金属 dπ → CO 2π* 返馈增强 M–C 键、削弱 C≡O 三键，并在红外光谱中引发标志性的 ν(CO) 红移。",
+        en: "More M → CO π backbonding tends to strengthen M–C and lower ν(CO) in a matched series. Electron-poor carbonyls can lie above free CO.",
+        zh: "同类体系中，金属向 CO 的 π 返馈增强通常使 M–C 键增强、ν(CO) 降低。缺电子金属羰基的波数也可能高于游离 CO。",
       },
     },
     {
@@ -104,8 +106,8 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
       accent: "sigma",
       title: { en: "Steric & electronic tuning", zh: "膦/NHC 位阻与电子调控" },
       body: {
-        en: "Phosphines and NHCs independently tune metal electron density (TEP) and steric crowding (Tolman cone angle θ).",
-        zh: "膦与氮杂环卡宾配体可独立调控金属电子密度（TEP 参数）与空间位阻（Tolman 锥角 θ）。",
+        en: "Compare net donation using the TEP and steric demand using cone angles. Both can change when you replace a ligand.",
+        zh: "用 TEP 比较净给电子性，用锥角描述位阻。更换配体时，这两种性质都可能改变。",
       },
     },
   ];
@@ -149,7 +151,7 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
               {primaryText(lang, card.title)}
               {secondaryText(lang, card.title) && <small>{card.title.zh}</small>}
             </h3>
-            <p>{primaryText(lang, card.body)}</p>
+            <p><Duo lang={lang} text={card.body} /></p>
           </article>
         ))}
       </div>
@@ -540,6 +542,11 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
             </div>
           </div>
           <p className="sim-note">{primaryText(lang, nearestPreset.note)}</p>
+          <p className="sim-note">{primaryText(lang, {
+            en: "Teaching model. Presets use representative CO bands. The slider, line shape, bond orders and distances are schematic. Compare the C–O trend, not absolute M–C distances across elements.",
+            zh: "教学模型。预设峰位取代表值，滑块刻度、谱线形状、键级与键长均为示意。请比较 C–O 的趋势，避免从不同金属的 M–C 绝对距离推断键强。"
+          })}</p>
+          <LabLink className="related-lesson" to="experiment/isotope">{lang==="zh"?"只改变同位素质量再看峰位":"Test a mass change at fixed bond strength"} <ArrowRight size={14} /></LabLink>
         </div>
 
         {/* Tolman Electronic Parameter vs Cone Angle Interactive Scatter Map */}
@@ -564,7 +571,7 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
           <svg
             viewBox="0 0 340 245"
             className="tolman-svg"
-            role="img"
+            role="group"
             aria-label="Tolman Electronic Parameter vs Cone Angle chart"
           >
             <rect width="340" height="245" rx="8" fill="#0d1e19" />
@@ -598,7 +605,7 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
               );
             })}
             {[100, 125, 150, 175, 195].map((deg) => {
-              const x = 48 + ((deg - 96) / 100) * 265;
+              const x = 48 + ((deg - 96) / 104) * 262;
               return (
                 <text
                   key={deg}
@@ -626,7 +633,7 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
               fontSize="9.5"
               fontFamily="var(--mono)"
             >
-              TEP cm⁻¹ (↑ π-acc / ↓ σ-donor)
+              TEP cm⁻¹ (↓ stronger net donor)
             </text>
 
             {/* Interactive Ligand Points */}
@@ -657,6 +664,16 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
                 <g
                   key={lig.id}
                   transform={`translate(${x}, ${y})`}
+                  role="button"
+                  aria-pressed={isSelected}
+                  aria-label={lig.formula}
+                  tabIndex={0}
+                  onKeyDown={e => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedTolmanId(lig.id);
+                    }
+                  }}
                   onClick={() => setSelectedTolmanId(lig.id)}
                   style={{ cursor: "pointer" }}
                 >
@@ -696,6 +713,9 @@ export function OrbitalLabSection({ lang }: { lang: Lang }) {
               </div>
             </div>
             <p>{primaryText(lang, selectedTolman.note)}</p>
+            <p>{lang==="zh"?"膦配体按 Ni(CO)₃L 探针比较净给电子性。NHC 的等效角和电子参数仅作近似比较。" :
+              "Phosphines use the Ni(CO)₃L probe for net donation. NHC equivalent angles and electronic parameters are approximate comparisons."}</p>
+            <LabLink className="related-lesson" to="lesson/phosphine">{lang==="zh"?"区分电子与空间效应":"Separate steric and electronic effects"} <ArrowRight size={14} /></LabLink>
           </div>
         </div>
       </div>

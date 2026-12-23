@@ -6,7 +6,7 @@ export type ReactionId =
   | "reductive-elimination"
   | "migratory-insertion"
   | "beta-hydride"
-  | "hapticity";
+  | "hapticity" | "sigma-metathesis" | "transmetalation" | "alkene-insertion";
 
 export type ReactionStageMetrics = {
   label: BiText;
@@ -29,6 +29,8 @@ export type ReactionDef = {
   stereoelectronicRule: BiText;
   /** Energy levels (normalized 0..100, higher = higher free energy) for [reactant, ts, product] */
   energyProfile: [number, number, number];
+  /** If present, the central snapshot is an intermediate between two barriers. */
+  well?: [number, number]; // intermediate and second TS in schematic units
   barrierLabel: string;
   stages: [ReactionStageMetrics, ReactionStageMetrics, ReactionStageMetrics];
 };
@@ -42,15 +44,16 @@ export const REACTIONS: ReactionDef[] = [
     deltaBadge: "ΔOS 0 · ΔCN 0 · Δe 0",
     exampleEquation: "Cr(CO)₆ + PPh₃ ⇄ Cr(CO)₅(PPh₃) + CO",
     desc: {
-      en: "An entering ligand replaces a departing one. Saturated 18e complexes proceed dissociatively (18e → 16e intermediate → 18e); unsaturated 16e square-planar complexes react associatively (16e → 18e → 16e).",
-      zh: "新配体取代原配位球中的配体。饱和 18e 配合物走解离机理（18e → 16e 中间体 → 18e）；不饱和 16e 平面四方配合物则走缔合机理（16e → 18e → 16e）。",
+      en: "An entering ligand replaces a departing one. Saturated 18e complexes often react dissociatively (18e → 16e intermediate → 18e); unsaturated 16e square-planar complexes often react associatively (16e → 18e → 16e).",
+      zh: "新配体取代原配位球中的配体。饱和 18e 配合物常走解离机理（18e → 16e 中间体 → 18e）；不饱和 16e 平面四方配合物常走缔合机理（16e → 18e → 16e）。",
     },
     stereoelectronicRule: {
       en: "18e prefers D (dissociative, rate = k[MLₙ]); 16e prefers A (associative, rate = k[MLₙ][L′]).",
       zh: "18e 偏好解离机理 D（一级动力学）；16e 偏好缔合机理 A（二级动力学）。",
     },
     energyProfile: [32, 74, 24],
-    barrierLabel: "ΔG‡ (D-pathway)",
+    well: [48, 60],
+    barrierLabel: "D pathway",
     stages: [
       {
         label: { en: "Reactants", zh: "反应物" },
@@ -65,7 +68,7 @@ export const REACTIONS: ReactionDef[] = [
         },
       },
       {
-        label: { en: "16e Intermediate ‡", zh: "16e 活性中间体 ‡" },
+        label: { en: "16e intermediate", zh: "16e 中间体" },
         species: "[Cr(CO)₅] + CO + PPh₃",
         os: "Cr(0)",
         dCount: "d⁶",
@@ -102,8 +105,8 @@ export const REACTIONS: ReactionDef[] = [
       zh: "富电子且配位不饱和的金属中心切断 A–B σ 键，生成两条新的 M–A 与 M–B σ 键。金属氧化态、配位数与总电子数同时增加 +2。",
     },
     stereoelectronicRule: {
-      en: "Requires ≤16e metal with accessible M⁺² state; nonpolar H₂ / C–H adds concertedly (cis).",
-      zh: "要求金属 ≤16e 且具备稳定高两价态；非极性 H₂ / C–H 走协同三中心顺式加成。",
+      en: "This mononuclear two-electron path requires access to a higher oxidation state. Concerted H₂ activation can give cis hydrides.",
+      zh: "这条单核双电子路径要求金属能升高两个氧化态单位。协同活化 H₂ 可得到顺位氢负配体。",
     },
     energyProfile: [42, 76, 18],
     barrierLabel: "3-center cis TS ‡",
@@ -121,12 +124,12 @@ export const REACTIONS: ReactionDef[] = [
         },
       },
       {
-        label: { en: "3-Center σ-Complex ‡", zh: "三中心 σ 配合物 ‡" },
+        label: { en: "Three-centre TS ‡", zh: "三中心过渡态 ‡" },
         species: "[LₙIr···(η²-H₂)]‡",
         os: "Ir(+I→III)",
         dCount: "d⁸→d⁶",
-        cn: "CN 5‡",
-        vec: "18e‡",
+        cn: "CN 4→6",
+        vec: "16→18e",
         caption: {
           en: "Synergic H₂(σ) → Ir donation and Ir(dπ) → σ*(H–H) backbonding stretches and cleaves H–H while folding ligands back.",
           zh: "H₂(σ) → Ir 给电子与 Ir(dπ) → σ*(H–H) 返馈协同拉长并切断 H–H 键，同时原配体向后折叠。",
@@ -158,8 +161,8 @@ export const REACTIONS: ReactionDef[] = [
       zh: "氧化加成的微观逆过程，也是交叉偶联催化中释放产物的关键终步！两个顺位配体偶联成 A–B 键，同时金属氧化态、配位数与电子数均减少 2。",
     },
     stereoelectronicRule: {
-      en: "Strictly requires cis geometry! Accelerated by electron-poor metals and bulky wide-bite-angle phosphines.",
-      zh: "严格要求顺式构型！缺电子金属中心与大位阻/宽咬合角膦配体可显著加速消除。",
+      en: "The two coupling partners are cis in this concerted square-planar example. Ligand bulk and bite angle can affect the barrier.",
+      zh: "在这个平面四方协同偶联实例中，两个待偶联基团互为顺位。配体位阻与咬合角可改变能垒。",
     },
     energyProfile: [50, 78, 16],
     barrierLabel: "C–C coupling TS ‡",
@@ -181,8 +184,8 @@ export const REACTIONS: ReactionDef[] = [
         species: "[L₂Pd···(Me—Ar)]‡",
         os: "Pd(+II→0)",
         dCount: "d⁸→d¹⁰",
-        cn: "CN 3‡",
-        vec: "16e‡",
+        cn: "CN 4→2",
+        vec: "16→14e",
         caption: {
           en: "C–C σ bond builds smoothly as both Pd–C bonds cleave simultaneously, returning two electrons to Pd.",
           zh: "C–C σ 键逐步建立，两条 Pd–C 键同步断裂并将一对电子归还给钯中心。",
@@ -237,8 +240,8 @@ export const REACTIONS: ReactionDef[] = [
         species: "[(CO)₄Mn(η²-C(O)···CH₃)]‡",
         os: "Mn(+I)",
         dCount: "d⁶",
-        cn: "CN 5‡",
-        vec: "16e‡",
+        cn: "CN 6→5",
+        vec: "18→16e",
         caption: {
           en: "CH₃ swings smoothly across onto the adjacent carbonyl carbon, forming the new C–C acyl bond.",
           zh: "甲基顺畅摆移至邻位羰基碳上，构建新的酰基 C–C 键并在原位腾出空位。",
@@ -293,8 +296,8 @@ export const REACTIONS: ReactionDef[] = [
         species: "[LₙM···H···CH₂=CH₂]‡",
         os: "M(+II)",
         dCount: "d⁸",
-        cn: "CN 5‡",
-        vec: "18e‡",
+        cn: "CN 4→5",
+        vec: "16→18e",
         caption: {
           en: "M–Cα–Cβ–H locks into a 0° syn-coplanar ring as Cβ–H breaks and M–H + C=C π bond build in concert.",
           zh: "M–Cα–Cβ–H 锁定为 0° 顺式共平面四元环，Cβ–H 断裂与 M–H、C=C π 键形成同步发生。",
@@ -317,20 +320,21 @@ export const REACTIONS: ReactionDef[] = [
   {
     id: "hapticity",
     code: "06",
-    name: { en: "Hapticity change", zh: "多齿度变化（环滑移）" },
+    name: { en: "Hapticity change", zh: "哈普托数变化（环滑移）" },
     short: "η⁵-Cp ⇄ η³-Cp (+2e buffer)",
     deltaBadge: "ΔOS 0 · Electron Buffer",
     exampleEquation: "(η⁵-Cp)Rh(CO)₂ + PR₃ → (η³-Cp)Rh(CO)₂(PR₃) → (η⁵-Cp)Rh(CO)(PR₃) + CO",
     desc: {
       en: "Polyhapto π-ligands like Cp (or indenyl!) can slip laterally from η⁵ (6e) to η³ (4e), temporarily freeing 2 electrons of valence capacity so an 18e complex can undergo associative substitution without breaking the 18e rule!",
-      zh: "Cp（尤其是茚基！）等多齿 π 配体可由 η⁵ (6e) 侧滑为 η³ (4e)，临时腾出 2 电子价层容量，使 18e 配合物在不违反 18 电子规则的前提下走缔合取代路径！",
+      zh: "Cp（尤其是茚基！）等多中心 π 配体可由 η⁵ (6e) 侧滑为 η³ (4e)，临时腾出 2 电子价层容量，使 18e 配合物在不违反 18 电子规则的前提下走缔合取代路径！",
     },
     stereoelectronicRule: {
-      en: "Indenyl effect: fusing a benzene ring to Cp speeds ring slippage by ~10⁸× via restored aromaticity!",
-      zh: "茚基效应：Cp 稠合苯环后，η³ 滑移恢复苯环芳香性，使取代速率暴增约 10⁸ 倍！",
+      en: "In an indenyl ligand, the fused six-membered ring gains aromatic stabilisation upon slipping. The rate enhancement depends on the complex and pathway.",
+      zh: "茚基效应与滑移时稠合六元环获得芳香稳定化有关。具体加速幅度取决于配合物和反应路径。",
     },
     energyProfile: [30, 68, 22],
-    barrierLabel: "η⁵ → η³ Ring-Slip ‡",
+    well: [41, 56],
+    barrierLabel: "η⁵ ⇄ η³",
     stages: [
       {
         label: { en: "η⁵-Cp Complex", zh: "η⁵-Cp 配合物" },
@@ -345,7 +349,7 @@ export const REACTIONS: ReactionDef[] = [
         },
       },
       {
-        label: { en: "η³-Slipped Adduct ‡", zh: "η³ 环滑移加合物 ‡" },
+        label: { en: "η³ adduct", zh: "η³ 环滑移加合物" },
         species: "(η³-Cp)Rh(CO)₂(L)",
         os: "Rh(+I)",
         dCount: "d⁸",
@@ -368,6 +372,72 @@ export const REACTIONS: ReactionDef[] = [
           zh: "一分子 CO 离去，Cp 环回弹恢复芳香性 η⁵ 配位，高效完成配体取代。",
         },
       },
+    ],
+  },
+  {
+    id: "sigma-metathesis", code: "07",
+    name: { en: "σ-Bond metathesis", zh: "σ 键复分解" },
+    short: "Zr–R + H–H → Zr–H + R–H", deltaBadge: "ΔOS 0 · Δe 0",
+    exampleEquation: "[Cp₂Zr–R]⁺ + H₂ → [Cp₂Zr–H]⁺ + R–H",
+    desc: { en: "An early d⁰ metal can exchange partners through a four-centre arrangement without a formal Zr(VI) dihydride. Counterion and agostic contacts are omitted.",
+      zh: "早过渡 d⁰ 金属能通过四中心排列交换成键伙伴，无需经过形式 Zr(VI) 二氢化物。模型省略反离子与抓氢接触。" },
+    stereoelectronicRule: { en: "Follow both H atoms. One joins R and the other replaces the X-type alkyl on Zr. Each Cp cap counts as one site in this sketch.",
+      zh: "跟踪两个氢原子。一个与 R 成键，另一个替代锆上的 X 型烷基。此图把每个 Cp 环视为一个配位面。" },
+    energyProfile: [29, 81, 18], barrierLabel: "Zr·R·H·H",
+    stages: [
+      { label: { en: "Zr alkyl", zh: "烷基锆" }, species: "[Cp₂ZrR]⁺ + H₂", os: "Zr(+IV)", dCount: "d⁰", cn: "2 Cp + 1", vec: "14e⁻",
+        caption: { en: "Two Cp⁻ and one R⁻ balance Zr(IV) to give a cation. H₂ approaches the Zr–C bond.",
+          zh: "两个 Cp⁻ 和一个 R⁻ 与 Zr(IV) 构成阳离子。H₂ 靠近 Zr–C 键。" } },
+      { label: { en: "Four centres ‡", zh: "四中心过渡态 ‡" }, species: "[Zr···R···H···H]‡", os: "Zr(+IV)", dCount: "d⁰", cn: "4-centre", vec: "—",
+        caption: { en: "The Zr–R and H–H contacts lengthen as R–H and Zr–H form. Dashed bonds have no unique integer electron count.",
+          zh: "Zr–R 与 H–H 拉长，同时形成 R–H 与 Zr–H。虚线代表部分成键，此时不指定整数电子总数。" } },
+      { label: { en: "Zr hydride", zh: "氢化锆" }, species: "[Cp₂ZrH]⁺ + RH", os: "Zr(+IV)", dCount: "d⁰", cn: "2 Cp + 1", vec: "14e⁻",
+        caption: { en: "For a growing polymer chain, RH is the terminated chain. The hydride can initiate a new insertion sequence.",
+          zh: "若 R 为增长中的聚合物链，RH 就是终止增长的链。金属氢化物可开始新一轮插入。" } },
+    ],
+  },
+  {
+    id: "transmetalation", code: "08",
+    name: { en: "Transmetalation", zh: "转金属化" },
+    short: "Pd–OH + B–Ar′ → Pd–Ar′ + B–OH", deltaBadge: "ΔOS 0 · Δe 0",
+    exampleEquation: "L₂Pd(Ar)OH + Ar′B(OH)₂ → L₂Pd(Ar)Ar′ + B(OH)₃",
+    desc: { en: "One Suzuki–Miyaura pathway transfers Ar′ from boron via a Pd–O–B linkage. Boronate speciation and base can change the path.",
+      zh: "铃木–宫浦偶联的一条路径通过 Pd–O–B 连接将 Ar′ 从硼转给钯。硼酸盐的形态与碱会影响具体路径。" },
+    stereoelectronicRule: { en: "Track the C–B and Pd–O bonds together. The product shown has cis aryl groups positioned for C–C coupling.",
+      zh: "同时跟踪 C–B 与 Pd–O 键。图示产物的两个芳基互为顺位，适合下一步 C–C 偶联。" },
+    energyProfile: [34, 75, 21], barrierLabel: "Pd·O·B·C",
+    stages: [
+      { label: { en: "Hydroxo Pd", zh: "羟基钯" }, species: "L₂Pd(Ar)OH + Ar′B(OH)₂", os: "Pd(+II)", dCount: "d⁸", cn: "CN 4", vec: "16e⁻",
+        caption: { en: "The first aryl is already on Pd. The oxygen on Pd–OH can engage the Lewis-acidic boron of the second partner.",
+          zh: "第一个芳基已经在钯上。Pd–OH 的氧可与另一组分中作为路易斯酸的硼结合。" } },
+      { label: { en: "Aryl transfer ‡", zh: "芳基转移 ‡" }, species: "[Pd···OH···B···Ar′]‡", os: "Pd(+II)", dCount: "d⁸", cn: "—", vec: "—",
+        caption: { en: "A schematic transfer through a connected Pd–O–B unit trades a B–C bond for a Pd–C bond. L₂ and the first aryl are spectators.",
+          zh: "图示通过 Pd–O–B 相连的片段进行转移，以 Pd–C 键替换 B–C 键。L₂ 和第一个芳基保持配位。" } },
+      { label: { en: "Diaryl Pd", zh: "二芳基钯" }, species: "cis-L₂Pd(Ar)Ar′ + B(OH)₃", os: "Pd(+II)", dCount: "d⁸", cn: "CN 4", vec: "16e⁻",
+        caption: { en: "An X-type aryl has replaced X-type OH. The two aryl groups still have no direct C–C bond until reductive elimination.",
+          zh: "X 型芳基替换了 X 型羟基。两个芳基尚未彼此成键，联芳键要到还原消除时才形成。" } },
+    ],
+  },
+  {
+    id: "alkene-insertion", code: "09",
+    name: { en: "1,2-Alkene insertion", zh: "烯烃 1,2-插入" },
+    short: "M–H + η²-C₂H₄ → M–CH₂CH₃", deltaBadge: "ΔOS 0 · Δe −2",
+    exampleEquation: "HCo(CO)₃(η²-C₂H₄) → (CO)₃Co–CH₂CH₃",
+    desc: { en: "The metal and hydrogen add to adjacent alkene carbons. Compare the acyl-forming CO insertion, where both new contacts involve the same carbon.",
+      zh: "金属与氢分别加到烯烃相邻的两个碳上。对照生成酰基的 CO 插入，后者的两个连接落在同一个碳上。" },
+    stereoelectronicRule: { en: "A cis hydride and coordinated alkene can align for syn addition. A substituted alkene offers two orientations, so the alkyl need not be linear.",
+      zh: "顺位氢负配体与配位烯烃可排列成同面加成的几何构型。取代烯烃存在两种取向，所得烷基也可能带支链。" },
+    energyProfile: [30, 66, 36], barrierLabel: "syn",
+    stages: [
+      { label: { en: "π adduct", zh: "π 加合物" }, species: "HCo(CO)₃(η²-C₂H₄)", os: "Co(+I)", dCount: "d⁸", cn: "5 sites", vec: "18e⁻",
+        caption: { en: "The η²-alkene is a single L donor next to the hydride. Three spectator CO ligands remain attached.",
+          zh: "η²-烯烃在氢负配体旁占一个 L 型配位点。另三个 CO 始终保持配位。" } },
+      { label: { en: "Syn transfer ‡", zh: "同面迁移 ‡" }, species: "[Co···H···C···C]‡", os: "Co(+I)", dCount: "d⁸", cn: "5→4", vec: "18→16e",
+        caption: { en: "As the π bond is consumed, Co–H weakens, one C–H bond forms, and the other carbon acquires a Co–C σ bond.",
+          zh: "π 键消耗时，Co–H 逐渐断裂。一个碳形成 C–H 键，另一个碳与钴形成 Co–C σ 键。" } },
+      { label: { en: "Ethyl", zh: "乙基" }, species: "EtCo(CO)₃", os: "Co(+I)", dCount: "d⁸", cn: "4 sites", vec: "16e⁻",
+        caption: { en: "One alkyl X donor replaces L + X. A new CO can bind or a suitably oriented β-H can reverse the step.",
+          zh: "一个烷基 X 给体取代原本的 L + X。随后可配位新的 CO，也可以通过合适取向的 β-H 逆转这一步。" } },
     ],
   },
 ];

@@ -1,53 +1,34 @@
-/* Orbital Lab service worker — makes the GitHub Pages build work offline once visited.
- * Navigations: network-first (fresh deploys win), falling back to the cached shell.
- * Static assets (hashed /_next/ files, fonts, icons): cache-first, filled on demand. */
-const CACHE = "orbital-lab-v2.1.0";
-const SCOPE = self.registration.scope; // e.g. https://host/orbital-lab-organometallic/
-const SHELL = [SCOPE, `${SCOPE}manifest.webmanifest`, `${SCOPE}favicon.svg`, `${SCOPE}icon-192.png`];
+/* A versioned, project-scoped shell for the static Pages export. */
+const CACHE = "orbital-lab-v2.2.0-local-build";
+const ASSETS = [];
+const SCOPE = self.registration.scope;
+const SHELL = ["", "manifest.webmanifest", "favicon.svg", "icon-192.png", "icon-512.png",
+  "icon-maskable-512.png", "apple-touch-icon.png", ...ASSETS].map(path => new URL(path, SCOPE).href);
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE)
+    .then(cache => cache.addAll(SHELL.map(url => new Request(url, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("orbital-lab-") && k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim()),
-  );
+  event.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k.startsWith("orbital-lab-v") && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin || !req.url.startsWith(SCOPE)) return;
+  if (req.method !== "GET" || !req.url.startsWith(SCOPE)) return;
 
   if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(SCOPE, copy));
-          return res;
-        })
-        .catch(() => caches.match(SCOPE).then((r) => r || caches.match(req))),
-    );
+    const path = new URL(req.url).pathname;
+    if (path !== new URL(SCOPE).pathname && path !== new URL("index.html",SCOPE).pathname) return;
+    // Keep the installed shell paired with its own chunks. A successful
+    // deployment installs a new, complete cache before dropping the old one.
+    event.respondWith(fetch(req).catch(async () => (await caches.open(CACHE)).match(SCOPE)));
     return;
   }
-
-  event.respondWith(
-    caches.match(req).then(
-      (hit) =>
-        hit ||
-        fetch(req).then((res) => {
-          if (res.ok && res.type === "basic") {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        }),
-    ),
-  );
+  if (!SHELL.includes(req.url)) return;
+  event.respondWith(caches.open(CACHE).then(async cache => (await cache.match(req)) || fetch(req)));
 });

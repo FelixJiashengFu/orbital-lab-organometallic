@@ -4,7 +4,7 @@ export type CarbonylSeriesPoint = {
   id: string;
   formula: string;
   chargeLabel: string;
-  nuCO: number; // cm^-1 (experimental IR stretching frequency)
+  nuCO: number; // cm^-1 (representative IR value, media-dependent)
   backbondingLevel: number; // 0..100 normalized strength
   bondOrderCO: number; // 3.0 down to ~2.1
   coLengthAngstrom: number;
@@ -78,7 +78,7 @@ export const CARBONYL_SERIES: CarbonylSeriesPoint[] = [
     formula: "[Ti(CO)₆]²⁻",
     chargeLabel: "−2 (d⁶)",
     nuCO: 1748,
-    backbondingLevel: 96,
+    backbondingLevel: 100,
     bondOrderCO: 2.15,
     coLengthAngstrom: 1.17,
     mcLengthAngstrom: 2.04,

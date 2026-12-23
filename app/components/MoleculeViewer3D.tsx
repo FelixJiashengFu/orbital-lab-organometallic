@@ -19,8 +19,10 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import { ringBasisNormal, berryPositions } from "../lib/conformations";
 import { PointGroup } from "../lib/pointGroup";
-import React, { Component, useEffect, useMemo, useRef, useState } from "react";
+import { CanvasErrorBoundary, CoordinationSketch } from "./CanvasSupport";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import type { ComplexDef, LigandSpec3D } from "../data/complexes";
@@ -28,19 +30,6 @@ import type { Lang } from "../lib/i18n";
 import { primaryText } from "../lib/i18n";
 
 type Vec3 = [number, number, number];
-
-const CO2_UNBRIDGED_LIGANDS: LigandSpec3D[] = [
-  // Left Co (pos [-1.18, 0, 0]): 1 axial + 3 equatorial staggered
-  { kind: "co", label: "CO (ax)", pos: [-1.42, 0, 0], metalIndex: 0 },
-  { kind: "co", label: "CO", pos: [0.22, 1.38, 0], metalIndex: 0 },
-  { kind: "co", label: "CO", pos: [0.22, -0.69, 1.2], metalIndex: 0 },
-  { kind: "co", label: "CO", pos: [0.22, -0.69, -1.2], metalIndex: 0 },
-  // Right Co (pos [1.18, 0, 0]): 1 axial + 3 equatorial staggered 60 deg
-  { kind: "co", label: "CO (ax)", pos: [1.42, 0, 0], metalIndex: 1 },
-  { kind: "co", label: "CO", pos: [-0.22, -1.38, 0], metalIndex: 1 },
-  { kind: "co", label: "CO", pos: [-0.22, 0.69, 1.2], metalIndex: 1 },
-  { kind: "co", label: "CO", pos: [-0.22, 0.69, -1.2], metalIndex: 1 },
-];
 
 function computeBasis(normalVec: THREE.Vector3) {
   const up = normalVec.clone().normalize();
@@ -225,7 +214,7 @@ function AromaticRingLigand({
       metalPos[2] + centerOffset[2],
     );
     const nVec = new THREE.Vector3(...normal).normalize();
-    const { tangent1, tangent2 } = computeBasis(nVec);
+    const { tangent1, tangent2 } = computeBasis(new THREE.Vector3(...ringBasisNormal(normal)));
     const rC = sides === 5 ? 0.78 : 0.88;
     const rH = sides === 5 ? 1.24 : 1.34;
     const cPts: Vec3[] = [];
@@ -326,6 +315,7 @@ function AromaticRingLigand({
 }
 
 function CarbonylLigand({
+  cyanide,
   metalPos,
   offset,
   label,
@@ -339,6 +329,7 @@ function CarbonylLigand({
   showLabels: boolean;
   showOrbitals: boolean;
   cpkScale: number;
+  cyanide: boolean;
 }) {
   const { cPos, oPos, lblPos, quat } = useMemo(() => {
     const m = new THREE.Vector3(...metalPos);
@@ -374,12 +365,12 @@ function CarbonylLigand({
       <AtomSphere
         pos={oPos}
         radius={0.21}
-        color="#e2584c"
+        color={cyanide ? "#5a97f5" : "#e2584c"}
         metalness={0.18}
         roughness={0.28}
         scaleFactor={cpkScale}
       />
-      {showOrbitals && (
+      {showOrbitals && !cyanide && (
         <mesh position={cPos} quaternion={quat}>
           <torusGeometry args={[0.29, 0.055, 12, 28]} />
           <meshStandardMaterial
@@ -753,7 +744,7 @@ function CarbeneOrImidoLigand({
     const sA = a
       .clone()
       .add(dir.clone().multiplyScalar(0.55))
-      .add(tangent1.clone().multiplyScalar(0.5));
+      .add(tangent1.clone().multiplyScalar(kind === "imido" ? 0 : 0.5));
     const sB = a
       .clone()
       .add(dir.clone().multiplyScalar(0.45))
@@ -765,7 +756,7 @@ function CarbeneOrImidoLigand({
       subB: [sB.x, sB.y, sB.z] as Vec3,
       lblPos: [l.x, l.y, l.z] as Vec3,
     };
-  }, [metalPos, offset]);
+  }, [metalPos, offset, kind]);
 
   if (kind === "imido") {
     return (
@@ -815,6 +806,35 @@ function CarbeneOrImidoLigand({
   );
 }
 
+function HydrogenatedLigand({ origin, spec, labels, scale }: {
+  origin: Vec3; spec: LigandSpec3D; labels: boolean; scale: number;
+}) {
+  const center = new THREE.Vector3(...origin).add(new THREE.Vector3(...spec.pos));
+  const { up, tangent1, tangent2 } = computeBasis(new THREE.Vector3(...spec.pos));
+  const aqua = spec.kind === "aqua";
+  const hydride = spec.kind === "hydride";
+  const count = hydride ? 0 : aqua ? 2 : 3;
+  // M–C–H tetrahedral angles or a bisected H–O–H angle of 104.5°.
+  const tilt = aqua ? 52.25 * Math.PI / 180 : Math.acos(1 / 3);
+  const pos = center.toArray() as Vec3;
+  return <group>
+    <BondCylinder from={origin} to={pos} radius={0.052} color="#8ba39b" />
+    <AtomSphere pos={pos} radius={hydride ? 0.16 : 0.22} scaleFactor={scale}
+      color={hydride ? "#f0f5f3" : aqua ? "#eb6859" : "#42534f"} />
+    {Array.from({ length: count }, (_, i) => {
+      const angle = i * 2 * Math.PI / count + 0.4;
+      const h = center.clone().addScaledVector(up, 0.58 * Math.cos(tilt))
+        .addScaledVector(tangent1, 0.58 * Math.sin(tilt) * Math.cos(angle))
+        .addScaledVector(tangent2, 0.58 * Math.sin(tilt) * Math.sin(angle)).toArray() as Vec3;
+      return <group key={i}>
+        <BondCylinder from={pos} to={h} radius={0.033} color="#cbdad5" />
+        <AtomSphere pos={h} radius={0.11} color="#f0f5f3" scaleFactor={scale} />
+      </group>;
+    })}
+    <LabelPin pos={center.clone().addScaledVector(up, hydride ? 0.4 : 0.82).toArray()} text={spec.label} visible={labels} />
+  </group>;
+}
+
 function ComplexAssembly({
   complex,
   autoRotate,
@@ -822,8 +842,6 @@ function ComplexAssembly({
   showOrbitals,
   cpkMode,
   berryActive,
-  co2Unbridged,
-  eclipsedCp,
 }: {
   complex: ComplexDef;
   autoRotate: boolean;
@@ -831,8 +849,6 @@ function ComplexAssembly({
   showOrbitals: boolean;
   cpkMode: boolean;
   berryActive: boolean;
-  co2Unbridged: boolean;
-  eclipsedCp: boolean;
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const [berryPhase, setBerryPhase] = useState(0);
@@ -849,61 +865,17 @@ function ComplexAssembly({
 
   // Compute animated Fe(CO)5 positions during Berry pseudorotation (D3h <-> C4v <-> D3h')
   const effectiveLigands = useMemo(() => {
-    if (complex.id === "co2co8" && co2Unbridged) {
-      return CO2_UNBRIDGED_LIGANDS;
-    }
-    if (complex.id === "ferrocene") {
-      return complex.ligands3D.map((lig, i) =>
-        i === 1 ? { ...lig, twist: eclipsedCp ? 0 : Math.PI / 5 } : lig,
-      );
-    }
     if (complex.id === "feco5" && berryActive) {
       // Smooth wave 0 -> 1 -> 0 taking axial pair (0,1) toward equatorial and eq pair (3,4) toward axial
       const s = 0.5 - 0.5 * Math.cos(berryPhase); // 0..1
-      const r = 1.56;
-      const axAngle = Math.PI / 2 - s * (Math.PI / 6); // 90 deg -> 60 deg
-      const eqAngle = Math.PI / 3 + s * (Math.PI / 6); // 60 deg -> 90 deg
-      const tiltX = -s * 0.36;
-      return [
-        {
-          ...complex.ligands3D[0],
-          label: s > 0.45 ? "CO (ax→eq)" : "CO (ax)",
-          pos: [tiltX, r * Math.sin(axAngle), r * Math.cos(axAngle) * 0.15] as Vec3,
-        },
-        {
-          ...complex.ligands3D[1],
-          label: s > 0.45 ? "CO (ax→eq)" : "CO (ax)",
-          pos: [tiltX, -r * Math.sin(axAngle), -r * Math.cos(axAngle) * 0.15] as Vec3,
-        },
-        {
-          ...complex.ligands3D[2],
-          label: "CO (pivot)",
-          pos: [r, 0, 0] as Vec3,
-        },
-        {
-          ...complex.ligands3D[3],
-          label: s > 0.45 ? "CO (eq→ax)" : "CO (eq)",
-          pos: [-r * Math.cos(eqAngle), 0, r * Math.sin(eqAngle)] as Vec3,
-        },
-        {
-          ...complex.ligands3D[4],
-          label: s > 0.45 ? "CO (eq→ax)" : "CO (eq)",
-          pos: [-r * Math.cos(eqAngle), 0, -r * Math.sin(eqAngle)] as Vec3,
-        },
-      ];
+      return berryPositions(s,1.56).map((pos,i) => ({
+        ...complex.ligands3D[i], pos,
+        label: i===2 ? "CO (pivot)" : i<2 ? (s>0.45?"CO (ax→eq)":"CO (ax)") : (s>0.45?"CO (eq→ax)":"CO (eq)"),
+      }));
     }
     return complex.ligands3D;
-  }, [complex, berryActive, berryPhase, co2Unbridged, eclipsedCp]);
-
-  const effectiveMetals = useMemo(() => {
-    if (complex.id === "co2co8" && co2Unbridged) {
-      return [
-        { symbol: "Co", pos: [-1.18, 0, 0] as Vec3 },
-        { symbol: "Co", pos: [1.18, 0, 0] as Vec3 },
-      ];
-    }
-    return complex.metals;
-  }, [complex, co2Unbridged]);
+  }, [complex, berryActive, berryPhase]);
+  const effectiveMetals = complex.metals;
 
   return (
     <group ref={groupRef}>
@@ -974,9 +946,15 @@ function ComplexAssembly({
                 cpkScale={cpkScale}
               />
             );
+          case "hydride":
+          case "aqua":
+          case "methyl":
+            return <HydrogenatedLigand key={i} origin={mPos} spec={lig} labels={showLabels} scale={cpkScale} />;
           case "co":
+          case "cyanide":
             return (
               <CarbonylLigand
+                cyanide={lig.kind === "cyanide"}
                 key={i}
                 metalPos={mPos}
                 offset={lig.pos}
@@ -1096,9 +1074,10 @@ function CameraRig({
   frameDist: number;
 }) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
 
-  const defaultDist = frameDist;
+  // Use the limiting canvas dimension. In portrait, horizontal room is tighter.
+  const defaultDist = frameDist * Math.max(1, Math.min(1.85, size.height / Math.max(1,size.width)));
 
   // Frame cleanly whenever complex changes or user hits Reset
   useEffect(() => {
@@ -1117,7 +1096,7 @@ function CameraRig({
     const nextDist = THREE.MathUtils.clamp(
       currentDist * zoomCommand.factor,
       4.0,
-      14.0,
+      26.0,
     );
     camera.position.setLength(nextDist);
     if (controlsRef.current) {
@@ -1133,42 +1112,45 @@ function CameraRig({
       enableDamping={true}
       dampingFactor={0.08}
       minDistance={4.0}
-      maxDistance={14.0}
+      maxDistance={26.0}
     />
   );
-}
-
-class CanvasErrorBoundary extends Component<
-  { children: React.ReactNode; fallback: React.ReactNode },
-  { hasError: boolean }
-> {
-  constructor(props: { children: React.ReactNode; fallback: React.ReactNode }) {
-    super(props);
-    this.state = { hasError: false };
-  }
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  render() {
-    if (this.state.hasError) return this.props.fallback;
-    return this.props.children;
-  }
 }
 
 export function MoleculeViewer3D({
   complex,
   lang,
+  setCo2Unbridged,
+  setEclipsedCp,
 }: {
   complex: ComplexDef;
   lang: Lang;
+  setCo2Unbridged: (v: boolean) => void;
+  setEclipsedCp: (v: boolean) => void;
 }) {
+  const viewer = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
+  useEffect(() => {
+    const el = viewer.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setAutoRotate(false);
+    }
+    if (!el || !window.IntersectionObserver) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const [showLabels, setShowLabels] = useState(true);
   const [showOrbitals, setShowOrbitals] = useState(true);
   const [cpkMode, setCpkMode] = useState(false);
   const [berryActive, setBerryActive] = useState(false);
-  const [co2Unbridged, setCo2Unbridged] = useState(false);
-  const [eclipsedCp, setEclipsedCp] = useState(false);
+  const co2Unbridged = complex.pointGroup === "D₃d";
+  const eclipsedCp = complex.pointGroup === "D₅h";
   const [resetSignal, setResetSignal] = useState(0);
   const [zoomCommand, setZoomCommand] = useState({ seq: 0, factor: 1 });
 
@@ -1186,7 +1168,7 @@ export function MoleculeViewer3D({
   }, [complex]);
 
   return (
-    <div className="viewer">
+    <div className="viewer" ref={viewer}>
       <div className="viewer-top">
         <div className="viewer-badge">
           <span className="live-dot" />
@@ -1266,7 +1248,7 @@ export function MoleculeViewer3D({
 
       {/* Special per-complex interactive controls (Berry pseudorotation, Co2 isomer, Cp conformation) */}
       {complex.feature === "berry" && (
-        <div className="viewer-feature-bar">
+        <div className="viewer-feature-bar berry-control">
           <button
             type="button"
             className={berryActive ? "feature-pill active" : "feature-pill"}
@@ -1325,19 +1307,10 @@ export function MoleculeViewer3D({
       )}
 
       <CanvasErrorBoundary
-        fallback={
-          <div className="viewer-fallback">
-            <strong>{complex.formula}</strong>
-            <p>
-              {primaryText(lang, {
-                en: "WebGL 3D view unavailable in this browser context.",
-                zh: "当前浏览器环境无法启用 WebGL 3D 视图。",
-              })}
-            </p>
-          </div>
-        }
+        fallback={<CoordinationSketch complex={complex} lang={lang} />}
       >
         <Canvas
+          frameloop={visible && (autoRotate || (complex.feature === "berry" && berryActive)) ? "always" : "demand"}
           dpr={[1, 2]}
           camera={{ position: [4.2, 2.8, 5.2], fov: 35 }}
           gl={{ antialias: true, powerPreference: "high-performance" }}
@@ -1374,14 +1347,13 @@ export function MoleculeViewer3D({
           </Environment>
 
           <ComplexAssembly
+            key={complex.id}
             complex={complex}
             autoRotate={autoRotate}
             showLabels={showLabels}
             showOrbitals={showOrbitals}
             cpkMode={cpkMode}
             berryActive={berryActive}
-            co2Unbridged={co2Unbridged}
-            eclipsedCp={eclipsedCp}
           />
 
           <CameraRig

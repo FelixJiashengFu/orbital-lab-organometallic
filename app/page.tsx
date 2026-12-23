@@ -3,15 +3,26 @@
 import {
   ArrowRight,
   Atom,
+  BookOpen,
   Calculator,
   ChevronRight,
   ExternalLink,
   Languages,
-  Play,
+  FlaskConical,
   Search,
   Sparkles,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { AtlasComparison, DOrbitalMiniChart } from "./components/AtlasComparison";
+import { FieldPreview } from "./components/FieldLab";
+import { ExperimentBench } from "./components/ExperimentBench";
+import { StudyGuide } from "./components/StudyGuide";
+import { Duo, RelatedLesson } from "./components/StudyLinks";
+import { rememberSelection, useLabRoute } from "./components/LabLink";
+import { LESSONS } from "./data/lessons";
+import { QUIZ_QUESTIONS } from "./data/countingQuiz";
+import { atlasConformer } from "./lib/conformations";
+import { searchKey } from "./lib/study";
 import { ElectronCountingLab } from "./components/ElectronCountingLab";
 import { MoleculeViewer3D } from "./components/MoleculeViewer3D";
 import { OrbitalLabSection } from "./components/OrbitalLabSection";
@@ -37,45 +48,11 @@ const CATEGORIES: { id: ComplexCategory; label: { en: string; zh: string } }[] =
   [
     { id: "all", label: { en: "All", zh: "全部" } },
     { id: "metallocene", label: { en: "Metallocenes", zh: "茂金属" } },
-    { id: "carbonyl", label: { en: "Carbonyls", zh: "羰基簇合物" } },
+    { id: "carbonyl", label: { en: "Carbonyls", zh: "羰基配合物" } },
+    { id: "coordination", label: { en: "Coordination", zh: "配位化学" } },
     { id: "catalyst", label: { en: "Catalysts", zh: "催化核心" } },
     { id: "pi-carbene", label: { en: "π & Carbenes", zh: "π 配合物与卡宾" } },
   ];
-
-function DOrbitalMiniChart({
-  complex,
-  lang,
-}: {
-  complex: ComplexDef;
-  lang: Lang;
-}) {
-  return (
-    <div className="d-split-box">
-      <div className="d-split-head">
-        <span>{primaryText(lang, complex.dSplittingTitle)}</span>
-        <code>{complex.dCount}</code>
-      </div>
-      <div className="d-levels">
-        {complex.dLevels.map((lvl) => (
-          <div key={lvl.label} className="d-level-row">
-            <span className="d-level-lbl">{lvl.label}</span>
-            <div className="d-bars">
-              {Array.from({ length: lvl.orbitals }).map((_, idx) => (
-                <span
-                  key={idx}
-                  className={`d-orb ${lvl.electrons > 0 ? "filled" : "empty"}`}
-                  title={lvl.electrons === 2 ? "2e⁻ (↑↓)" : lvl.electrons === 1 ? "1e⁻ (↑)" : "0e⁻ (empty)"}
-                >
-                  {lvl.electrons === 2 ? "⇅" : lvl.electrons === 1 ? "↑" : ""}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function Home() {
   const [selectedId, setSelectedId] = useState<string>(COMPLEXES[0].id);
@@ -107,19 +84,30 @@ export default function Home() {
     seq: number;
   }>({ complex: null, seq: 0 });
 
+  useLabRoute("complex", "explore", (_, id) => {
+    if (!COMPLEXES.some(c => c.id === id)) return false;
+    setQuery("");
+    setCategory("all");
+    setSelectedId(id);
+    return true;
+  });
+
   const filteredComplexes = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = searchKey(query.trim());
     return COMPLEXES.filter((c) => {
       if (category !== "all" && c.category !== category) return false;
       if (!q) return true;
       return (
-        c.name.en.toLowerCase().includes(q) ||
+        searchKey(c.name.en).includes(q) ||
         c.name.zh.toLowerCase().includes(q) ||
-        c.formula.toLowerCase().includes(q) ||
+        searchKey(c.formula).includes(q) ||
+        searchKey(c.id).includes(q) ||
+        searchKey(c.dCount) === q ||
+        searchKey(c.formula.replace(/η[²³⁴⁵⁶]-/g, "").replaceAll("C₅H₅","Cp")).includes(q) ||
         c.metal.toLowerCase().includes(q) ||
-        c.geometry.en.toLowerCase().includes(q) ||
+        searchKey(c.geometry.en).includes(q) ||
         c.geometry.zh.includes(q) ||
-        c.pointGroup.toLowerCase().includes(q) ||
+        searchKey(c.pointGroup).includes(q) ||
         `${c.electrons}e`.includes(q)
       );
     });
@@ -127,18 +115,21 @@ export default function Home() {
 
   // If the active filter hides the selected complex, show the first visible one
   // instead of leaving an invisible selection in the 3D viewer.
-  const mol =
+  const [unbridged, setUnbridged] = useState(false);
+  const [eclipsed, setEclipsed] = useState(false);
+  const baseMol =
     filteredComplexes.find((c) => c.id === selectedId) ??
     filteredComplexes[0] ??
     COMPLEXES.find((c) => c.id === selectedId) ??
     COMPLEXES[0];
+  const mol = useMemo(() => atlasConformer(baseMol, unbridged, eclipsed), [baseMol, unbridged, eclipsed]);
   const molIndex = COMPLEXES.findIndex((c) => c.id === mol.id);
 
   const handleLoadIntoSandbox = (complex: ComplexDef) => {
     setSandboxPreset((prev) => ({ complex, seq: prev.seq + 1 }));
     const el = document.getElementById("counting");
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView({ behavior: "auto" });
     }
   };
 
@@ -149,18 +140,20 @@ export default function Home() {
           <Atom size={22} /> ORBITAL<span>LAB</span>
         </a>
         <div className="navlinks">
+          <a className="study-nav" href="#learn"><BookOpen size={14} /> {primaryText(lang, { en:"Lessons", zh:"专题课程" })}</a>
           <a href="#explore">
             {primaryText(lang, { en: "Complexes", zh: "分子图谱" })}
           </a>
           <a href="#reactions">
-            {primaryText(lang, { en: "Mechanisms & Cycles", zh: "机理与循环" })}
+            {primaryText(lang, { en: "Reactions", zh: "机理与循环" })}
           </a>
           <a href="#orbitals">
             {primaryText(lang, { en: "Orbitals & IR", zh: "轨道与光谱" })}
           </a>
           <a href="#counting">
-            {primaryText(lang, { en: "18e⁻ Counting", zh: "电子计数" })}
+            {primaryText(lang, { en: "Counting", zh: "电子计数" })}
           </a>
+          <a href="#experiments">{primaryText(lang, { en:"Experiments", zh:"模型实验" })}</a>
         </div>
         <button
           type="button"
@@ -176,6 +169,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="hero" id="top">
         <div className="hero-inner">
+          <div className="hero-copy">
           <div className="eyebrow">
             <Sparkles size={14} />
             <span>
@@ -190,7 +184,7 @@ export default function Home() {
             </span>
           </div>
 
-          <h1>
+          <h1 lang={lang === "zh" ? "zh-CN" : "en"}>
             {lang === "zh" ? (
               <>
                 看见化学键，
@@ -208,35 +202,37 @@ export default function Home() {
 
           <p className="hero-lead">
             {primaryText(lang, {
-              en: `Inspect ${COMPLEXES.length} landmark organometallic complexes in true 3D geometry, animate elementary steps and catalytic cycles, simulate π-backbonding IR shifts, and verify 18-electron counts with dual-method precision.`,
-              zh: `在真实 3D 构型中探索 ${COMPLEXES.length} 个里程碑有机金属配合物，实时演播基元反应与催化循环，模拟 π 返馈红外光谱偏移，并用离子法与中性法双轨精通 18 电子计数。`,
+              en: `Explore ${COMPLEXES.length} complexes in 3D. Use orbital diagrams, spectra and reaction animations to explain why molecules with the same electron count can behave so differently.`,
+              zh: `从 ${COMPLEXES.length} 个三维配合物出发，结合轨道排布、光谱证据与反应动画，解释电子数相同的分子为何表现出不同的磁性与反应性。`,
             })}
           </p>
 
           <div className="hero-actions">
-            <a className="primary" href="#explore">
+            <a className="primary" href="#learn">
               {primaryText(lang, {
-                en: "Enter the 3D Molecular Lab",
-                zh: "进入 3D 分子实验室",
+                en: `Explore ${LESSONS.length} lessons`,
+                zh: `进入 ${LESSONS.length} 节专题课`,
               })}
               <ArrowRight size={17} />
             </a>
-            <a className="secondary" href="#reactions">
-              <Play size={15} />
+            <a className="secondary" href="#explore">
+              <Atom size={15} />
               {primaryText(lang, {
-                en: "Run mechanisms & cycles",
-                zh: "运行反应机理与催化循环",
+                en: "3D atlas",
+                zh: "三维图谱",
               })}
             </a>
-            <a className="secondary" href="#counting">
-              <Calculator size={15} />
+            <a className="secondary" href="#experiments">
+              <FlaskConical size={15} />
               {primaryText(lang, {
-                en: "18e⁻ Sandbox",
-                zh: "18e⁻ 计数沙盒",
+                en: "Try an experiment",
+                zh: "动手做实验",
               })}
             </a>
           </div>
 
+          </div>
+          <FieldPreview lang={lang} />
           <div className="hero-stats">
             <span>
               <b>{COMPLEXES.length}</b>
@@ -253,10 +249,10 @@ export default function Home() {
               })}
             </span>
             <span>
-              <b>IR + 18e⁻</b>
+              <b>{LESSONS.length+QUIZ_QUESTIONS.length}</b>
               {primaryText(lang, {
-                en: "live simulators & quiz",
-                zh: "光谱模拟器与测验",
+                en: "practice questions",
+                zh: "道练习与自测",
               })}
             </span>
             <span>
@@ -271,7 +267,7 @@ export default function Home() {
       </section>
 
       {/* Section 01 — True 3D Molecular Atlas */}
-      <section className="lab" id="explore">
+      <section className="lab" id="explore" tabIndex={-1}>
         <div className="section-head">
           <div>
             <p className="kicker">
@@ -322,14 +318,14 @@ export default function Home() {
                   en: "Search metal, formula…",
                   zh: "搜索金属或分子式…",
                 })}
-                aria-label="Search organometallic complexes"
+                aria-label={lang==="zh" ? "搜索配合物" : "Search complexes"}
               />
             </label>
           </div>
         </div>
 
         <div className="atlas">
-          <aside aria-label="Complex selector">
+          <aside aria-label={lang==="zh" ? "选择配合物" : "Complex selector"}>
             {filteredComplexes.length === 0 ? (
               <div className="empty-list">
                 {primaryText(lang, {
@@ -342,8 +338,10 @@ export default function Home() {
                 <button
                   type="button"
                   key={m.id}
+                  data-reveal={m.id === mol.id}
+                  aria-pressed={m.id === mol.id}
                   className={m.id === mol.id ? "active" : ""}
-                  onClick={() => setSelectedId(m.id)}
+                  onClick={() => { setSelectedId(m.id); rememberSelection("complex",m.id); }}
                 >
                   <i style={{ background: m.metalColor }} />
                   <span>
@@ -360,9 +358,9 @@ export default function Home() {
             )}
           </aside>
 
-          <MoleculeViewer3D complex={mol} lang={lang} />
+          <MoleculeViewer3D complex={mol} lang={lang} setCo2Unbridged={setUnbridged} setEclipsedCp={setEclipsed} />
 
-          <article className="facts">
+          <article className="facts" key={mol.id}>
             <div className="facts-top-row">
               <p className="serial">
                 {primaryText(lang, { en: "COMPLEX", zh: "配合物" })}{" "}
@@ -377,21 +375,22 @@ export default function Home() {
             </h3>
 
             <code className="formula-badge">{mol.formula}</code>
+            <RelatedLesson target={"complex/" + mol.id} lang={lang} />
 
-            <p className="facts-note">{primaryText(lang, mol.note)}</p>
+            <p className="facts-note"><Duo lang={lang} text={mol.note} /></p>
 
             <div className="facts-callout">
               <span>
                 {primaryText(lang, { en: "Structural key", zh: "结构要点" })}
               </span>
-              <p>{primaryText(lang, mol.highlight)}</p>
+              <p><Duo lang={lang} text={mol.highlight} /></p>
             </div>
 
             <div className="facts-callout spec">
               <span>
                 {primaryText(lang, { en: "Spectroscopy", zh: "波谱特征" })}
               </span>
-              <p>{primaryText(lang, mol.spectroscopy)}</p>
+              <p><Duo lang={lang} text={mol.spectroscopy} /></p>
             </div>
 
             <dl>
@@ -443,14 +442,14 @@ export default function Home() {
                     ? primaryText(lang, {
                         en: mol.perMetal
                           ? "18e⁻ per metal (M–M bonded)"
-                          : "18-electron closed shell",
+                          : "18-electron count",
                         zh: mol.perMetal
                           ? "单金属 18e⁻（含 M–M 键）"
-                          : "18 电子稳定闭壳层",
+                          : "18 电子计数",
                       })
                     : primaryText(lang, {
-                        en: `${mol.electrons}-electron unsaturated complex`,
-                        zh: `${mol.electrons} 电子不饱和配合物`,
+                        en: `${mol.electrons}-electron count`,
+                        zh: `${mol.electrons} 电子计数`,
                       })}
                 </strong>
                 <small>{primaryText(lang, mol.ionicBreakdown)}</small>
@@ -472,6 +471,7 @@ export default function Home() {
             </button>
           </article>
         </div>
+        <AtlasComparison current={mol} lang={lang} />
       </section>
 
       {/* Section 02 — Animated Reaction Studio & Catalytic Cycles */}
@@ -486,6 +486,9 @@ export default function Home() {
         lang={lang}
         loadedComplex={sandboxPreset.complex}
       />
+
+      <ExperimentBench lang={lang} />
+      <StudyGuide lang={lang} />
 
       <footer>
         <a className="brand" href="#top">

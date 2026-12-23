@@ -14,9 +14,12 @@ import {
   XCircle,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Duo } from "./StudyLinks";
+import { QUIZ_QUESTIONS } from "../data/countingQuiz";
 import { COMPLEXES, type ComplexDef } from "../data/complexes";
 import {
   countElectrons,
+  formatSubscriptNumber,
   D_BLOCK_METALS,
   LIGAND_LIBRARY,
   type LigandEntry,
@@ -25,24 +28,7 @@ import {
 import type { Lang } from "../lib/i18n";
 import { pickText, primaryText, secondaryText } from "../lib/i18n";
 
-const EMPTY_LIGANDS: Record<LigandId, number> = {
-  CO: 0,
-  PR3: 0,
-  NHC: 0,
-  C2H4: 0,
-  Cl: 0,
-  H: 0,
-  R: 0,
-  OR: 0,
-  allyl: 0,
-  Cp: 0,
-  C6H6: 0,
-  carbene_L: 0,
-  alkylidene_X2: 0,
-  imido_X2L: 0,
-  NO_lin: 0,
-  mu_CO: 0,
-};
+const EMPTY_LIGANDS = Object.fromEntries(LIGAND_LIBRARY.map(l => [l.id, 0])) as Record<LigandId, number>;
 
 function ligandsFromComplex(c: ComplexDef | null): Record<LigandId, number> {
   if (!c) {
@@ -54,229 +40,6 @@ function ligandsFromComplex(c: ComplexDef | null): Record<LigandId, number> {
   }
   return map;
 }
-
-type QuizQuestion = {
-  id: string;
-  formula: string;
-  name: { en: string; zh: string };
-  correctVec: number;
-  choices: number[];
-  hint: { en: string; zh: string };
-  explanation: { en: string; zh: string };
-};
-
-const QUIZ_QUESTIONS: QuizQuestion[] = [
-  {
-    id: "q-cp2ticl2",
-    formula: "Ti(η⁵-C₅H₅)₂Cl₂",
-    name: { en: "Titanocene dichloride", zh: "二氯二茂钛" },
-    correctVec: 16,
-    choices: [12, 14, 16, 18],
-    hint: {
-      en: "Ti is Group 4. Each η⁵-Cp⁻ gives 6e (ionic) and each Cl⁻ gives 2e.",
-      zh: "Ti 位于第 4 族；每个 η⁵-Cp⁻ 按离子法给 6e，每个 Cl⁻ 给 2e。",
-    },
-    explanation: {
-      en: "Ionic: Ti(+IV) d⁰ (0e) + 2×Cp⁻ (12e) + 2×Cl⁻ (4e) = 16e⁻. Neutral: Ti(4) + 2×Cp(10) + 2×Cl(2) = 16e⁻.",
-      zh: "离子法：Ti(+IV) d⁰ (0e) + 2×Cp⁻ (12e) + 2×Cl⁻ (4e) = 16e⁻；中性法：4 + 10 + 2 = 16e⁻。",
-    },
-  },
-  {
-    id: "q-zeise",
-    formula: "[PtCl₃(η²-C₂H₄)]⁻",
-    name: { en: "Zeise’s salt anion", zh: "蔡斯盐阴离子" },
-    correctVec: 16,
-    choices: [14, 16, 18, 20],
-    hint: {
-      en: "Pt is Group 10. Remember the −1 overall charge!",
-      zh: "Pt 位于第 10 族，注意整个配离子带 −1 电荷！",
-    },
-    explanation: {
-      en: "Ionic: Pt(+II) d⁸ (8e) + 3×Cl⁻ (6e) + C₂H₄ (2e) = 16e⁻. Neutral: Pt(10) + 1(charge) + 3×Cl(3) + C₂H₄(2) = 16e⁻.",
-      zh: "离子法：Pt(+II) d⁸ (8e) + 3×Cl⁻ (6e) + C₂H₄ (2e) = 16e⁻；中性法：10 + 1 + 3 + 2 = 16e⁻。",
-    },
-  },
-  {
-    id: "q-mn2co10",
-    formula: "Mn₂(CO)₁₀ (per Mn)",
-    name: { en: "Dimanganese decacarbonyl", zh: "十羰基二锰（单锰计）" },
-    correctVec: 18,
-    choices: [16, 17, 18, 19],
-    hint: {
-      en: "Mn is Group 7, with 5 terminal COs plus one Mn–Mn single bond.",
-      zh: "Mn 为第 7 族，配位 5 个端基 CO，另含 1 条 Mn–Mn 单键。",
-    },
-    explanation: {
-      en: "Mn(0) d⁷ (7e) + 5×CO (10e) + 1 Mn–Mn bond (1e per Mn) = 18e⁻.",
-      zh: "Mn(0) d⁷ (7e) + 5×CO (10e) + 1 条 Mn–Mn 单键 (每锰 1e) = 18e⁻。",
-    },
-  },
-  {
-    id: "q-schrock",
-    formula: "Mo(=CHtBu)(=NAr)(OR)₂",
-    name: { en: "Schrock Mo alkylidene", zh: "施罗克钼亚烷基" },
-    correctVec: 14,
-    choices: [12, 14, 16, 18],
-    hint: {
-      en: "Mo is Group 6. Linear imido (≡NAr) donates 4e neutral / 6e ionic (X₂L); =CHR is 2e neutral / 4e ionic (X₂).",
-      zh: "Mo 为第 6 族；线性亚胺基 (≡NAr) 为 X₂L (中性法 4e)，亚烷基为 X₂ (中性法 2e)。",
-    },
-    explanation: {
-      en: "Ionic: Mo(+VI) d⁰ (0e) + =CHR²⁻ (4e) + ≡NAr²⁻ (6e) + 2×OR⁻ (4e) = 14e⁻. Neutral: 6 + 2 + 4 + 2 = 14e⁻.",
-      zh: "离子法：Mo(+VI) d⁰ (0e) + 4 + 6 + 4 = 14e⁻；中性法：6 + 2 + 4 + 2 = 14e⁻。",
-    },
-  },
-  {
-    id: "q-cobaltocene",
-    formula: "Co(η⁵-C₅H₅)₂ (neutral!)",
-    name: { en: "Neutral Cobaltocene", zh: "中性二茂钴" },
-    correctVec: 19,
-    choices: [16, 17, 18, 19],
-    hint: {
-      en: "Co is Group 9 (one right of Fe). What happens when you replace Fe in ferrocene with neutral Co?",
-      zh: "Co 在第 9 族（Fe 右侧一格）。把二茂铁中的 Fe 换成中性 Co 会多几个电子？",
-    },
-    explanation: {
-      en: "Co(+II) d⁷ (7e) + 2×Cp⁻ (12e) = 19e⁻! That extra electron in e₁g* explains why cobaltocene is a strong 1e reductant.",
-      zh: "Co(+II) d⁷ (7e) + 2×Cp⁻ (12e) = 19e⁻！多出的反键电子正是二茂钴具强单电子还原性的根源。",
-    },
-  },
-  {
-    id: "q-vaska",
-    formula: "trans-IrCl(CO)(PPh₃)₂",
-    name: { en: "Vaska’s complex", zh: "瓦斯卡配合物" },
-    correctVec: 16,
-    choices: [14, 16, 18, 20],
-    hint: {
-      en: "Ir is Group 9. Cl is X-type; CO and both PPh₃ are neutral L-type.",
-      zh: "Ir 为第 9 族；Cl 为 X 型配体，CO 与两个 PPh₃ 均为 L 型。",
-    },
-    explanation: {
-      en: "Ionic: Ir(+I) d⁸ (8e) + Cl⁻ (2e) + CO (2e) + 2×PPh₃ (4e) = 16e⁻. Ready for oxidative addition to 18e!",
-      zh: "离子法：Ir(+I) d⁸ (8e) + 2 + 2 + 4 = 16e⁻，随时准备氧化加成至 18e！",
-    },
-  },
-  {
-    id: "q-vco6",
-    formula: "V(CO)₆ (neutral)",
-    name: { en: "Vanadium hexacarbonyl", zh: "六羰基钒" },
-    correctVec: 17,
-    choices: [16, 17, 18, 19],
-    hint: {
-      en: "V is Group 5, and six CO ligands each give 2e. Is this an even number?",
-      zh: "V 为第 5 族，六个 CO 各给 2e。结果是偶数吗？",
-    },
-    explanation: {
-      en: "V(0) d⁵ (5e) + 6×CO (12e) = 17e⁻. A rare stable 17e metalloradical: it is too crowded to dimerize, so it is readily reduced to 18e [V(CO)₆]⁻.",
-      zh: "V(0) d⁵ (5e) + 6×CO (12e) = 17e⁻。罕见的稳定 17e 金属自由基：空间拥挤无法二聚，易被还原为 18e 的 [V(CO)₆]⁻。",
-    },
-  },
-  {
-    id: "q-ferrocenium",
-    formula: "[Fe(η⁵-C₅H₅)₂]⁺",
-    name: { en: "Ferrocenium cation", zh: "二茂铁鎓阳离子" },
-    correctVec: 17,
-    choices: [16, 17, 18, 19],
-    hint: {
-      en: "Start from 18e ferrocene and remove one electron (the +1 charge).",
-      zh: "从 18e 的二茂铁出发，再去掉 1 个电子（+1 电荷）。",
-    },
-    explanation: {
-      en: "Ionic: Fe(+III) d⁵ (5e) + 2×Cp⁻ (12e) = 17e⁻. The reversible Fc⁺/Fc couple is the standard internal reference in non-aqueous electrochemistry.",
-      zh: "离子法：Fe(+III) d⁵ (5e) + 2×Cp⁻ (12e) = 17e⁻。可逆的 Fc⁺/Fc 电对是非水电化学的标准内参比。",
-    },
-  },
-  {
-    id: "q-crarene",
-    formula: "Cr(η⁶-C₆H₆)(CO)₃",
-    name: { en: "(Benzene)chromium tricarbonyl", zh: "苯三羰基铬" },
-    correctVec: 18,
-    choices: [16, 17, 18, 20],
-    hint: {
-      en: "η⁶-Benzene is a neutral L₃ donor (6e); each CO is L (2e).",
-      zh: "η⁶-苯为中性 L₃ 配体（6e），每个 CO 为 L（2e）。",
-    },
-    explanation: {
-      en: "Cr(0) d⁶ (6e) + η⁶-C₆H₆ (6e) + 3×CO (6e) = 18e⁻. The Cr(CO)₃ unit withdraws electron density so the ring can undergo nucleophilic aromatic substitution.",
-      zh: "Cr(0) d⁶ (6e) + η⁶-C₆H₆ (6e) + 3×CO (6e) = 18e⁻。Cr(CO)₃ 单元吸电子，使苯环可发生亲核芳香取代。",
-    },
-  },
-  {
-    id: "q-rhco2i2",
-    formula: "cis-[Rh(CO)₂I₂]⁻",
-    name: { en: "Monsanto catalyst anion", zh: "孟山都催化剂阴离子" },
-    correctVec: 16,
-    choices: [14, 16, 17, 18],
-    hint: {
-      en: "Rh is Group 9; two I⁻ are X-type and the complex carries a −1 charge.",
-      zh: "Rh 为第 9 族；两个 I⁻ 为 X 型配体，配离子带 −1 电荷。",
-    },
-    explanation: {
-      en: "Ionic: Rh(+I) d⁸ (8e) + 2×CO (4e) + 2×I⁻ (4e) = 16e⁻. Neutral: 9 + 1 (charge) + 4 + 2 = 16e⁻. Square-planar and nucleophilic toward CH₃I.",
-      zh: "离子法：Rh(+I) d⁸ (8e) + 2×CO (4e) + 2×I⁻ (4e) = 16e⁻；中性法：9 + 1 + 4 + 2 = 16e⁻。平面四方，对 CH₃I 具亲核性。",
-    },
-  },
-  {
-    id: "q-co2co8",
-    formula: "Co₂(CO)₆(μ-CO)₂ (per Co)",
-    name: { en: "Dicobalt octacarbonyl", zh: "八羰基二钴（单钴计）" },
-    correctVec: 18,
-    choices: [16, 17, 18, 19],
-    hint: {
-      en: "Each Co has 3 terminal COs, shares 2 bridging COs (1e to each Co), and one Co–Co bond.",
-      zh: "每个 Co 有 3 个端基 CO，共享 2 个桥联 CO（各向每个 Co 提供 1e），另有一条 Co–Co 键。",
-    },
-    explanation: {
-      en: "Co(0) d⁹ (9e) + 3×CO (6e) + 2×μ-CO (2e) + Co–Co (1e) = 18e⁻ per Co.",
-      zh: "Co(0) d⁹ (9e) + 3×CO (6e) + 2×μ-CO (2e) + Co–Co (1e) = 每钴 18e⁻。",
-    },
-  },
-  {
-    id: "q-tico6",
-    formula: "[Ti(CO)₆]²⁻",
-    name: { en: "Hexacarbonyltitanate(2−)", zh: "六羰基钛酸根(2−)" },
-    correctVec: 18,
-    choices: [14, 16, 18, 20],
-    hint: {
-      en: "Ti is Group 4, but the 2− charge adds two electrons.",
-      zh: "Ti 为第 4 族，但 2− 电荷额外带来 2 个电子。",
-    },
-    explanation: {
-      en: "Ti(−II) d⁶ (6e) + 6×CO (12e) = 18e⁻. Isoelectronic with Cr(CO)₆, but the very electron-rich Ti pushes ν(CO) down to ≈1748 cm⁻¹.",
-      zh: "Ti(−II) d⁶ (6e) + 6×CO (12e) = 18e⁻。与 Cr(CO)₆ 等电子，但极富电子的 Ti 使 ν(CO) 降至约 1748 cm⁻¹。",
-    },
-  },
-  {
-    id: "q-cpmnco3",
-    formula: "(η⁵-C₅H₅)Mn(CO)₃",
-    name: { en: "Cymantrene", zh: "环戊二烯基三羰基锰" },
-    correctVec: 18,
-    choices: [16, 17, 18, 19],
-    hint: {
-      en: "Mn is Group 7; Cp is L₂X (5e neutral, or Cp⁻ 6e ionic).",
-      zh: "Mn 为第 7 族；Cp 为 L₂X（中性法 5e，离子法 Cp⁻ 6e）。",
-    },
-    explanation: {
-      en: "Ionic: Mn(+I) d⁶ (6e) + Cp⁻ (6e) + 3×CO (6e) = 18e⁻. Neutral: 7 + 5 + 6 = 18e⁻. A classic three-legged piano stool.",
-      zh: "离子法：Mn(+I) d⁶ (6e) + Cp⁻ (6e) + 3×CO (6e) = 18e⁻；中性法：7 + 5 + 6 = 18e⁻。经典三腿钢琴凳结构。",
-    },
-  },
-  {
-    id: "q-cp2zrmeplus",
-    formula: "[Cp₂ZrMe]⁺",
-    name: { en: "Kaminsky polymerization cation", zh: "Kaminsky 聚合活性阳离子" },
-    correctVec: 14,
-    choices: [12, 14, 16, 18],
-    hint: {
-      en: "Zr is Group 4; Cp and Me are both anionic in the ionic method, and the complex is +1.",
-      zh: "Zr 为第 4 族；离子法中 Cp 与 Me 均为阴离子配体，配合物带 +1 电荷。",
-    },
-    explanation: {
-      en: "Ionic: Zr(+IV) d⁰ (0e) + 2×Cp⁻ (12e) + CH₃⁻ (2e) = 14e⁻. This highly electrophilic, unsaturated cation (made by MAO activation of Cp₂ZrCl₂) polymerizes alkenes.",
-      zh: "离子法：Zr(+IV) d⁰ (0e) + 2×Cp⁻ (12e) + CH₃⁻ (2e) = 14e⁻。由 MAO 活化 Cp₂ZrCl₂ 得到的强亲电、不饱和阳离子，可催化烯烃聚合。",
-    },
-  },
-];
 
 export function ElectronCountingLab({
   lang,
@@ -341,24 +104,7 @@ export function ElectronCountingLab({
     setMetal("Fe");
     setCharge(0);
     setMmBonds(0);
-    setLigands({
-      CO: 0,
-      PR3: 0,
-      NHC: 0,
-      C2H4: 0,
-      Cl: 0,
-      H: 0,
-      R: 0,
-      OR: 0,
-      allyl: 0,
-      Cp: 2,
-      C6H6: 0,
-      carbene_L: 0,
-      alkylidene_X2: 0,
-      imido_X2L: 0,
-      NO_lin: 0,
-      mu_CO: 0,
-    });
+    setLigands({ ...EMPTY_LIGANDS, Cp: 2 });
   };
 
   // Build readable formula string for the sandbox complex
@@ -366,13 +112,13 @@ export function ElectronCountingLab({
     const ligStr = ligandEntries
       .map((entry) => {
         const def = LIGAND_LIBRARY.find((l) => l.id === entry.id);
-        const sym = def?.formula.replace(/⁻/g, "") ?? entry.id;
-        return entry.count > 1 ? `(${sym})${entry.count}` : `(${sym})`;
+        const sym = entry.id === "Cl" ? "X" : entry.id === "R" ? "R" : def?.formula.replace(/⁻/g, "") ?? entry.id;
+        return entry.count > 1 ? `(${sym})${"₀₁₂₃₄₅₆₇₈"[entry.count]}` : `(${sym})`;
       })
       .join("");
     const core = `${metal}${ligStr}`;
     if (charge === 0) return core;
-    const abs = Math.abs(charge) > 1 ? String(Math.abs(charge)) : "";
+    const abs = Math.abs(charge) > 1 ? formatSubscriptNumber(Math.abs(charge)) : "";
     return `[${core}]${abs}${charge > 0 ? "⁺" : "⁻"}`;
   }, [metal, ligandEntries, charge]);
 
@@ -388,16 +134,16 @@ export function ElectronCountingLab({
     }
     if (result.status === "18e") {
       return {
-        title: { en: "18-electron closed shell", zh: "18 电子稳定闭壳层" },
+        title: { en: "18 valence electrons", zh: "18 个价电子" },
         desc: {
-          en: "Valence s, p, and d orbitals filled—classic thermodynamic stability.",
-          zh: "价层 s、p、d 九个轨道全部填满，具备经典热力学稳定性。",
+          en: "Often closed-shell with strong-field carbonyls. High-spin [Fe(H₂O)₆]²⁺ is also 18e and has four unpaired electrons.",
+          zh: "强场羰基配合物常形成闭壳层。但高自旋 [Fe(H₂O)₆]²⁺ 也是 18e，仍有四个未成对电子。",
         },
       };
     }
     if (result.status === "16e") {
       return {
-        title: { en: "16-electron unsaturated (catalytically active)", zh: "16 电子不饱和（催化高活性）" },
+        title: { en: "16 valence electrons", zh: "16 个价电子" },
         desc: {
           en: "Favored by d⁸ square-planar (Rh, Ir, Pd, Pt) and early d⁰ bent metallocenes (Ti, Zr).",
           zh: "常见于 d⁸ 平面四方（Rh、Ir、Pd、Pt）及前过渡 d⁰ 弯曲茂金属（Ti、Zr），易于活化底物。",
@@ -406,10 +152,10 @@ export function ElectronCountingLab({
     }
     if (result.status === "17e") {
       return {
-        title: { en: "17-electron radical (one short of 18)", zh: "17 电子自由基（比 18 少 1 个）" },
+        title: { en: "17-electron count (odd)", zh: "17 个价电子（奇数）" },
         desc: {
-          en: "Odd-electron metalloradicals such as V(CO)₆ and ferrocenium [FeCp₂]⁺ are paramagnetic and eager to gain one electron, dimerize, or substitute fast (associatively).",
-          zh: "如 V(CO)₆、二茂铁鎓 [FeCp₂]⁺ 等奇电子金属自由基呈顺磁性，倾向于得到 1 个电子、二聚，或经缔合途径快速取代。",
+          en: "V(CO)₆ and ferrocenium [FeCp₂]⁺ are paramagnetic mononuclear examples. Reduction, dimerisation and substitution depend on the electronic structure and ligand environment.",
+          zh: "V(CO)₆ 和二茂铁鎓 [FeCp₂]⁺ 是顺磁性单核实例。还原、二聚和取代的倾向都与电子结构和配体环境有关。",
         },
       };
     }
@@ -423,10 +169,10 @@ export function ElectronCountingLab({
       };
     }
     return {
-      title: { en: `${result.ionicTotal}e⁻ electron-rich (>18e)`, zh: `${result.ionicTotal}e⁻ 超 18 电子（反键占据）` },
+      title: { en: `${result.ionicTotal}e⁻ above 18e`, zh: `${result.ionicTotal}e⁻ 超过 18 电子` },
       desc: {
-        en: "Extra electrons populate metal–ligand antibonding orbitals → potent reductants or ligand loss!",
-        zh: "额外电子占据反键轨道 → 常表现为强还原剂（如 19e 二茂钴）或倾向解离配体！",
+        en: "Check the orbital splitting. Some metallocenes and weak-field coordination complexes exceed 18e. Count alone cannot predict stability.",
+        zh: "请结合轨道分裂判断。部分茂金属与弱场配合物超过 18e，仅凭总数无法判断稳定性。",
       },
     };
   }, [result]);
@@ -435,7 +181,7 @@ export function ElectronCountingLab({
     const out: { en: string; zh: string }[] = [];
     if (result.warnings.includes("negative-d")) {
       out.push({
-        en: `Impossible: d${result.dCount} — ${result.metal.symbol} (group ${result.metal.group}) cannot reach oxidation state ${result.oxidationRoman}. Remove X-type ligands or raise the charge.`,
+        en: `Impossible: d${result.dCount} — ${result.metal.symbol} (group ${result.metal.group}) cannot reach oxidation state ${result.oxidationRoman}. Remove X-type ligands or decrease the charge.`,
         zh: `不可能的构型：d${result.dCount} —— ${result.metal.symbol}（第 ${result.metal.group} 族）无法达到 ${result.oxidationRoman} 氧化态，请减少 X 型配体或调整电荷。`,
       });
     }
@@ -603,6 +349,10 @@ export function ElectronCountingLab({
             </div>
           </div>
 
+          <div className="sandbox-readout">
+            <span aria-live="polite">{result.metal.symbol}({result.oxidationRoman}) · d{formatSubscriptNumber(result.dCount)} · {result.ionicTotal}e⁻</span>
+            <a href="#count-result">{lang === "zh" ? "查看验算" : "See math"} ↓</a>
+          </div>
           <div className="sandbox-body">
             {/* Left: Mini d-block Periodic Table + Charge / M-M Controls */}
             <div className="sandbox-left">
@@ -645,7 +395,7 @@ export function ElectronCountingLab({
                     {primaryText(lang, { en: "Complex Charge", zh: "配合物总电荷" })}
                   </span>
                   <div className="seg-group">
-                    {[-3, -2, -1, 0, 1, 2, 3].map((q) => (
+                    {[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((q) => (
                       <button
                         type="button"
                         key={q}
@@ -699,7 +449,7 @@ export function ElectronCountingLab({
                       key={lig.id}
                       className={count > 0 ? "lig-row active" : "lig-row"}
                     >
-                      <div className="lig-info">
+                      <div className="lig-info" title={primaryText(lang, lig.note)}>
                         <strong>{lig.formula}</strong>
                         <small>
                           {lig.cbc} · {primaryText(lang, lig.name)}
@@ -718,6 +468,7 @@ export function ElectronCountingLab({
                         <button
                           type="button"
                           onClick={() => adjustLigand(lig.id, 1)}
+                          disabled={count >= 8}
                           aria-label={`Add ${lig.formula}`}
                         >
                           <Plus size={12} />
@@ -730,7 +481,7 @@ export function ElectronCountingLab({
             </div>
 
             {/* Right: Live Convergence Result Card */}
-            <div className="sandbox-result">
+            <div className="sandbox-result" id="count-result">
               <div className={`vec-hero vec-${result.warnings.includes("negative-d") || result.warnings.includes("d-over-10") ? "electron-poor" : result.status}`}>
                 <div className="vec-circle">
                   <b>{result.ionicTotal}</b>
@@ -771,7 +522,7 @@ export function ElectronCountingLab({
                 </div>
                 <div>
                   <span>{primaryText(lang, { en: "d-Electron Count", zh: "d 电子构型" })}</span>
-                  <strong>d{result.dCount}</strong>
+                  <strong>d{formatSubscriptNumber(result.dCount)}</strong>
                 </div>
                 <div>
                   <span>{primaryText(lang, { en: "Group Number", zh: "金属族数" })}</span>
@@ -790,7 +541,7 @@ export function ElectronCountingLab({
                   <ul>
                     <li>
                       <span>
-                        {result.metal.symbol}({result.oxidationRoman}) d{result.dCount}
+                        {result.metal.symbol}({result.oxidationRoman}) d{formatSubscriptNumber(result.dCount)}
                       </span>
                       <b>{result.dCount}e</b>
                     </li>
@@ -914,11 +665,11 @@ export function ElectronCountingLab({
 
           <div className="quiz-prompt">
             <code>{currentQ.formula}</code>
-            <h3>{primaryText(lang, currentQ.name)}</h3>
+            <h3><Duo lang={lang} text={currentQ.name} /></h3>
             <p>
               {primaryText(lang, {
-                en: "What is the total valence electron count (VEC) of this organometallic complex?",
-                zh: "该有机金属配合物的总价电子数（VEC）是多少？",
+                en: "What is the total valence electron count (VEC) at the indicated metal?",
+                zh: "指定金属中心的价电子数（VEC）是多少？",
               })}
             </p>
           </div>
@@ -963,7 +714,7 @@ export function ElectronCountingLab({
                   ? primaryText(lang, { en: "Hide hint", zh: "隐藏提示" })
                   : primaryText(lang, { en: "Show hint", zh: "查看思路提示" })}
               </button>
-              {showHint && <p>{primaryText(lang, currentQ.hint)}</p>}
+              {showHint && <p><Duo lang={lang} text={currentQ.hint} /></p>}
             </div>
           ) : (
             <div
@@ -986,18 +737,24 @@ export function ElectronCountingLab({
                     })}
                   </strong>
                 )}
-                <p>{primaryText(lang, currentQ.explanation)}</p>
+                <p><Duo lang={lang} text={currentQ.explanation} /></p>
               </div>
               <button
                 type="button"
                 className="primary"
                 onClick={() => {
-                  setQuizIdx((i) => (i + 1) % QUIZ_QUESTIONS.length);
+                  if (quizIdx + 1 === quizOrder.length) {
+                    setQuizIdx(0);
+                    setScore(0);
+                    setAnsweredCount(0);
+                  } else setQuizIdx(quizIdx + 1);
                   setPickedChoice(null);
                   setShowHint(false);
                 }}
               >
-                {primaryText(lang, { en: "Next question →", zh: "下一题 →" })}
+                {primaryText(lang, quizIdx + 1 === quizOrder.length
+                  ? { en: "New round", zh: "开始新一轮" }
+                  : { en: "Next question →", zh: "下一题 →" })}
               </button>
             </div>
           )}
@@ -1037,6 +794,12 @@ export function ElectronCountingLab({
           <span>η⁵-Cp, η⁵-Cp*, η⁵-indenyl</span>
         </div>
         <div>
+          <span>L₂</span>
+          <span>4e, q = 0</span>
+          <span>4e</span>
+          <span>κ²-en, κ²-bpy, η⁴-C₄H₆</span>
+        </div>
+        <div>
           <span>L₃</span>
           <span>6e, charge 0</span>
           <span>6e</span>
@@ -1049,6 +812,15 @@ export function ElectronCountingLab({
           <span>=CHR (Schrock) / ≡NAr (linear imido)</span>
         </div>
       </div>
+
+      <details className="donor-notes">
+        <summary>{pickText(lang, { en: "Ligand guide", zh: "配体给电子速查表" })} · {LIGAND_LIBRARY.length}</summary>
+        <div>{LIGAND_LIBRARY.map(lig => <article key={lig.id}>
+          <b>{lig.formula} · {lig.cbc}</b>
+          <p>{pickText(lang, lig.note)}</p>
+          <small>{primaryText(lang, { en: "Ionic", zh: "离子法" })} {lig.ionicElectrons}e (q = {lig.ionicCharge}) · {primaryText(lang, { en: "Neutral", zh: "中性法" })} {lig.neutralElectrons}e</small>
+        </article>)}</div>
+      </details>
 
       {/* Why 18 Electrons Conceptual Card */}
       <div className="rule">
@@ -1063,8 +835,8 @@ export function ElectronCountingLab({
         </p>
         <p>
           {lang === "en"
-            ? "Strong-field π-acceptor ligands (CO, PR₃, Cp) enlarge the HOMO–LUMO splitting Δ and enforce the 18e rule tightly—making violations diagnostically meaningful."
-            : "强场 π 受体配体（CO、PR₃、Cp）会显著拉大 HOMO–LUMO 能隙 Δ 并强化 18 电子规则，使得任何偏离 18e 的配合物都隐含明确的几何或反应性线索。"}
+            ? "CO lowers the metal-rich t₂g set by π backbonding in octahedral complexes. A large gap to the σ-antibonding set favours low-spin d⁶ and makes the 18e rule useful for these carbonyls."
+            : "在八面体羰基配合物中，π 返馈降低以金属为主的 t₂g 轨道能量。它与 σ 反键组之间的能隙增大，低自旋 d⁶ 因而有利，这是 18e 规则特别适用于这类羰基配合物的原因。"}
         </p>
         <b>
           {primaryText(lang, {

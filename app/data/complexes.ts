@@ -1,3 +1,4 @@
+import { COMPARISON_COMPLEXES } from "./comparisonComplexes.ts";
 import type { LigandEntry } from "../lib/chemistry";
 import type { BiText } from "../lib/i18n";
 
@@ -6,7 +7,8 @@ export type ComplexCategory =
   | "metallocene"
   | "carbonyl"
   | "catalyst"
-  | "pi-carbene";
+  | "pi-carbene"
+  | "coordination";
 
 export type LigandVisualKind =
   | "cp"
@@ -20,7 +22,8 @@ export type LigandVisualKind =
   | "alkylidene"
   | "fischer-carbene"
   | "imido"
-  | "alkoxide";
+  | "alkoxide"
+  | "cyanide" | "hydride" | "aqua" | "methyl";
 
 export type LigandSpec3D = {
   kind: LigandVisualKind;
@@ -44,6 +47,7 @@ export type DLevel = {
   energy: number; // 0 (bottom) to 100 (top)
   electrons: 0 | 1 | 2;
   orbitals: number; // degeneracy 1, 2, or 3
+  occupancy?: (0 | 1 | 2)[]; // for partially filled degenerate sets
 };
 
 export type ComplexDef = {
@@ -157,8 +161,8 @@ export const COMPLEXES: ComplexDef[] = [
       zh: "C=C 键长由 1.337 增至 1.375 Å · H 原子外折约 16° · 反位 Pt–Cl 键显著拉长",
     },
     spectroscopy: {
-      en: "IR ν(C=C) drops from 1623 cm⁻¹ (free) to 1516 cm⁻¹ (coordinated)",
-      zh: "红外 ν(C=C) 由游离乙烯的 1623 cm⁻¹ 降至配位后的 1516 cm⁻¹",
+      en: "C=C stretching shifts from about 1623 cm⁻¹ (free, Raman) to a lower frequency on coordination. The free symmetric stretch is IR forbidden.",
+      zh: "游离乙烯的对称 C=C 伸缩约 1623 cm⁻¹，具有拉曼活性、红外禁阻。配位后该伸缩向低波数移动。",
     },
     ionicBreakdown: {
       en: "Pt(+II) d⁸ (8e) + 3 × Cl⁻ (6e) + C₂H₄ (2e) = 16e⁻",
@@ -230,7 +234,7 @@ export const COMPLEXES: ComplexDef[] = [
     dLevels: [
       { label: "dx²-y²", energy: 88, electrons: 0, orbitals: 1 },
       { label: "dxy", energy: 45, electrons: 2, orbitals: 1 },
-      { label: "dz² (HOMO)", energy: 32, electrons: 2, orbitals: 1 },
+      { label: "dz²", energy: 32, electrons: 2, orbitals: 1 },
       { label: "dxz, dyz", energy: 15, electrons: 2, orbitals: 2 },
     ],
     metals: [{ symbol: "Ir", pos: [0, 0, 0] }],
@@ -601,7 +605,7 @@ export const COMPLEXES: ComplexDef[] = [
       zh: "经典的 16e d⁰ 弯曲茂金属（Cp–Ti–Cp 夹角约 131°，Cl–Ti–Cl 约 95°），也是齐格勒–纳塔烯烃聚合催化剂的原型，展示了前过渡金属稳定小于 18e 构型的规律。",
     },
     highlight: {
-      en: "Corrected count: 16e⁻ (NOT 12e!) · 3 frontier orbitals in the wedge bind 2 Cl⁻ and leave 1 empty LUMO",
+      en: "16e⁻ · Two Cl⁻ donors use the open wedge of the bent Cp₂Ti fragment. One low-lying orbital remains available.",
       zh: "严格电子计数为 16e⁻ · 楔形前线轨道与 2 个 Cl⁻ 成键并留出一个空 LUMO 催化位点",
     },
     spectroscopy: {
@@ -677,7 +681,7 @@ export const COMPLEXES: ComplexDef[] = [
       zh: "¹H NMR：特征卡宾 α-H 信号位于极低场 δ 19.16 ppm",
     },
     ionicBreakdown: {
-      en: "Fischer L-carbene view: Ru(+II) d⁶ (6e) + 2 Cl⁻ (4e) + NHC (2e) + PCy₃ (2e) + =CHPh (2e) = 16e⁻",
+      en: "Neutral-carbene convention · Ru(+II) d⁶ (6e) + 2 Cl⁻ (4e) + NHC (2e) + PCy₃ (2e) + =CHPh (2e) = 16e⁻",
       zh: "中性卡宾记法：Ru(+II) d⁶ (6e) + 2 Cl⁻ (4e) + NHC (2e) + PCy₃ (2e) + =CHPh (2e) = 16e⁻",
     },
     neutralBreakdown: {
@@ -726,8 +730,8 @@ export const COMPLEXES: ComplexDef[] = [
     perMetal: true,
     donors: { en: "3 CO + 2 μ-CO + Co–Co per Co", zh: "每钴：3 端基 CO + 2 桥联 μ-CO + Co–Co" },
     note: {
-      en: "Famous for its low-energy fluxional equilibrium between the solid-state C₂v doubly-bridged isomer and the solution D₃d unbridged isomer—toggle between both real 3D isomers in the viewer!",
-      zh: "以固态双桥联 C₂v 异构体与溶液非桥联 D₃d 异构体间的低能垒互变著称——可在 3D 视图中一键切换两种真实异构体！",
+      en: "Bridged and unbridged structures can coexist in solution. Switch the idealised skeleton and compare the ligand counts per cobalt.",
+      zh: "桥联与非桥联结构可在溶液中共存。切换理想化骨架，比较每个钴中心的配体计数。",
     },
     highlight: {
       en: "Co–Co = 2.52 Å (bridged) · Industrial hydroformylation (oxo) & Pauson–Khand catalyst precursor",
@@ -1202,7 +1206,7 @@ export const COMPLEXES: ComplexDef[] = [
     dLevels: [
       { label: "dx²-y² (empty)", energy: 88, electrons: 0, orbitals: 1 },
       { label: "dxy", energy: 45, electrons: 2, orbitals: 1 },
-      { label: "dz² (HOMO)", energy: 31, electrons: 2, orbitals: 1 },
+      { label: "dz²", energy: 31, electrons: 2, orbitals: 1 },
       { label: "dxz, dyz", energy: 15, electrons: 2, orbitals: 2 },
     ],
     metals: [{ symbol: "Rh", pos: [0, 0, 0] }],
@@ -1222,4 +1226,5 @@ export const COMPLEXES: ComplexDef[] = [
       ],
     },
   },
+  ...COMPARISON_COMPLEXES,
 ];

@@ -8,6 +8,10 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Duo, RelatedLesson } from "./StudyLinks";
+import { CycleDiagram } from "./CycleDiagram";
+import { rememberSelection, useLabRoute } from "./LabLink";
+import { profileAt } from "../lib/energy";
 import { CATALYTIC_CYCLES } from "../data/cycles";
 import { REACTIONS, type ReactionDef } from "../data/reactions";
 import type { Lang } from "../lib/i18n";
@@ -36,7 +40,8 @@ function MechanismCanvas({
   reaction: ReactionDef;
   p: number;
 }) {
-  const tsGlow = Math.exp(-Math.pow((p - 0.5) / 0.19, 2));
+  const distance = reaction.well ? Math.min(Math.abs(p - 0.25), Math.abs(p - 0.75)) : Math.abs(p - 0.5);
+  const tsGlow = Math.exp(-Math.pow(distance / (reaction.well ? 0.09 : 0.19), 2));
 
   // Helpers for atom circles & bonds
   const renderBond = (
@@ -488,6 +493,55 @@ function MechanismCanvas({
       break;
     }
 
+    case "sigma-metathesis":
+    case "transmetalation": {
+      // The four corners are M–X and Y–Z in the starting material.
+      // M–Z and X–Y remain in the products. Keep both atom identities visible.
+      const pd = reaction.id === "transmetalation";
+      const join = smoothstep(0.04, 0.46, p);
+      const leave = smoothstep(0.54, 0.96, p);
+      const swap = smoothstep(0.2, 0.8, p);
+      const x = 139, y = 86;
+      const x2 = 247 + 92 * leave;
+      const y2 = 207 - 29 * join;
+      const travel = 115 * (1 - join);
+      const oldBond = { color: "#ef8874", opacity: 1 - swap, dashed: swap > 0.05 };
+      const newBond = { color: "#d8fa7c", opacity: swap, dashed: swap < 0.95 };
+      scene = <g>
+        {renderBond(x, y, x2, y, oldBond)}
+        {renderBond(x + travel, y2, x2 + travel, y2, oldBond)}
+        {renderBond(x, y, x + travel, y2, newBond)}
+        {renderBond(x2, y, x2 + travel, y2, newBond)}
+        {renderAtom(x, y, 36, pd ? "#a6bad8" : "#76d3c6", pd ? "L₂PdAr" : "Cp₂Zr⁺", "#10231e", 13)}
+        {renderAtom(x2, y, 23, "#ee9b76", pd ? "OH" : "R")}
+        {renderAtom(x + travel, y2, 22, "#d8fa7c", pd ? "Ar′" : "Hᵃ")}
+        {renderAtom(x2 + travel, y2, pd ? 32 : 21, "#f3d28a", pd ? "B(OH)₂" : "Hᵇ")}
+        <text x={230} y={255} textAnchor="middle" fontSize="12" fill="#d1e5dd">
+          {pd ? "Pd–OH  +  B–Ar′   →   Pd–Ar′  +  B–OH" : "Zr–R  +  Hᵃ–Hᵇ   →   Zr–Hᵃ  +  R–Hᵇ"}
+        </text>
+      </g>;
+      break;
+    }
+    case "alkene-insertion": {
+      const t = smoothstep(0.08, 0.92, p);
+      const metal: [number, number] = [130, 105];
+      const hx = lerp(260, 355, t), hy = lerp(79, 144, t);
+      const ax = lerp(150, 226, t), ay = lerp(201, 146, t);
+      const bx = lerp(229, 295, t), by = lerp(201, 106, t);
+      scene = <g>
+        {renderBond(...metal, hx, hy, { color: "#ef8874", opacity: 1-t, dashed: t > 0.1 })}
+        {renderBond(...metal, (ax+bx)/2, (ay+by)/2, { opacity: 1-t, dashed: true })}
+        {renderBond(...metal, ax, ay, { color: "#d8fa7c", opacity: t, dashed: t < 0.85 })}
+        {renderBond(ax, ay, bx, by, { double: true, opacity: 1-t })}
+        {renderBond(ax, ay, bx, by, { opacity: t })}
+        {renderBond(hx, hy, bx, by, { color: "#d8fa7c", opacity: t, dashed: t < 0.85 })}
+        {renderAtom(...metal, 37, "#76c6e2", "(CO)₃Co", "#10231e", 12)}
+        {renderAtom(hx, hy, 18, "#d8fa7c", "H")}
+        {renderAtom(ax, ay, 23, "#e2ede8", "CH₂")}
+        {renderAtom(bx, by, 23, "#e2ede8", "CH₂")}
+      </g>;
+      break;
+    }
     case "hapticity": {
       // (eta5-Cp)Rh(CO)2 + L -> (eta3-Cp)Rh(CO)2L -> (eta5-Cp)Rh(CO)L + CO
       const mx = 230;
@@ -585,7 +639,7 @@ function MechanismCanvas({
           fontFamily="var(--mono), monospace"
           opacity={tsGlow}
         >
-          ‡ {reaction.barrierLabel}
+          {reaction.well ? (p < 0.5 ? "‡₁ " : "‡₂ ") : ""}{reaction.barrierLabel}
         </text>
       )}
     </svg>
@@ -604,16 +658,9 @@ function EnergyDiagram({
   p: number;
   lang: Lang;
 }) {
-  const [e0, eTs, e1] = reaction.energyProfile;
   const toY = (e: number) => 136 - (e / 100) * 108;
 
-  // Smooth bell curve combining baseline + Gaussian TS peak
-  const evalEnergy = (t: number) => {
-    const base = lerp(e0, e1, t);
-    const peakBoost = eTs - lerp(e0, e1, 0.5);
-    const hump = Math.exp(-Math.pow((t - 0.5) / 0.21, 2));
-    return base + peakBoost * hump;
-  };
+  const evalEnergy = (t: number) => profileAt(reaction, t);
 
   const samples = 48;
   const pts: string[] = [];
@@ -626,12 +673,12 @@ function EnergyDiagram({
 
   const dotX = 36 + p * 248;
   const dotY = toY(evalEnergy(p));
-  const tsY = toY(evalEnergy(0.5));
+  const peaks = reaction.well ? [0.25, 0.75] : [0.5];
 
   return (
     <div className="energy-card">
       <div className="energy-head">
-        <span>{primaryText(lang, { en: "Free Energy Profile", zh: "自由能反应坐标" })}</span>
+        <span>{primaryText(lang, { en: "Schematic free energy", zh: "示意自由能曲线" })}</span>
         <code>ΔG‡</code>
       </div>
       <svg viewBox="0 0 310 156" className="energy-svg">
@@ -644,19 +691,17 @@ function EnergyDiagram({
         <text x="292" y="152" textAnchor="end" fill="#89a69d" fontSize="9.5" fontFamily="var(--mono)">
           {primaryText(lang, { en: "Reaction coordinate ξ →", zh: "反应坐标 ξ →" })}
         </text>
-        {/* TS dashed line */}
-        <line
-          x1="160"
-          y1={tsY}
-          x2="160"
-          y2="140"
-          stroke="#567a6f"
-          strokeDasharray="3 3"
-          strokeWidth="1"
-        />
-        <text x="160" y={tsY - 8} textAnchor="middle" fill="#d8fa7c" fontSize="11" fontFamily="var(--mono)">
-          ‡
-        </text>
+        {peaks.map((t, i) => {
+          const x = 36 + t * 248;
+          const y = toY(evalEnergy(t));
+          return <g key={t}>
+            <line x1={x} y1={y} x2={x} y2={140} stroke="#567a6f" strokeDasharray="3 3" strokeWidth="1" />
+            <text x={x} y={y-8} textAnchor="middle" fill="#d8fa7c" fontSize="11">‡{reaction.well ? i+1 : ""}</text>
+          </g>;
+        })}
+        {reaction.well && <text x={160} y={toY(reaction.well[0])+16} textAnchor="middle" fill="#c1d9d0" fontSize="10">
+          {lang === "zh" ? "中间体" : "Int."}
+        </text>}
         {/* Curve */}
         <path
           d={pts.join(" ")}
@@ -744,16 +789,25 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
   const cycle = CATALYTIC_CYCLES[cycleIndex];
   const node = cycle.nodes[activeNode];
 
-  // Circle positions for 4 catalytic nodes (top, right, bottom, left) with generous margins
-  const nodeCoords: [number, number][] = [
-    [240, 56],
-    [388, 172],
-    [240, 288],
-    [92, 172],
-  ];
+  useLabRoute("cycle reaction", "reactions", (route, id) => {
+    const idx = (route === "cycle" ? CATALYTIC_CYCLES : REACTIONS).findIndex(item => item.id === id);
+    if (idx < 0) return false;
+    setPlaying(false);
+    setCyclePlaying(false);
+    setActiveNode(0);
+    setProgress(0);
+    if (route === "cycle") {
+      setMode("cycles");
+      setCycleIndex(idx);
+    } else {
+      setMode("mechanisms");
+      setRxnIndex(idx);
+    }
+    return true;
+  });
 
   return (
-    <section className="reaction" id="reactions">
+    <section className="reaction" id="reactions" tabIndex={-1}>
       <div className="section-head light">
         <div>
           <p className="kicker">
@@ -777,7 +831,7 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
             role="tab"
             aria-selected={mode === "mechanisms"}
             className={mode === "mechanisms" ? "active" : ""}
-            onClick={() => setMode("mechanisms")}
+            onClick={() => { setCyclePlaying(false); setMode("mechanisms"); }}
           >
             {primaryText(lang, { en: `${REACTIONS.length} Elementary Steps`, zh: `${REACTIONS.length} 大基元步骤` })}
           </button>
@@ -786,7 +840,7 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
             role="tab"
             aria-selected={mode === "cycles"}
             className={mode === "cycles" ? "active" : ""}
-            onClick={() => setMode("cycles")}
+            onClick={() => { setPlaying(false); setMode("cycles"); }}
           >
             {primaryText(lang, { en: `${CATALYTIC_CYCLES.length} Catalytic Cycles`, zh: `${CATALYTIC_CYCLES.length} 大经典催化循环` })}
           </button>
@@ -801,8 +855,10 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
                 type="button"
                 className={i === rxnIndex ? "active" : ""}
                 key={r.id}
+                data-reveal={i === rxnIndex} aria-pressed={i === rxnIndex}
                 onClick={() => {
                   setRxnIndex(i);
+                  rememberSelection("reaction",r.id);
                   setProgress(0);
                   setPlaying(false);
                 }}
@@ -922,11 +978,13 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
                 </button>
               </div>
               <div className="stage-narration">
-                <p className="stage-caption">{primaryText(lang, activeStage.caption)}</p>
+                <p className="stage-context"><Duo lang={lang} text={reaction.desc} /></p>
+                <p className="stage-caption"><Duo lang={lang} text={activeStage.caption} /></p>
                 <p className="stage-rule">
                   <b>{primaryText(lang, { en: "Stereoelectronic rule:", zh: "立体电子规律：" })}</b>{" "}
-                  {primaryText(lang, reaction.stereoelectronicRule)}
+                  <Duo lang={lang} text={reaction.stereoelectronicRule} />
                 </p>
+                <RelatedLesson lang={lang} target={"reaction/"+reaction.id} />
               </div>
             </div>
           </div>
@@ -938,14 +996,16 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
               <button
                 type="button"
                 key={c.id}
+                data-reveal={i === cycleIndex} aria-pressed={i === cycleIndex}
                 className={i === cycleIndex ? "active" : ""}
                 onClick={() => {
                   setCycleIndex(i);
+                  rememberSelection("cycle",c.id);
                   setActiveNode(0);
                   setCyclePlaying(false);
                 }}
               >
-                <span>0{i + 1}</span>
+                <span>{String(i+1).padStart(2,"0")}</span>
                 <div>
                   {primaryText(lang, c.name)}
                   {secondaryText(lang, c.name) && <small>{c.name.zh}</small>}
@@ -966,120 +1026,24 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
               <b className="delta-chip">{primaryText(lang, cycle.badge)}</b>
             </div>
 
+            <p className="stage-context"><Duo lang={lang} text={cycle.summary} /></p>
             <div className="cycle-layout">
-              <svg viewBox="0 0 480 344" className="cycle-svg" role="img" aria-label={cycle.name.en}>
-                {/* Dashed circular orbit */}
-                <circle
-                  cx="240"
-                  cy="172"
-                  r="116"
-                  fill="none"
-                  stroke="#36574d"
-                  strokeWidth="2.2"
-                  strokeDasharray="6 6"
-                />
-                {/* Center label */}
-                <text
-                  x="240"
-                  y="164"
-                  textAnchor="middle"
-                  fill="#8db0a4"
-                  fontSize="10"
-                  fontFamily="var(--mono)"
-                  letterSpacing="0.11em"
-                >
-                  {primaryText(lang, { en: "CATALYTIC TURNOVER", zh: "催化周转循环" })}
-                </text>
-                <text
-                  x="240"
-                  y="184"
-                  textAnchor="middle"
-                  fill="#d8fa7c"
-                  fontSize="12"
-                  fontWeight="700"
-                  fontFamily="var(--mono)"
-                >
-                  {node.os} · {node.vec}
-                </text>
-
-                {/* Directional quarter-arc highlights */}
-                {[0, 1, 2, 3].map((i) => {
-                  const [x1, y1] = nodeCoords[i];
-                  const [x2, y2] = nodeCoords[(i + 1) % 4];
-                  const mx = (x1 + x2) / 2 + (i === 0 ? 24 : i === 1 ? 24 : i === 2 ? -24 : -24);
-                  const my = (y1 + y2) / 2 + (i === 0 ? -18 : i === 1 ? 18 : i === 2 ? 18 : -18);
-                  const isActiveArc = i === activeNode;
-                  return (
-                    <g key={`arc-${i}`}>
-                      <path
-                        d={`M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`}
-                        fill="none"
-                        stroke={isActiveArc ? "#d8fa7c" : "#446a5e"}
-                        strokeWidth={isActiveArc ? "3.2" : "1.8"}
-                        opacity={isActiveArc ? 1 : 0.65}
-                      />
-                    </g>
-                  );
-                })}
-
-                {/* Interactive catalytic intermediate nodes */}
-                {cycle.nodes.map((n, idx) => {
-                  const [cx, cy] = nodeCoords[idx];
-                  const isSelected = idx === activeNode;
-                  return (
-                    <g
-                      key={n.id}
-                      transform={`translate(${cx}, ${cy})`}
-                      onClick={() => {
-                        setCyclePlaying(false);
-                        setActiveNode(idx);
-                      }}
-                      style={{ cursor: "pointer" }}
-                    >
-                      <rect
-                        x="-78"
-                        y="-28"
-                        width="156"
-                        height="56"
-                        rx="10"
-                        fill={isSelected ? "#d8fa7c" : "#17322a"}
-                        stroke={isSelected ? "#ffffff" : "#4a6d62"}
-                        strokeWidth={isSelected ? "2" : "1.2"}
-                      />
-                      <text
-                        y="-5"
-                        textAnchor="middle"
-                        fill={isSelected ? "#10231e" : "#eaf6f0"}
-                        fontSize="10.2"
-                        fontWeight="700"
-                        fontFamily="var(--mono)"
-                      >
-                        {n.formula}
-                      </text>
-                      <text
-                        y="14"
-                        textAnchor="middle"
-                        fill={isSelected ? "#26463b" : "#97b8ad"}
-                        fontSize="9.2"
-                        fontFamily="var(--mono)"
-                      >
-                        {n.os} · {n.vec}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
+              <CycleDiagram cycle={cycle} active={activeNode} lang={lang} onSelect={n => {
+                setCyclePlaying(false);
+                setActiveNode(n);
+              }} />
 
               <div className="cycle-detail">
                 <div className="cycle-step-badge">
-                  <span>STEP 0{activeNode + 1} / 04</span>
+                  <span>{lang === "zh" ? "步骤" : "STEP"} {activeNode + 1} / {cycle.nodes.length}</span>
                   <code>{node.stepDelta}</code>
                 </div>
                 <h4>{node.formula}</h4>
-                <p className="cycle-explain">{primaryText(lang, node.explanation)}</p>
+                <strong className="node-readout">{node.os} · {node.vec}</strong>
+                <p className="cycle-explain"><Duo lang={lang} text={node.explanation} /></p>
 
                 <div className="cycle-next-box">
-                  <span>{primaryText(lang, { en: "Next elementary step", zh: "下一步基元反应" })}</span>
+                  <span>{primaryText(lang, { en: "Next transformation", zh: "下一步变化" })}</span>
                   <strong>
                     {primaryText(lang, node.stepToNext)} <ArrowRight size={14} />
                   </strong>
@@ -1109,6 +1073,7 @@ export function ReactionStudio({ lang }: { lang: Lang }) {
                     <span>{primaryText(lang, { en: "Next step", zh: "下一步" })}</span>
                   </button>
                 </div>
+                <RelatedLesson lang={lang} target={"cycle/"+cycle.id} />
               </div>
             </div>
           </div>

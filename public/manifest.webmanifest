@@ -1,7 +1,7 @@
 {
   "name": "Orbital Lab — Interactive Organometallic Chemistry",
   "short_name": "Orbital Lab",
-  "description": "Bilingual (EN/中文) 3D organometallic chemistry lab: 20 complexes, mechanisms, catalytic cycles, IR backbonding simulator and 18-electron counting.",
+  "description": "Bilingual (EN/中文) 3D organometallic chemistry lab: 40 complexes, 54 lessons, 84 questions and interactive models for bonding, spectra and catalysis.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

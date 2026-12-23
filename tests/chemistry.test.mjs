@@ -36,9 +36,11 @@ test("complexes dataset enforces textbook organometallic chemistry invariants", 
   assert.match(coMatch[0], /metalMetalBond:\s*\[0,\s*1\]/);
   assert.match(coMatch[0], /kind:\s*"mu-co"/);
 
-  // Ensure all 16 complexes are present
-  const idMatches = [...src.matchAll(/^\s+id:\s*"([^"]+)",$/gm)];
-  assert.equal(idMatches.length, 20, "Should ship 20 landmark organometallic complexes");
+  // Verify the legacy entries remain in the base dataset. The expanded
+  // catalogue is tested from the actual exported array in data-integrity.
+  const { COMPLEXES } = await import("../app/data/complexes.ts");
+  assert.equal(COMPLEXES.length, 40);
+  assert.equal(COMPLEXES.filter(c=>c.category === "coordination").length, 6);
 });
 
 test("electron counting math converges between ionic and neutral methods", async () => {

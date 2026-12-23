@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./learning.css";
 import { NativeLinkBridge, ServiceWorkerRegister } from "./components/ServiceWorkerRegister";
 
 // Geist (SIL OFL 1.1) is vendored in app/fonts so builds work fully offline
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   ),
   title: "Orbital Lab — Interactive Organometallic Chemistry",
   description:
-    "Explore 20 landmark organometallic complexes in true 3D, animate elementary mechanisms and catalytic cycles, simulate Dewar–Chatt–Duncanson backbonding & IR spectroscopy, and master 18-electron counting in an interactive bilingual lab.",
+    "Explore 40 complexes in 3D, 54 bilingual lessons, six model experiments and 84 practice questions on organometallic bonding, spectroscopy, electron counting and catalysis.",
   manifest: `${basePath}/manifest.webmanifest`,
   applicationName: "Orbital Lab",
   appleWebApp: {
@@ -52,10 +53,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Orbital Lab — Interactive Organometallic Chemistry",
     description:
-      "See the bonds. Understand the change. True 3D organometallic complexes, reaction animations, catalytic cycles, IR backbonding simulator & 18e⁻ sandbox.",
+      "54 bilingual lessons link 40 structures to orbital symmetry, magnetic moments, spectra and catalysis. Explore six interactive models and 84 practice questions.",
     url: "https://felixjiashengfu.github.io/orbital-lab-organometallic/",
     siteName: "Orbital Lab",
-    images: [{ url: "og-v2.png", width: 1200, height: 630 }],
+    images: [{ url: "og-v22.png", width: 1440, height: 746 }],
     type: "website",
   },
   twitter: {
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
     title: "Orbital Lab — Interactive Organometallic Chemistry",
     description:
       "Interactive bilingual 3D organometallic chemistry studio: complexes, mechanisms, catalytic cycles, orbitals & 18-electron counting.",
-    images: ["og-v2.png"],
+    images: ["og-v22.png"],
   },
 };
 
